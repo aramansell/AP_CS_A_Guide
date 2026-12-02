@@ -4,7 +4,8 @@
  * HOW TO RUN
  *   1. Put this file in the same folder as your Character.java AND Dice.java.
  *   2. Compile all three:  javac Dice.java Character.java CharacterCheck.java
- *   3. Run the tests:      java CharacterCheck
+ *   3. Run the tests:      java CharacterCheck     (runs all 6 parts)
+ *                          java CharacterCheck 1   (runs only Part 1; 2 through 6 run one part each)
  *
  * If this file will not compile, read the error message. It will name the
  * method or field whose shape does not match the spec - fix that in your
@@ -64,21 +65,40 @@ public class CharacterCheck {
     private static boolean sheetThrew = false;
 
     public static void main(String[] args) {
+        int part = 0;
+        if (args.length > 0) {
+            try {
+                part = Integer.parseInt(args[0]);
+            } catch (NumberFormatException ignored) {
+                part = 0;
+            }
+        }
+        if (part < 1 || part > 6) {
+            part = 0;
+        }
+
         System.out.println("Character engine acceptance test");
+        if (part > 0) {
+            System.out.println("Running Part " + part + " only (run without args to test all parts)");
+        }
         System.out.println("================================");
 
-        testModifier();
-        testGenerateStats();
-        testDerivedValues();
-        testProficiencyBonus();
-        testAbilityCheck();
-        testCharacterSheet();
+        if (part == 0 || part == 1) testModifier();
+        if (part == 0 || part == 2) testGenerateStats();
+        if (part == 0 || part == 3) testDerivedValues();
+        if (part == 0 || part == 4) testProficiencyBonus();
+        if (part == 0 || part == 5) testAbilityCheck();
+        if (part == 0 || part == 6) testCharacterSheet();
 
         System.out.println();
         System.out.println("================================");
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed == 0) {
-            System.out.println("Your Character class meets the spec.");
+            if (part == 0) {
+                System.out.println("Your Character class meets the spec.");
+            } else {
+                System.out.println("Part " + part + " passed! Run without arguments to test every part.");
+            }
         } else {
             System.out.println("Fix the FAIL lines above, recompile, and run again.");
         }

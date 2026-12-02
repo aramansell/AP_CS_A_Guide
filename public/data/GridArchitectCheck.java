@@ -3,7 +3,8 @@
  *
  * HOW TO RUN
  *   javac GridArchitect.java GridArchitectCheck.java
- *   java GridArchitectCheck
+ *   java GridArchitectCheck        (runs all 4 parts — 13 checks)
+ *   java GridArchitectCheck 1      (runs only Part 1; 2 through 4 run one part each)
  */
 public class GridArchitectCheck {
 
@@ -11,19 +12,38 @@ public class GridArchitectCheck {
     private static int failed = 0;
 
     public static void main(String[] args) {
+        int part = 0;
+        if (args.length > 0) {
+            try {
+                part = Integer.parseInt(args[0]);
+            } catch (NumberFormatException ignored) {
+                part = 0;
+            }
+        }
+        if (part < 1 || part > 4) {
+            part = 0;
+        }
+
         System.out.println("GridArchitect acceptance test (Lesson 4.4)");
+        if (part > 0) {
+            System.out.println("Running Part " + part + " only (run without args to test all parts)");
+        }
         System.out.println("==========================================");
 
-        testBuildBorderedRoom();
-        testRenderFogOfWar();
-        testBuildRightStaircase();
-        testCountLuckyLootPairs();
+        if (part == 0 || part == 1) testBuildBorderedRoom();
+        if (part == 0 || part == 2) testRenderFogOfWar();
+        if (part == 0 || part == 3) testBuildRightStaircase();
+        if (part == 0 || part == 4) testCountLuckyLootPairs();
 
         System.out.println();
         System.out.println("==========================================");
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed == 0) {
-            System.out.println("All checks passed! Your GridArchitect meets the AP spec.");
+            if (part == 0) {
+                System.out.println("All checks passed! Your GridArchitect meets the AP spec.");
+            } else {
+                System.out.println("Part " + part + " passed! Run without arguments to test every part.");
+            }
         } else {
             System.out.println("Fix the FAIL lines above, recompile, and run again.");
         }

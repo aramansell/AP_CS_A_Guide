@@ -3,7 +3,8 @@
  *
  * HOW TO RUN
  *   javac DungeonGatekeeper.java DungeonGatekeeperCheck.java
- *   java DungeonGatekeeperCheck
+ *   java DungeonGatekeeperCheck        (runs all 5 parts)
+ *   java DungeonGatekeeperCheck 1      (runs only Part 1; 2 through 5 run one part each)
  */
 public class DungeonGatekeeperCheck {
 
@@ -11,20 +12,39 @@ public class DungeonGatekeeperCheck {
     private static int failed = 0;
 
     public static void main(String[] args) {
+        int part = 0;
+        if (args.length > 0) {
+            try {
+                part = Integer.parseInt(args[0]);
+            } catch (NumberFormatException ignored) {
+                part = 0;
+            }
+        }
+        if (part < 1 || part > 5) {
+            part = 0;
+        }
+
         System.out.println("DungeonGatekeeper acceptance test (Lesson 3.5)");
+        if (part > 0) {
+            System.out.println("Running Part " + part + " only (run without args to test all parts)");
+        }
         System.out.println("==============================================");
 
-        testVaultLockedOut();
-        testStatScoreRanges();
-        testBossEnragePrecedence();
-        testFairGoldSplit();
-        testClassifyEncounterZone();
+        if (part == 0 || part == 1) testVaultLockedOut();
+        if (part == 0 || part == 2) testStatScoreRanges();
+        if (part == 0 || part == 3) testBossEnragePrecedence();
+        if (part == 0 || part == 4) testFairGoldSplit();
+        if (part == 0 || part == 5) testClassifyEncounterZone();
 
         System.out.println();
         System.out.println("==============================================");
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed == 0) {
-            System.out.println("All checks passed! Your DungeonGatekeeper meets the AP spec.");
+            if (part == 0) {
+                System.out.println("All checks passed! Your DungeonGatekeeper meets the AP spec.");
+            } else {
+                System.out.println("Part " + part + " passed! Run without arguments to test every part.");
+            }
         } else {
             System.out.println("Fix the FAIL lines above, recompile, and run again.");
         }

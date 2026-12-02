@@ -65,6 +65,7 @@ let encodedCheck = '';
 let designKeysB64 = '';
 let pinHashesJson = '[]';
 let starterClass = '';
+let checkClass = '';
 if (gate?.gatedOnPage) {
   const checkPath = path.resolve(process.cwd(), 'public', 'data', gate.checkFile);
   const rawBytes = fs.readFileSync(checkPath);
@@ -80,6 +81,7 @@ if (gate?.gatedOnPage) {
     pinHash(MASTER_TEACHER_PIN.toUpperCase()),
   ]);
   starterClass = gate.starterFile.replace(/\.java$/, '');
+  checkClass = gate.checkFile.replace(/\.java$/, '');
 }
 ---
 <Base title={title} active="dashboard" root={root} docsHome={root + '/docs/index.html'} css={css}
@@ -156,6 +158,10 @@ if (gate?.gatedOnPage) {
           <span class="lab-note" style="margin:0;">Save it into the same folder as <code>{gate.starterFile}</code> and run:</span>
         </div>
         <pre><code>{gate.compileCmd}</code></pre>
+        <p class="lab-note" style="margin:0.4rem 0 0;">
+          Working one part at a time? Append a part number to run just that part, e.g.{' '}
+          <code>java {checkClass} 1</code>. Run without a number to test every part.
+        </p>
       </div>
     </section>
   )}

@@ -3,7 +3,8 @@
  *
  * HOW TO RUN
  *   javac RuntimeAnalyzer.java RuntimeAnalyzerCheck.java
- *   java RuntimeAnalyzerCheck
+ *   java RuntimeAnalyzerCheck        (runs all 3 parts)
+ *   java RuntimeAnalyzerCheck 1      (runs only Part 1; 2 and 3 run one part each)
  */
 public class RuntimeAnalyzerCheck {
 
@@ -11,18 +12,37 @@ public class RuntimeAnalyzerCheck {
     private static int failed = 0;
 
     public static void main(String[] args) {
+        int part = 0;
+        if (args.length > 0) {
+            try {
+                part = Integer.parseInt(args[0]);
+            } catch (NumberFormatException ignored) {
+                part = 0;
+            }
+        }
+        if (part < 1 || part > 3) {
+            part = 0;
+        }
+
         System.out.println("RuntimeAnalyzer acceptance test (Lesson 4.7)");
+        if (part > 0) {
+            System.out.println("Running Part " + part + " only (run without args to test all parts)");
+        }
         System.out.println("============================================");
 
-        testLinearSearchSteps();
-        testBinarySearchSteps();
-        testGridAndPairSteps();
+        if (part == 0 || part == 1) testLinearSearchSteps();
+        if (part == 0 || part == 2) testBinarySearchSteps();
+        if (part == 0 || part == 3) testGridAndPairSteps();
 
         System.out.println();
         System.out.println("============================================");
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed == 0) {
-            System.out.println("All checks passed! Your RuntimeAnalyzer meets the AP spec.");
+            if (part == 0) {
+                System.out.println("All checks passed! Your RuntimeAnalyzer meets the AP spec.");
+            } else {
+                System.out.println("Part " + part + " passed! Run without arguments to test every part.");
+            }
         } else {
             System.out.println("Fix the FAIL lines above, recompile, and run again.");
         }

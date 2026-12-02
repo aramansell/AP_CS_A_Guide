@@ -3,7 +3,8 @@
  *
  * HOW TO RUN
  *   javac Dice.java Combat.java CombatCheck.java
- *   java CombatCheck
+ *   java CombatCheck        (runs all 5 parts)
+ *   java CombatCheck 1      (runs only Part 1; 2 through 5 run one part each)
  */
 public class CombatCheck {
 
@@ -12,20 +13,39 @@ public class CombatCheck {
     private static int failed = 0;
 
     public static void main(String[] args) {
+        int part = 0;
+        if (args.length > 0) {
+            try {
+                part = Integer.parseInt(args[0]);
+            } catch (NumberFormatException ignored) {
+                part = 0;
+            }
+        }
+        if (part < 1 || part > 5) {
+            part = 0;
+        }
+
         System.out.println("Combat Engine acceptance test (Lessons 3.6a & 3.6b)");
+        if (part > 0) {
+            System.out.println("Running Part " + part + " only (run without args to test all parts)");
+        }
         System.out.println("===================================================");
 
-        testEvaluateStrike();
-        testPlayerAndMonsterAttack();
-        testApplyMitigatedDamage();
-        testCombatRound();
-        testResolveTacticalExchange();
+        if (part == 0 || part == 1) testEvaluateStrike();
+        if (part == 0 || part == 2) testPlayerAndMonsterAttack();
+        if (part == 0 || part == 3) testApplyMitigatedDamage();
+        if (part == 0 || part == 4) testCombatRound();
+        if (part == 0 || part == 5) testResolveTacticalExchange();
 
         System.out.println();
         System.out.println("===================================================");
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed == 0) {
-            System.out.println("All checks passed! Your Combat Engine is battle-ready.");
+            if (part == 0) {
+                System.out.println("All checks passed! Your Combat Engine is battle-ready.");
+            } else {
+                System.out.println("Part " + part + " passed! Run without arguments to test every part.");
+            }
         } else {
             System.out.println("Day 1 (3.6a) covers Parts 1-2; Day 2 (3.6b) covers Parts 3-5.");
         }

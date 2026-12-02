@@ -4,7 +4,8 @@
  * HOW TO RUN
  *   1. Put this file in the same folder as your Dice.java.
  *   2. Compile both:   javac Dice.java DiceCheck.java
- *   3. Run the tests:  java DiceCheck
+ *   3. Run the tests:  java DiceCheck        (runs all 7 parts)
+ *                      java DiceCheck 1      (runs only Part 1; 2 through 7 run one part each)
  *
  * If this file will not compile, read the error message. It will name the
  * method whose signature does not match the spec - fix that method in your
@@ -36,22 +37,41 @@ public class DiceCheck {
     private static int failed = 0;
 
     public static void main(String[] args) {
+        int part = 0;
+        if (args.length > 0) {
+            try {
+                part = Integer.parseInt(args[0]);
+            } catch (NumberFormatException ignored) {
+                part = 0;
+            }
+        }
+        if (part < 1 || part > 7) {
+            part = 0;
+        }
+
         System.out.println("Dice engine acceptance test");
+        if (part > 0) {
+            System.out.println("Running Part " + part + " only (run without args to test all parts)");
+        }
         System.out.println("===========================");
 
-        testRoll();
-        testRollSides();
-        testRollNumSides();
-        testRollWithStat();
-        testSkillCheck();
-        testSkillCheckWithSkill();
-        testStatRoll();
+        if (part == 0 || part == 1) testRoll();
+        if (part == 0 || part == 2) testRollSides();
+        if (part == 0 || part == 3) testRollNumSides();
+        if (part == 0 || part == 4) testRollWithStat();
+        if (part == 0 || part == 5) testSkillCheck();
+        if (part == 0 || part == 6) testSkillCheckWithSkill();
+        if (part == 0 || part == 7) testStatRoll();
 
         System.out.println();
         System.out.println("===========================");
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed == 0) {
-            System.out.println("Your Dice engine meets the spec.");
+            if (part == 0) {
+                System.out.println("Your Dice engine meets the spec.");
+            } else {
+                System.out.println("Part " + part + " passed! Run without arguments to test every part.");
+            }
         } else {
             System.out.println("Fix the FAIL lines above, recompile, and run again.");
         }

@@ -474,7 +474,7 @@ export const LESSONS: Record<string, LessonMeta> = {
     title: "Loop Analysis, Fencepost Traps & LoopTracer Build", badgeClass: 'expand-app', badgeLabel: 'AP Build + Discovery', group: '4.5',
     targets: [
       { target: "Count exact loop iterations and resolve fencepost (N pillars, N - 1 connectors) problems.", criteria: "I can predict iteration counts using ceiling division and construct delimited strings without trailing separators." },
-      { target: "Trace mid-iteration threshold checks and nested triangular loop execution counts.", criteria: "I can check win/threshold conditions before periodic drains and compute N(N + 1)/2 inner executions so LoopTracerCheck passes all 17 checks." },
+      { target: "Trace mid-iteration threshold checks and nested triangular loop execution counts.", criteria: "I can check win/threshold conditions before periodic drains and compute exact step counts for a dependent inner start with a j += 2 stride so LoopTracerCheck passes all 16 checks." },
     ],
   },
   '4.6a': {

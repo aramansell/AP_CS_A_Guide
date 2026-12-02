@@ -3,7 +3,8 @@
  *
  * HOW TO RUN
  *   javac EncounterSim.java EncounterSimCheck.java
- *   java EncounterSimCheck
+ *   java EncounterSimCheck        (runs all 4 parts)
+ *   java EncounterSimCheck 1      (runs only Part 1; 2 through 4 run one part each)
  */
 public class EncounterSimCheck {
 
@@ -11,19 +12,38 @@ public class EncounterSimCheck {
     private static int failed = 0;
 
     public static void main(String[] args) {
+        int part = 0;
+        if (args.length > 0) {
+            try {
+                part = Integer.parseInt(args[0]);
+            } catch (NumberFormatException ignored) {
+                part = 0;
+            }
+        }
+        if (part < 1 || part > 4) {
+            part = 0;
+        }
+
         System.out.println("EncounterSim acceptance test (Lesson 4.2)");
+        if (part > 0) {
+            System.out.println("Running Part " + part + " only (run without args to test all parts)");
+        }
         System.out.println("=========================================");
 
-        testTotalScaledXP();
-        testCountDangerSpikes();
-        testLongestSafeStreak();
-        testSimulateGauntletHP();
+        if (part == 0 || part == 1) testTotalScaledXP();
+        if (part == 0 || part == 2) testCountDangerSpikes();
+        if (part == 0 || part == 3) testLongestSafeStreak();
+        if (part == 0 || part == 4) testSimulateGauntletHP();
 
         System.out.println();
         System.out.println("=========================================");
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed == 0) {
-            System.out.println("All checks passed! Your EncounterSim meets the AP spec.");
+            if (part == 0) {
+                System.out.println("All checks passed! Your EncounterSim meets the AP spec.");
+            } else {
+                System.out.println("Part " + part + " passed! Run without arguments to test every part.");
+            }
         } else {
             System.out.println("Fix the FAIL lines above, recompile, and run again.");
         }
