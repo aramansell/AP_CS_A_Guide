@@ -44,34 +44,14 @@ const body = `<h1>10.3c &#8212; Recursive Palindrome Checker</h1>
             a palindrome</li>
     </ul>
 
-    <pre><code>public class PalindromeChecker {
-    public static boolean isPalindrome(String s) {
-        // Base cases
-        if (s.length() <= 1) {
-            return true;
-        }
+    <p>Write <code>public static boolean isPalindrome(String s)</code> inside
+    <code>PalindromeChecker.java</code> using that recursive definition: return <code>true</code>
+    immediately when the string has at most 1 character, return <code>false</code> if the first and
+    last characters do not match, and otherwise recurse on the middle substring (with both ends
+    removed). Test <code>"racecar"</code>, <code>"hello"</code>, and <code>"abba"</code> in
+    <code>main</code>.</p>
 
-        // Compare first and last characters
-        char first = s.charAt(0);
-        char last = s.charAt(s.length() - 1);
-
-        if (first != last) {
-            return false;
-        }
-
-        // Recursive step: check the middle
-        String middle = s.substring(1, s.length() - 1);
-        return isPalindrome(middle);
-    }
-
-    public static void main(String[] args) {
-        System.out.println(isPalindrome("racecar")); // true
-        System.out.println(isPalindrome("hello"));   // false
-        System.out.println(isPalindrome("abba"));    // true
-    }
-}</code></pre>
-
-    <p><code>charAt</code> is not on the <a href="../exam/java-quick-reference.html">Java Quick Reference</a>. The substitute is <code>s.substring(i, i + 1)</code>, a one-character String you compare with <code>equals</code>: the two reads above become <code>String first = s.substring(0, 1);</code> and <code>String last = s.substring(s.length() - 1);</code>, and <code>first.equals(last)</code> is the test.</p>
+    <p>Note that <code>charAt</code> is not on the <a href="../exam/java-quick-reference.html">Java Quick Reference</a>—use 1-character <code>substring(...)</code> calls compared with <code>equals(...)</code> instead.</p>
 
     <div class="socratic">
         <h3>Socratic Checkpoint</h3>
@@ -98,21 +78,9 @@ const body = `<h1>10.3c &#8212; Recursive Palindrome Checker</h1>
 
     <h3>Recursive vs. Iterative</h3>
 
-    <p>In 4.5c you built an iterative palindrome checker (loop from
-    both ends). Now you have both. Compare them:</p>
-
-    <pre><code>// Iterative (Unit 4)
-for (int i = 0; i < s.length() / 2; i++) {
-    if (s.charAt(i) != s.charAt(s.length() - 1 - i)) {
-        return false;
-    }
-}
-return true;
-
-// Recursive (this unit)
-if (s.length() <= 1) return true;
-if (s.charAt(0) != s.charAt(s.length() - 1)) return false;
-return isPalindrome(s.substring(1, s.length() - 1));</code></pre>
+    <p>In Unit 4 you could solve this iteratively with a loop working inward from both ends. Put your
+    iterative solution side by side with your recursive <code>isPalindrome</code> method and
+    compare how both check matching characters and shrink toward the center.</p>
 
     <div class="socratic">
         <h3>Socratic Checkpoint</h3>

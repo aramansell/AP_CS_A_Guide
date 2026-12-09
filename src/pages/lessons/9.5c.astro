@@ -42,33 +42,19 @@ Circles: 2, Rectangles: 3, Triangles: 1</span></code></pre>
 
     <h3>Build It: ShapeCollection</h3>
 
-    <p>Create <code>ShapeCollection.java</code>:</p>
-
-    <pre><code>import java.util.ArrayList;
-
-public class ShapeCollection {
-    private ArrayList&lt;Shape&gt; shapes;
-
-    public ShapeCollection() {
-        shapes = new ArrayList&lt;&gt;();
-    }
-
-    public void add(Shape s) {
-        shapes.add(s);
-    }
-
-    public double getTotalArea() {
-        double total = 0;
-        for (Shape s : shapes) {
-            total += s.getArea();  // WHICH getArea()? Depends on the object
-        }
-        return total;
-    }
-
-    // YOUR CODE:
-    // getLargestPerimeter() - returns the Shape with max perimeter
-    // countByType() - returns how many Circles, Rectangles, Triangles
-}</code></pre>
+    <p>Create <code>ShapeCollection.java</code> backed by a private
+    <code>ArrayList&lt;Shape&gt; shapes</code> initialized in a no-argument constructor, and
+    implement these methods:</p>
+    <ul>
+        <li><code>add(Shape s)</code> &#8212; appends <code>s</code> to the collection.</li>
+        <li><code>getTotalArea()</code> &#8212; traverses <code>shapes</code> and returns the sum of
+            every shape's area (calling <code>s.getArea()</code> polymorphically without checking
+            types).</li>
+        <li><code>getLargestPerimeter()</code> &#8212; returns the <code>Shape</code> with the
+            largest perimeter.</li>
+        <li><code>countByType()</code> &#8212; counts how many Circles, Rectangles, and Triangles
+            are in the collection.</li>
+    </ul>
 
     <div class="socratic">
         <h3>Socratic Checkpoint</h3>

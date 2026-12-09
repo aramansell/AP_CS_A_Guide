@@ -38,25 +38,13 @@ Ace of Clubs
     <h3>Build It: Deck</h3>
 
     <p>Create <code>Deck.java</code>. You'll need your <code>Card.java</code>
-    from 5.4b. Start with this skeleton:</p>
-
-    <pre><code>public class Deck {
-    private Card[] cards;
-    private int nextCard;  // tracks which card to deal next
-
-    public Deck() {
-        cards = new Card[52];
-        nextCard = 0;
-
-        String[] suits = {"Spades", "Hearts", "Diamonds", "Clubs"};
-        String[] ranks = {"Ace","2","3","4","5","6","7","8","9","10",
-                          "Jack","Queen","King"};
-
-        // YOUR CODE: nested loops to fill cards[]
-        // Outer loop: suits. Inner loop: ranks.
-        // Each iteration: cards[something] = new Card(suit, rank);
-    }
-}</code></pre>
+    from 5.4b. Give <code>Deck</code> two private fields: a <code>Card[] cards</code>
+    array of length 52 and an <code>int nextCard</code> index initialized to <code>0</code>
+    to track which card to deal next. In the no-argument constructor, create all 52 cards across
+    the 4 suits (<code>"Spades"</code>, <code>"Hearts"</code>, <code>"Diamonds"</code>,
+    <code>"Clubs"</code>) and 13 ranks (<code>"Ace"</code>, <code>"2"</code> through
+    <code>"10"</code>, <code>"Jack"</code>, <code>"Queen"</code>, <code>"King"</code>) using
+    nested loops.</p>
 
     <div class="bug-hunt">
         <h3>Bug Hunt</h3>
@@ -69,17 +57,9 @@ Ace of Clubs
 
     <h3>Shuffle Method</h3>
 
-    <p>Here's the shuffle algorithm. Type it yourself &#8212; don't copy-paste:</p>
-
-    <pre><code>public void shuffle() {
-    for (int i = 0; i < cards.length; i++) {
-        int swapIndex = (int) (Math.random() * cards.length);
-        Card temp = cards[i];
-        cards[i] = cards[swapIndex];
-        cards[swapIndex] = temp;
-    }
-    nextCard = 0;  // reset the deal position
-}</code></pre>
+    <p>Add a <code>public void shuffle()</code> method that walks through the deck, swaps each
+    card with a randomly chosen index in <code>cards</code>, and resets <code>nextCard</code>
+    to <code>0</code>.</p>
 
     <div class="socratic">
         <h3>Socratic Checkpoint</h3>
@@ -95,14 +75,9 @@ Ace of Clubs
 
     <h3>Deal Method</h3>
 
-    <pre><code>public Card deal() {
-    if (nextCard < cards.length) {
-        Card c = cards[nextCard];
-        nextCard++;
-        return c;
-    }
-    return null;  // deck is empty
-}</code></pre>
+    <p>Add a <code>public Card deal()</code> method: if cards remain in the deck, return the card
+    at <code>nextCard</code> and advance <code>nextCard</code> by 1; otherwise return
+    <code>null</code> when the deck is empty.</p>
 
     <div class="tinker">
         <h3>Extend It (pick one)</h3>

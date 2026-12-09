@@ -23,7 +23,7 @@ public class GridArchitect {
     /**
      * Renders a square {@code size} x {@code size} fog-of-war radar centered around
      * the hero at {@code (heroRow, heroCol)}: '@' at the hero's tile, '.' for any
-     * other tile within Manhattan distance {@code <= visionRadius}, and '?' beyond.
+     * other tile within Manhattan distance {@code visionRadius}, and '?' beyond.
      *
      * @param size         width and height of the square map
      * @param heroRow      0-based hero row index
@@ -36,23 +36,22 @@ public class GridArchitect {
     }
 
     /**
-     * Generates a right-aligned stone staircase of {@code height} rows where row {@code r}
-     * (1..height) has {@code height - r} '.' tiles followed by {@code r} '#' tiles and '\n'.
-     * Returns "" if {@code height <= 0}.
+     * Generates a right-aligned stone staircase of {@code height} rows padded with '.'
+     * on the left and '#' steps on the right, ending each row with '\n'.
      *
      * @param height number of staircase steps
-     * @return multi-line staircase string, or "" when height <= 0
+     * @return multi-line staircase string, or an empty string if height is not positive
      */
     public static String buildRightStaircase(int height) {
         return "";
     }
 
     /**
-     * Counts distinct unordered chest-tier pairs (a, b) with {@code 1 <= a < b <= maxTier}
-     * whose combined tier {@code (a + b)} is divisible by 3.
+     * Counts distinct unordered pairs of different chest tiers from 1 through {@code maxTier}
+     * whose combined tier is divisible by 3.
      *
      * @param maxTier highest chest tier available
-     * @return number of unique Lucky Pairs (0 if maxTier <= 1)
+     * @return number of unique Lucky Pairs (0 if fewer than two tiers exist)
      */
     public static int countLuckyLootPairs(int maxTier) {
         return 0;

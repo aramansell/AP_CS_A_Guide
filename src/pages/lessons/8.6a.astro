@@ -33,26 +33,12 @@ const body = `<h1>8.6a — Dungeon Maps From Files</h1>
     <div class="tinker">
         <h3>Part 1: Load the Map</h3>
         <p>Create <code>DungeonLoader.java</code>. The pattern is a direct upgrade of
-        7.6a: each line of the file is a ROW of the grid.</p>
-        <pre><code>import java.util.Scanner;
-import java.io.File;
-
-Scanner in = new Scanner(new File("dungeon1.txt"));
-
-// Pass 1: count the rows
-int rows = 0;
-while (in.hasNext()) { in.nextLine(); rows++; }
-in.close();
-
-// Reopen and fill
-in = new Scanner(new File("dungeon1.txt"));
-char[][] map = new char[rows][];
-int r = 0;
-while (in.hasNext()) {
-    map[r] = in.nextLine().toCharArray();
-    r++;
-}
-in.close();</code></pre>
+        7.6a: each line of the file is a ROW of the grid. Load <code>dungeon1.txt</code> into a
+        <code>char[][] map</code> using two passes with <code>Scanner</code>: on the first pass,
+        open the file and count the lines so you can allocate <code>char[][] map = new char[rows][]</code>;
+        close that <code>Scanner</code>, reopen a fresh <code>Scanner</code> on the second pass, and
+        read each line into <code>map[r]</code> using <code>nextLine()</code> and
+        <code>toCharArray()</code>.</p>
         <p>Run it and print the map with nested loops to prove it loaded. Then answer:
         how many columns does row 0 have? Does every row have the same length?
         (Check with code: <code>map[r].length</code>. If they differ, your bounds

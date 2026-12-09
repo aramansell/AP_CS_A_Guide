@@ -32,8 +32,8 @@ const body = `<h1>4.2 — for Loops &amp; The EncounterSim Build</h1>
     <pre><code>javac EncounterSim.java
 java EncounterSim</code></pre>
     <p style="margin-top:0.4rem; margin-bottom:0;">
-        <strong>Step 3 (One-Shot Pass):</strong> Once your sandbox results match every walkthrough
-        example, unlock <code>EncounterSimCheck.java</code> below and aim to pass all
+        <strong>Step 3 (One-Shot Pass):</strong> Once your sandbox results match your predictions,
+        unlock <code>EncounterSimCheck.java</code> below and aim to pass all
         <strong>16 checks</strong> on your first run.
     </p>
 </div>
@@ -51,25 +51,17 @@ java EncounterSim</code></pre>
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
             When a party clears a stretch of dungeon levels from <code>startFloor</code> through
-            <code>endFloor</code>, the reward calculator sums up XP across every cleared floor.
-            Standard floors give <code>f * 100</code> XP, while every 5th floor (a Boss Floor)
-            replaces standard XP with a multiplied reward.
+            <code>endFloor</code>, the reward calculator totals the XP earned across every cleared
+            floor, giving standard floors base XP and rewarding every fifth floor as a Boss Floor.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>int startFloor</code> — first floor cleared (inclusive).</li>
-            <li><code>int endFloor</code> — last floor cleared (inclusive).</li>
-            <li><code>int bossMultiplier</code> — XP multiplier on Boss Floors (when <code>f % 5 == 0</code>).</li>
-            <li><strong>Returns (<code>int</code>):</strong> total XP across <code>startFloor .. endFloor</code>,
-                or <code>0</code> if <code>startFloor &gt; endFloor</code>.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>(1, 4, 3)</code> &rarr; <code>100 + 200 + 300 + 400 = 1000</code>.</li>
-            <li><code>(1, 5, 3)</code> &rarr; <code>1000 + (5 * 100 * 3) = 2500</code> (Floor 5 is
-                included and multiplied, not double-counted!).</li>
-            <li><code>(5, 5, 4)</code> &rarr; <code>2000</code>; <code>(6, 3, 2)</code> &rarr; <code>0</code>.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Walk one floor at a time from <code>startFloor</code> through <code>endFloor</code>
+            inclusive and sum the XP earned. Standard floors award 100 times the floor number in XP;
+            every fifth floor is a Boss Floor that awards that base XP multiplied by
+            <code>bossMultiplier</code> instead (not in addition to standard XP). Return
+            <code>0</code> if <code>startFloor</code> is greater than <code>endFloor</code>.
+        </p>
     </div>
 
     <div class="socratic">
@@ -110,26 +102,17 @@ java EncounterSim</code></pre>
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
             Before a party enters a floor, the dungeon scout computes a deterministic danger rating
-            for each room <code>r = 1 .. numRooms</code>:
+            for each room and counts how many rooms meet or exceed a threat threshold so the UI can
+            warn players about dangerous corridors.
         </p>
-        <pre><code>int danger = (r * seed + 17) % 100;</code></pre>
+        <h4>Rules</h4>
         <p>
-            Counting how many rooms meet or exceed <code>threshold</code> lets the UI warn players
-            about high-threat corridors.
+            Starting at room 1 and going one room at a time through <code>numRooms</code>, compute
+            each room's danger rating by multiplying the room number by <code>seed</code>, adding
+            17, and taking the remainder when divided by 100. Count and return how many rooms have a
+            danger rating that meets or exceeds <code>threshold</code> (returning <code>0</code> if
+            <code>numRooms</code> is not positive).
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>int numRooms</code> — number of rooms (1-based: <code>1 .. numRooms</code>;
-                returns <code>0</code> if <code>numRooms &lt;= 0</code>).</li>
-            <li><code>int seed</code> — procedural generator seed.</li>
-            <li><code>int threshold</code> — inclusive minimum danger rating counted as a spike.</li>
-        </ul>
-        <h4>Walkthrough Trace (<code>numRooms = 5, seed = 20</code>)</h4>
-        <ul class="param-list">
-            <li>Rooms 1–5 have danger <code>37, 57, 77, 97, 17</code>.</li>
-            <li>With <code>threshold = 57</code> &rarr; <code>3</code> spikes (<code>57 &gt;= 57</code>
-                counts!). With <code>threshold = 98</code> &rarr; <code>0</code>.</li>
-        </ul>
     </div>
 
     <div class="socratic">
@@ -164,21 +147,18 @@ java EncounterSim</code></pre>
     <div class="design-context">
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
-            Longest-consecutive-streak tracking appears constantly on AP FRQ 1. Walking rooms
-            <code>1 .. numRooms</code> (precondition: <code>trapCycle &gt; 0</code>), a room
-            <code>r</code> is <strong>unsafe</strong> if <code>r == bossRoom || r % trapCycle == 0</code>,
-            and <strong>safe</strong> otherwise. This helper reports the longest uninterrupted run of
-            safe rooms.
+            Longest-consecutive-streak tracking appears constantly on AP FRQ 1. This scout helper
+            scans a dungeon corridor and reports the longest uninterrupted stretch of safe rooms
+            where the party can march without hitting a trap or boss.
         </p>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>(10, 4, 9)</code> &rarr; unsafe are <code>4, 8, 9</code>; streaks are
-                <code>1..3</code> (3), <code>5..7</code> (3), <code>10</code> (1) &rarr; <code>3</code>.</li>
-            <li><code>(10, 6, 2)</code> &rarr; unsafe are <code>2, 6</code>; trailing rooms
-                <code>7..10</code> form a streak of <code>4</code> at the very end!</li>
-            <li><code>(7, 99, 99)</code> &rarr; all 7 rooms are safe &rarr; <code>7</code>.</li>
-            <li><code>(5, 1, 3)</code> &rarr; every room is divisible by <code>1</code> &rarr; <code>0</code>.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Walk one room at a time from room 1 through <code>numRooms</code> (with
+            <code>trapCycle</code> guaranteed positive). A room is unsafe if it is
+            <code>bossRoom</code> or if its room number is a multiple of <code>trapCycle</code>;
+            every other room is safe. Return the length of the longest consecutive run of safe
+            rooms.
+        </p>
     </div>
 
     <div class="socratic">
@@ -219,27 +199,23 @@ java EncounterSim</code></pre>
     <div class="design-context">
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
-            A hero enters a gauntlet of rooms <code>1 .. numRooms</code> with
-            <code>startingHP</code>. Each room triggers exactly one event based on divisibility, and
-            falling to <code>&lt;= 0</code> HP ends the run immediately so later healing fountains
-            cannot raise the dead.
+            A hero marches through a gauntlet of numbered rooms where each chamber triggers a
+            hazard, a healing fountain, or travel fatigue. Falling to 0 HP or below ends the run
+            immediately so later fountains cannot revive a defeated hero.
         </p>
-        <h4>Room Priority Rules &amp; Examples</h4>
-        <ul class="param-list">
-            <li><strong>Cursed Fountain</strong> (divisible by BOTH <code>trapCycle</code> and
-                <code>healCycle</code>): subtract <code>5</code> HP.</li>
-            <li><strong>Trap</strong> (else divisible by <code>trapCycle</code>): subtract
-                <code>r * 2</code> HP.</li>
-            <li><strong>Healing Fountain</strong> (else divisible by <code>healCycle</code>): add
-                <code>6</code> HP.</li>
-            <li><strong>Travel Fatigue</strong> (otherwise): subtract <code>1</code> HP.</li>
-            <li>If HP drops to <code>&lt;= 0</code> at the end of any room, return <code>0</code>
-                immediately! (If <code>numRooms &lt;= 0</code>, return <code>startingHP</code> or
-                <code>0</code> if <code>startingHP &lt;= 0</code>.)</li>
-            <li>Examples: <code>(20, 6, 2, 3) &rarr; 7</code>;
-                <code>(5, 4, 2, 3) &rarr; 0</code> (dies in Room 2);
-                <code>(20, 0, 2, 3) &rarr; 20</code>.</li>
-        </ul>
+        <h4>Room Priority Rules</h4>
+        <p>
+            Start with <code>startingHP</code> and walk one room at a time from room 1 through
+            <code>numRooms</code> (returning <code>0</code> immediately if <code>startingHP</code>
+            is not positive, or returning <code>startingHP</code> if <code>numRooms</code> is not
+            positive). Each room triggers exactly one event in priority order: if the room number is
+            a multiple of both <code>trapCycle</code> and <code>healCycle</code>, a Cursed Fountain
+            subtracts 5 HP; otherwise if it is a multiple of <code>trapCycle</code>, a Trap
+            subtracts 2 times the room number in HP; otherwise if it is a multiple of
+            <code>healCycle</code>, a Healing Fountain adds 6 HP; otherwise travel fatigue subtracts
+            1 HP. If HP drops to 0 or below at the end of any room, stop immediately and return
+            <code>0</code>; otherwise return the hero's HP after the last room.
+        </p>
     </div>
 
     <div class="socratic">

@@ -22,29 +22,27 @@ public class LoopTracer {
     }
 
     /**
-     * Builds an enchanted boundary banner with {@code pillars} copies of "[" + rune + "]"
-     * joined by "---" dividers (so there are {@code pillars - 1} dividers and no trailing "---").
-     * Returns "" if {@code pillars <= 0}.
+     * Builds an enchanted boundary banner with {@code pillars} bracketed copies of
+     * {@code rune} separated by "---" dividers, with no leading or trailing divider.
      *
      * @param rune    symbol placed inside each pillar
      * @param pillars number of pillars to construct
-     * @return formatted fencepost string
+     * @return formatted fencepost string, or an empty string if pillars is not positive
      */
     public static String buildRunedFence(String rune, int pillars) {
         return "";
     }
 
     /**
-     * Finds the first turn number (1, 2, 3, ...) at whose end the mage's mana reaches
-     * {@code targetMana}. On every turn, the mage gains {@code gainPerTurn}; every 3rd
-     * turn (turn % 3 == 0), {@code drainEveryThirdTurn} is subtracted before checking target.
-     * Returns 0 if already at target before Turn 1, or -1 if target can never be reached.
+     * Finds the first turn number (starting at Turn 1) at whose end the mage's mana reaches
+     * at least {@code targetMana}. Each turn the mage gains {@code gainPerTurn} mana, and on
+     * every third turn {@code drainEveryThirdTurn} is subtracted before checking the goal.
      *
      * @param startMana           initial mana before Turn 1
      * @param gainPerTurn         mana gained every turn
-     * @param drainEveryThirdTurn mana drained on turns divisible by 3
+     * @param drainEveryThirdTurn mana drained on every third turn
      * @param targetMana          goal mana to reach at the end of a turn
-     * @return winning turn number, 0 if already at target, or -1 if unreachable
+     * @return winning turn number, 0 if already at target before Turn 1, or -1 if unreachable
      */
     public static int firstTurnReachingMana(int startMana, int gainPerTurn, int drainEveryThirdTurn, int targetMana) {
         return 0;

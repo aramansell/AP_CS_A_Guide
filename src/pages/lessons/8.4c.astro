@@ -29,16 +29,12 @@ const body = `<h1>8.4c — Tile-Based Movement &amp; Wire It In</h1>
 
         <p>Update <code>placePlayer()</code> to save both position and the original tile.</p>
 
-        <p>Add movement:</p>
-        <pre><code>public boolean movePlayer(char direction) {
-    // Calculate new row/col based on N/S/E/W
-    // Check: is destination in bounds? Is it walkable ('.' or 'T')?
-    // Restore old tile: tiles[playerRow][playerCol] = floorUnderPlayer;
-    // Save new tile: floorUnderPlayer = tiles[newRow][newCol];
-    // Place player: tiles[newRow][newCol] = 'P';
-    // Update position
-    // Return true if move succeeded
-}</code></pre>
+        <p>Add <code>public boolean movePlayer(char direction)</code>: compute the destination row
+        and column from <code>'N'</code>, <code>'S'</code>, <code>'E'</code>, or <code>'W'</code>
+        and verify it is in bounds and walkable. If valid, restore <code>floorUnderPlayer</code>
+        onto the player's old tile, save the destination tile into <code>floorUnderPlayer</code>,
+        place <code>'P'</code> at the destination, update <code>playerRow</code> and
+        <code>playerCol</code>, and return <code>true</code>; otherwise return <code>false</code>.</p>
 
         <p>Walkable tiles: '.' (floor), 'T' (treasure), '+' (door). Blocked: '#' (wall),
         out of bounds. 'M' (monster) triggers combat — move onto it.</p>

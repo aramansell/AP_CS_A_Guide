@@ -59,17 +59,9 @@ Queen of Diamonds</span></code></pre>
 
     <h3>Iteration 2: Getters</h3>
 
-    <p>Since the fields are private, you need public methods to read them:</p>
-
-    <pre><code>public String getSuit() {
-    return suit;
-}
-
-public String getRank() {
-    return rank;
-}</code></pre>
-
-    <p>Now in CardTester: <code>c.getSuit()</code> works. Try it.</p>
+    <p>Since the fields are private, add two public accessor methods—<code>getSuit()</code> and
+    <code>getRank()</code>—that return each field's value. Then test <code>c.getSuit()</code> in
+    <code>CardTester</code>.</p>
 
     <h3>Iteration 3: The Constructor Trap</h3>
 
@@ -102,14 +94,11 @@ Card c = new Card();  // ERROR: no default constructor!</code></pre>
     <h3>Iteration 4: toString()</h3>
 
     <p>Right now <code>System.out.println(c)</code> prints garbage like
-    <code>Card@15db9742</code>. Add a toString():</p>
+    <code>Card@15db9742</code>. Add a public <code>toString()</code> method that returns the card
+    formatted as <code>"Ace of Spades"</code> (rank, <code>" of "</code>, suit), then print
+    <code>c</code> directly.</p>
 
-    <pre><code>public String toString() {
-    return rank + " of " + suit;
-}</code></pre>
-
-    <p>Now <code>System.out.println(c)</code> prints "Ace of Spades".
-    Why does it automatically call toString()? Check the docs.</p>
+    <p>Why does <code>println</code> automatically call <code>toString()</code>? Check the docs.</p>
 
     <div class="checklist">
         <h3>Checkpoint &#8212; Your Card class must have:</h3>

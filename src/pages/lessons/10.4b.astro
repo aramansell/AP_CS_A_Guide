@@ -22,38 +22,21 @@ const body = `<h1>10.4b — Shortest Path &amp; Wire It All In</h1>
     <p>Open the <a href="../docs/unit-10/backtracking.html">Recursive Dungeon
     (Student RPG Guide)</a>. Follow Part 2: Shortest Path.</p>
 
-    <p>Add to DungeonMap:</p>
-    <pre><code>// Return fewest steps from (r1,c1) to (r2,c2), or -1 if unreachable
-public int shortestPath(int r1, int c1, int r2, int c2,
-                        boolean[][] visited, int steps) {
-    // Base case: out of bounds or wall or visited
-    if (r1 < 0 || r1 >= tiles.length || c1 < 0 || c1 >= tiles[0].length)
-        return -1;
-    if (tiles[r1][c1] == '#' || visited[r1][c1])
-        return -1;
-    // Base case: reached target!
-    if (r1 == r2 && c1 == c2)
-        return steps;
-
-    visited[r1][c1] = true;
-
-    // Try all 4 directions
-    int up    = shortestPath(r1-1, c1, r2, c2, visited, steps + 1);
-    int down  = shortestPath(r1+1, c1, r2, c2, visited, steps + 1);
-    int left  = shortestPath(r1, c1-1, r2, c2, visited, steps + 1);
-    int right = shortestPath(r1, c1+1, r2, c2, visited, steps + 1);
-
-    visited[r1][c1] = false;  // BACKTRACK — release this tile
-
-    // Find the shortest valid path
-    int min = -1;
-    if (up    >= 0 && (min == -1 || up    < min)) min = up;
-    if (down  >= 0 && (min == -1 || down  < min)) min = down;
-    if (left  >= 0 && (min == -1 || left  < min)) min = left;
-    if (right >= 0 && (min == -1 || right < min)) min = right;
-
-    return min;
-}</code></pre>
+    <p>Add <code>public int shortestPath(int r1, int c1, int r2, int c2, boolean[][] visited, int steps)</code>
+    to <code>DungeonMap</code> to return the fewest steps from <code>(r1, c1)</code> to
+    <code>(r2, c2)</code>, or <code>-1</code> if unreachable:</p>
+    <ul>
+        <li>Return <code>-1</code> if <code>(r1, c1)</code> is out of bounds, is a wall
+            (<code>'#'</code>), or is already marked in <code>visited</code>.</li>
+        <li>Return <code>steps</code> immediately if <code>(r1, c1)</code> matches the target
+            <code>(r2, c2)</code>.</li>
+        <li>Otherwise mark <code>visited[r1][c1]</code> as <code>true</code>, recursively try all
+            four orthogonal directions with <code>steps + 1</code>, and then reset
+            <code>visited[r1][c1] = false</code> before returning so other routes can reuse this
+            tile.</li>
+        <li>Return the smallest non-negative path length among the four directions, or
+            <code>-1</code> if none reached the target.</li>
+    </ul>
 
     <div class="callout trap">
         <strong>Backtracking is Critical:</strong> After exploring all 4 directions,
@@ -89,17 +72,11 @@ public int shortestPath(int r1, int c1, int r2, int c2,
             One-time use.</li>
     </ul>
 
-    <p>Add a "use compass" command to your game loop:</p>
-    <pre><code>if (command.equals("compass") && inventory.contains("Compass")) {
-    int steps = map.shortestPath(playerRow, playerCol,
-                    exitRow, exitCol,
-                    new boolean[rows][cols], 0);
-    if (steps >= 0)
-        System.out.println("The compass needle spins. Exit: " + steps + " steps away.");
-    else
-        System.out.println("The compass spins wildly — no path found!");
-    inventory.remove("Compass");
-}</code></pre>
+    <p>Add a <code>"compass"</code> command to your game loop: when the player enters
+    <code>"compass"</code> and has <code>"Compass"</code> in their inventory, call
+    <code>shortestPath</code> from the player's position to the exit with a fresh
+    <code>boolean[rows][cols]</code> array and <code>0</code> starting steps, print the distance (or
+    report that no path exists if negative), and remove <code>"Compass"</code> from inventory.</p>
 
     <div class="tinker">
         <h3>Tinker: Dijkstra's Distance Map</h3>

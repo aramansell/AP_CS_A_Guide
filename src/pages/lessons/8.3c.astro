@@ -43,21 +43,11 @@ Player X: choose column (0-6) > 2</span></code></pre>
 
     <p>Create <code>ConnectFour.java</code>. Use a <code>char[][]</code>
     board of 6 rows &#215; 7 columns. The key difference from Tic-Tac-Toe:
-    the player only picks a COLUMN. The piece falls to the lowest
-    empty row in that column.</p>
-
-    <pre><code>// Drop a piece in the given column for the given player
-// Returns the row it landed in, or -1 if column is full
-public static int dropPiece(char[][] board, int col, char player) {
-    // Start from the BOTTOM row and go UP
-    for (int row = board.length - 1; row >= 0; row--) {
-        if (board[row][col] == ' ') {
-            board[row][col] = player;
-            return row;
-        }
-    }
-    return -1;  // column full
-}</code></pre>
+    the player only picks a COLUMN. Write
+    <code>public static int dropPiece(char[][] board, int col, char player)</code> to scan
+    <code>col</code> from the bottom row upward, place <code>player</code> in the first empty
+    (<code>' '</code>) cell and return that row index, or return <code>-1</code> if the column is
+    full.</p>
 
     <div class="socratic">
         <h3>Socratic Checkpoint</h3>
@@ -72,19 +62,10 @@ public static int dropPiece(char[][] board, int col, char player) {
 
     <h3>Win Detection: Four Directions</h3>
 
-    <p>Connect Four checks four directions from the last-placed piece.
-    For each direction (horizontal, vertical, diagonal-up, diagonal-down),
-    count how many same-color pieces are in a line.</p>
-
-    <pre><code>// Check if the player just won starting from (row, col)
-public static boolean checkWin(char[][] board, int row, int col, char player) {
-    // Check horizontal: count left + count right
-    // Check vertical: count down only (pieces only fall down)
-    // Check diagonal / : count up-left + down-right
-    // Check diagonal \\ : count up-right + down-left
-    // If any direction has >= 4, return true
-    return false;  // placeholder
-}</code></pre>
+    <p>Write <code>public static boolean checkWin(char[][] board, int row, int col, char player)</code>
+    to check whether the last-placed piece at <code>(row, col)</code> completed a line of four or
+    more matching pieces along any of the four directions (horizontal, vertical, diagonal
+    <code>/</code>, or diagonal <code>\\</code>).</p>
 
     <div class="bug-hunt">
         <h3>Bug Hunt</h3>

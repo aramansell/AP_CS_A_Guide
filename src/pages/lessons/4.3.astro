@@ -56,24 +56,13 @@ java ScrollCipher</code></pre>
             runes. Instead of scanning one character at a time, this helper compares each character
             to its right-hand neighbor and counts every matching pair.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>String spell</code> (precondition: <code>spell != null</code>) — the
-                incantation text to inspect, which may be empty (<code>""</code>) or 1 character long.</li>
-            <li><strong>Returns (<code>int</code>):</strong> the number of starting indices
-                <code>i</code> where the 1-character substring at <code>i</code> equals the
-                1-character substring at <code>i + 1</code>.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>"bookkeeper"</code> &rarr; <code>3</code> (pairs <code>"oo"</code> at 1–2,
-                <code>"kk"</code> at 3–4, and <code>"ee"</code> at 5–6).</li>
-            <li><code>"aaa"</code> &rarr; <code>2</code> (pairs at indices <code>0–1</code> and
-                <code>1–2</code> overlap, and both count!).</li>
-            <li><code>"dragon"</code> &rarr; <code>0</code> (no identical neighbors).</li>
-            <li><code>""</code> or <code>"x"</code> &rarr; <code>0</code> (fewer than two
-                characters means zero pairs exist, and it must not crash).</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Scan the non-null <code>spell</code> string and count every position where a character
+            matches the character immediately following it (overlapping matches, such as in three
+            identical letters in a row, all count). Return <code>0</code> safely if
+            <code>spell</code> has fewer than two characters.
+        </p>
     </div>
 
     <div class="socratic">
@@ -123,20 +112,12 @@ java ScrollCipher</code></pre>
             characters inside the original string), <code>reverseRunes</code> constructs and returns
             a brand-new <code>String</code> one character at a time.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>String scroll</code> (precondition: <code>scroll != null</code>) — the text to
-                reverse (may be <code>""</code> or a single character).</li>
-            <li><strong>Returns (<code>String</code>):</strong> a new string with the exact
-                characters of <code>scroll</code> in reverse order.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>"dragon"</code> &rarr; <code>"nogard"</code> (index <code>5</code> down to
-                index <code>0</code>).</li>
-            <li><code>"A"</code> &rarr; <code>"A"</code>, and <code>""</code> &rarr;
-                <code>""</code>.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Build and return a new string containing all characters of the non-null
+            <code>scroll</code> in reverse order. An empty or single-character string should return
+            unchanged.
+        </p>
     </div>
 
     <div class="socratic">
@@ -175,36 +156,19 @@ java ScrollCipher</code></pre>
     <div class="design-context">
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
-            To protect patrol orders, the guild uses a Caesar cipher across the 26 uppercase letters:
+            To protect patrol orders, the guild uses a Caesar cipher across the 26 uppercase letters
+            A–Z. One method handles <strong>both encryption and decryption</strong>: a positive
+            <code>shift</code> moves forward through the alphabet, while a negative
+            <code>shift</code> shifts backward to decode the scroll. Spaces and punctuation pass
+            through unchanged so sentences stay readable.
         </p>
-        <pre><code>String alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";</code></pre>
+        <h4>Rules</h4>
         <p>
-            One method handles <strong>both encryption and decryption</strong>: passing a positive
-            <code>shift</code> (like <code>+3</code>) moves forward in the alphabet, while passing a
-            negative <code>shift</code> (like <code>-3</code>) shifts backward to decode the scroll.
-            Spaces and punctuation must pass through unchanged so sentences stay readable.
+            Build a new string from the non-null <code>text</code> by shifting every uppercase letter
+            A–Z by <code>shift</code> positions around the 26-letter alphabet, wrapping around in
+            either direction (even when <code>shift</code> is negative, zero, or larger than 26).
+            Preserve spaces, digits, and all other characters as-is.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>String text</code> (precondition: <code>text != null</code>) — message
-                containing uppercase letters and possibly spaces, digits, or punctuation.</li>
-            <li><code>int shift</code> — signed shift amount (can be positive, <code>0</code>,
-                negative, or larger than <code>26</code>).</li>
-            <li><strong>Returns (<code>String</code>):</strong> a new string where each uppercase
-                <code>A–Z</code> character is shifted modulo <code>26</code> and every other
-                character is preserved as-is.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>("DRAGON Z", 3)</code> &rarr; <code>"GUDJRQ C"</code> (<code>Z</code> at index
-                <code>25</code> wraps around <code>0..25</code> to <code>C</code> at index
-                <code>2</code>; space stays <code>" "</code>).</li>
-            <li><code>("ABZ!", -2)</code> &rarr; <code>"YZX!"</code> (<code>A</code> at index
-                <code>0</code> wraps backward 2 steps to <code>Y</code> at index <code>24</code>;
-                <code>!</code> stays <code>"!"</code>).</li>
-            <li><code>("HAL", 27)</code> &rarr; <code>"IBM"</code> (shifting by <code>27</code>
-                wraps identically to <code>+1</code>).</li>
-        </ul>
     </div>
 
     <div class="socratic">
@@ -255,25 +219,13 @@ java ScrollCipher</code></pre>
             glyph! Removing substrings cleanly until none remain is one of the most classic AP CS A
             FRQ 1 String problems.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>String scroll</code> (precondition: <code>scroll != null</code>) — original
-                scroll text.</li>
-            <li><code>String glyph</code> (precondition: <code>glyph != null</code> and
-                <code>glyph.length() &gt; 0</code>) — non-empty target substring to erase.</li>
-            <li><strong>Returns (<code>String</code>):</strong> <code>scroll</code> with every
-                occurrence of <code>glyph</code> repeatedly spliced out until <code>glyph</code>
-                no longer appears anywhere.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>("hexed sword of hexes", "hex")</code> &rarr; <code>"ed sword of es"</code>.</li>
-            <li><code>("booook", "oo")</code> &rarr; <code>"bk"</code> (removing the first
-                <code>"oo"</code> leaves <code>"book"</code>, which creates a new
-                <code>"oo"</code> that must also be removed!).</li>
-            <li><code>("fireball", "zzz")</code> &rarr; <code>"fireball"</code> (never enters loop;
-                returns unchanged).</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Given a non-null <code>scroll</code> and a non-empty <code>glyph</code>, repeatedly
+            remove occurrences of <code>glyph</code> until <code>glyph</code> no longer appears
+            anywhere in the string—including any new occurrences formed when the surrounding pieces
+            join together. Return the resulting string.
+        </p>
     </div>
 
     <div class="socratic">

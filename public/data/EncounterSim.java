@@ -8,38 +8,38 @@
 public class EncounterSim {
 
     /**
-     * Computes the total XP earned by clearing floors {@code startFloor} through {@code endFloor}
-     * inclusive. Standard floors award {@code f * 100} XP; every 5th floor ({@code f % 5 == 0})
-     * is a Boss Floor awarding {@code f * 100 * bossMultiplier} XP instead. Returns 0 if
-     * {@code startFloor > endFloor}.
+     * Computes the total XP earned by clearing floors from {@code startFloor} through
+     * {@code endFloor} inclusive. Standard floors award 100 times the floor number in XP;
+     * every fifth floor is a Boss Floor awarding that base XP multiplied by
+     * {@code bossMultiplier} instead.
      *
      * @param startFloor     first floor cleared (inclusive)
      * @param endFloor       last floor cleared (inclusive)
      * @param bossMultiplier XP multiplier applied on Boss Floors (multiples of 5)
-     * @return total XP earned across the floor range
+     * @return total XP earned across the floor range, or 0 if startFloor > endFloor
      */
     public static int totalScaledXP(int startFloor, int endFloor, int bossMultiplier) {
         return 0;
     }
 
     /**
-     * Scans rooms {@code r = 1 .. numRooms} inclusive using the generator formula
-     * {@code int danger = (r * seed + 17) % 100;} and counts how many rooms have
-     * {@code danger >= threshold}. Returns 0 if {@code numRooms <= 0}.
+     * Scans rooms starting at room 1 through {@code numRooms}, computing each room's danger
+     * rating as the room number times {@code seed}, plus 17, modulo 100, and counts how many
+     * rooms meet or exceed {@code threshold}.
      *
      * @param numRooms  number of rooms to inspect
      * @param seed      procedural danger seed
      * @param threshold inclusive danger cutoff
-     * @return count of rooms meeting or exceeding threshold
+     * @return count of rooms meeting or exceeding threshold (0 if numRooms is not positive)
      */
     public static int countDangerSpikes(int numRooms, int seed, int threshold) {
         return 0;
     }
 
     /**
-     * Walks rooms {@code 1 .. numRooms} inclusive (precondition: {@code trapCycle > 0}).
-     * A room {@code r} is unsafe if {@code r == bossRoom || r % trapCycle == 0}; otherwise it is safe.
-     * Tracks and returns the length of the longest consecutive streak of safe rooms.
+     * Walks rooms starting at room 1 through {@code numRooms} (with {@code trapCycle} positive).
+     * A room is unsafe if it is {@code bossRoom} or a multiple of {@code trapCycle}; otherwise
+     * it is safe. Tracks and returns the length of the longest consecutive streak of safe rooms.
      *
      * @param numRooms  total rooms in the dungeon
      * @param trapCycle interval of trap rooms (every trapCycle-th room is unsafe)
@@ -51,18 +51,17 @@ public class EncounterSim {
     }
 
     /**
-     * Simulates a hero starting at {@code startingHP} walking rooms {@code 1 .. numRooms}:
-     * - Divisible by BOTH trapCycle and healCycle (Cursed Fountain): subtract 5 HP.
-     * - Else divisible by trapCycle: subtract {@code r * 2} HP.
-     * - Else divisible by healCycle: add 6 HP.
-     * - Otherwise: subtract 1 HP (travel fatigue).
-     * If HP drops to <= 0 at the end of any room, immediately return 0 (no future heals!).
+     * Simulates a hero starting at {@code startingHP} walking from room 1 through {@code numRooms}.
+     * Each room triggers one event in priority order: a Cursed Fountain (-5 HP) if divisible by
+     * both cycles, else a Trap (-2 times the room number) if divisible by {@code trapCycle}, else
+     * a Healing Fountain (+6 HP) if divisible by {@code healCycle}, else travel fatigue (-1 HP).
+     * Falling to 0 HP or below at the end of any room immediately ends the run and returns 0.
      *
      * @param startingHP hero HP before Room 1
      * @param numRooms   number of rooms to traverse
      * @param trapCycle  interval of trap rooms
      * @param healCycle  interval of healing rooms
-     * @return hero HP after room numRooms (or 0 immediately on death)
+     * @return hero HP after the last room, or 0 immediately upon defeat
      */
     public static int simulateGauntletHP(int startingHP, int numRooms, int trapCycle, int healCycle) {
         return 0;

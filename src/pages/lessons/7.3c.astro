@@ -37,42 +37,14 @@ const body = `<h1>7.3c &#8212; Leaderboard: ArrayList of Objects</h1>
 
     <h3>Build It: Player Class + Leaderboard</h3>
 
-    <p>Create <code>Player.java</code>:</p>
+    <p>Create <code>Player.java</code> with private <code>name</code> (<code>String</code>) and
+    <code>score</code> (<code>int</code>) fields, a constructor that sets both, getters
+    <code>getName()</code> and <code>getScore()</code>, and a <code>toString()</code> formatted as
+    <code>"&lt;name&gt; - &lt;score&gt;"</code>.</p>
 
-    <pre><code>public class Player {
-    private String name;
-    private int score;
-
-    public Player(String name, int score) {
-        this.name = name;
-        this.score = score;
-    }
-
-    public String getName() { return name; }
-    public int getScore() { return score; }
-
-    public String toString() {
-        return name + " - " + score;
-    }
-}</code></pre>
-
-    <p>Create <code>Leaderboard.java</code>. Add at least 5 players:</p>
-
-    <pre><code>import java.util.ArrayList;
-
-public class Leaderboard {
-    public static void main(String[] args) {
-        ArrayList&lt;Player&gt; players = new ArrayList&lt;&gt;();
-
-        players.add(new Player("Alice", 2150));
-        players.add(new Player("Bob", 1720));
-        players.add(new Player("Charlie", 1610));
-        players.add(new Player("Diana", 1880));
-        players.add(new Player("Eve", 1540));
-
-        // YOUR CODE: print unsorted
-    }
-}</code></pre>
+    <p>Create <code>Leaderboard.java</code> with an <code>ArrayList&lt;Player&gt;</code>, add at
+    least 5 players (e.g., Alice 2150, Bob 1720, Charlie 1610, Diana 1880, Eve 1540), and print
+    the unsorted list.</p>
 
     <h3>The Sort Challenge</h3>
 
@@ -87,19 +59,11 @@ public class Leaderboard {
     it is the sort you are about to write, so this challenge is the exam-day version,
     not a warm-up for the library call.</p>
 
-    <pre><code>// Selection sort by score (descending)
-for (int i = 0; i < players.size() - 1; i++) {
-    int maxIndex = i;
-    for (int j = i + 1; j < players.size(); j++) {
-        if (players.get(j).getScore() > players.get(maxIndex).getScore()) {
-            maxIndex = j;
-        }
-    }
-    // swap players[i] with players[maxIndex]
-    Player temp = players.get(i);
-    players.set(i, players.get(maxIndex));
-    players.set(maxIndex, temp);
-}</code></pre>
+    <p>Implement descending selection sort on your <code>ArrayList&lt;Player&gt;</code>: for each
+    position <code>i</code> before the last element, scan the remaining elements starting after
+    <code>i</code> to find the index of the highest score (<code>maxIndex</code>), then swap the
+    elements at <code>i</code> and <code>maxIndex</code> using <code>get</code> and
+    <code>set</code>.</p>
 
     <div class="socratic">
         <h3>Socratic Checkpoint</h3>

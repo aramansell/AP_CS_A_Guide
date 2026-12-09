@@ -59,17 +59,8 @@ Player player = new Player("Hero", 25, 25, 14, 12, 16, 10);
 // Replace: if (playerHP > 0)      → if (player.isAlive())
 // Replace: playerHP += healAmt    → player.heal(healAmt)</code></pre>
 
-    <p>Do the same for monsters:</p>
-    <pre><code>// BEFORE
-int monsterHP = 10;
-int monsterAC = 12;
-String monsterName = "Goblin";
-
-// AFTER
-Monster monster = new Monster("Goblin", 10, 10, 12, 2, 6);
-
-// Replace: monsterHP -= dmg   → monster.takeDamage(dmg)
-// Replace: if (monsterHP > 0) → if (monster.isAlive())</code></pre>
+    <p>Apply the same refactor to monsters: replace the scattered monster variables with a
+    <code>Monster</code> object and swap raw HP updates and alive checks for its methods.</p>
 
     <div class="callout trap">
         <strong>Watch Out:</strong> runCombat() currently takes individual int/String

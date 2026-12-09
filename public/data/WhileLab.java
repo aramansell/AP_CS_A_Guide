@@ -9,14 +9,13 @@ public class WhileLab {
 
     /**
      * Simulates how many rounds a hero with {@code startingHP} survives in a poison swamp.
-     * Each round: (1) poison subtracts {@code poisonPerRound}; (2) ONLY if HP > 0 does
-     * the amulet add {@code regenPerRound}. Returns 0 if {@code startingHP <= 0}, -1 if
-     * the hero survives forever, or the exact round count endured before dying.
+     * Each round, poison deals {@code poisonPerRound} damage first; only if the hero is still
+     * alive afterward does the amulet restore {@code regenPerRound} HP.
      *
      * @param startingHP     initial hero HP
      * @param poisonPerRound damage taken at the start of each round
      * @param regenPerRound  healing received at the end of each round if still alive
-     * @return 0 if dead on entry, -1 if infinite survival, or rounds survived
+     * @return 0 if dead on entry, -1 if the hero survives forever, or rounds endured before falling
      */
     public static int roundsToSurvivePoison(int startingHP, int poisonPerRound, int regenPerRound) {
         return 0;
@@ -46,11 +45,10 @@ public class WhileLab {
 
     /**
      * Counts how many Collatz (Hailstone) steps it takes for {@code startingEnergy} to
-     * stabilize at 1: while energy > 1, divide even values by 2 and transform odd values
-     * to {@code energy * 3 + 1}. Returns 0 if {@code startingEnergy <= 1}.
+     * stabilize at 1: on each step, even values halve and odd values triple and add 1.
      *
      * @param startingEnergy initial crystal energy
-     * @return transformation steps required to reach 1
+     * @return transformation steps required to reach 1 (0 if startingEnergy is 1 or less)
      */
     public static int manaCrystalSteps(int startingEnergy) {
         return 0;

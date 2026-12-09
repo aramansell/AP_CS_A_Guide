@@ -11,16 +11,17 @@ public class Combat {
 
     /**
      * Evaluates a single d20 attack roll against Armor Class.
-     * When {@code canCrit} is true: natural 20 always hits for {@code baseDamage * 2};
-     * natural 1 always misses for 0 damage. Otherwise (or if {@code canCrit} is false),
-     * hits for {@code baseDamage} whenever {@code d20Roll + attackBonus >= targetAC}.
+     * When {@code canCrit} is true, a natural 20 always hits for double {@code baseDamage}
+     * and a natural 1 always misses for 0 damage. Otherwise (or if {@code canCrit} is false),
+     * the strike hits for {@code baseDamage} whenever the roll plus {@code attackBonus} meets
+     * or exceeds {@code targetAC}.
      *
      * @param d20Roll     raw 1..20 die value
      * @param attackBonus attacker modifier
      * @param targetAC    defender Armor Class
      * @param baseDamage  weapon/spell damage on a standard hit
      * @param canCrit     true for players/bosses; false for standard monsters
-     * @return final damage dealt (0 on miss, baseDamage on hit, 2*baseDamage on crit)
+     * @return final damage dealt (0 on miss, baseDamage on hit, double baseDamage on crit)
      */
     public static int evaluateStrike(int d20Roll, int attackBonus, int targetAC, int baseDamage, boolean canCrit) {
         return 0;
@@ -28,8 +29,8 @@ public class Combat {
 
     /**
      * Rolls a d20 and damage die via {@code Dice.roll}, delegates rule resolution to
-     * {@code evaluateStrike(..., true)}, prints a combat log line for {@code targetName},
-     * and returns the final damage dealt.
+     * {@code evaluateStrike} with critical hits enabled, prints a combat log line for
+     * {@code targetName}, and returns the final damage dealt.
      *
      * @param attackBonus hero attack modifier
      * @param targetAC    target Armor Class
@@ -43,7 +44,7 @@ public class Combat {
 
     /**
      * Rolls a d20 and damage die via {@code Dice.roll}, delegates rule resolution to
-     * {@code evaluateStrike(..., false)} (standard monsters cannot crit or auto-fumble),
+     * {@code evaluateStrike} without critical hits (standard monsters cannot crit or auto-fumble),
      * prints a combat log line for {@code monsterName}, and returns the final damage dealt.
      *
      * @param attackBonus monster attack modifier
@@ -59,12 +60,12 @@ public class Combat {
     // ---- Day 2 (3.6b): Tactical Round, Mitigation & Stances ----
 
     /**
-     * Applies defending stance halving ({@code rawDamage / 2}) and {@code flatShield}
-     * absorption to incoming {@code rawDamage}, clamping net damage >= 0 (shields never heal!)
-     * and clamping remaining HP >= 0 (no negative overkill HP).
+     * Applies defending stance halving (integer division) and {@code flatShield} absorption
+     * to incoming {@code rawDamage}, ensuring net damage never goes negative (shields never heal)
+     * and remaining HP never drops below 0.
      *
      * @param currentHP   defender HP before hit
-     * @param rawDamage   incoming attack damage (<= 0 leaves HP unchanged)
+     * @param rawDamage   incoming attack damage (0 or less leaves HP unchanged)
      * @param isDefending true if defender halved incoming damage first
      * @param flatShield  flat damage subtracted after halving
      * @return defender HP after mitigation and clamping
@@ -75,7 +76,7 @@ public class Combat {
 
     /**
      * Resolves one live combat round: player strikes first via {@code playerAttack}, reducing
-     * {@code monsterHP}; ONLY if {@code monsterHP > 0} does the monster counterattack via
+     * {@code monsterHP}; only if the monster survives does it counterattack via
      * {@code monsterAttack}. Returns the monster's updated HP.
      *
      * @param playerAtk   hero attack bonus

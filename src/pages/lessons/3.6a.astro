@@ -58,15 +58,16 @@ java Combat</code></pre>
             verify Natural 20 crits, Natural 1 fumbles, and exact AC ties without hoping luck strikes
             in 100 random runs.
         </p>
-        <h4>5e Strike Rules &amp; Parameters</h4>
-        <ul class="param-list">
-            <li><code>canCrit == true</code> (Players &amp; Bosses): <code>d20Roll == 20</code>
-                always hits for <code>baseDamage * 2</code>; <code>d20Roll == 1</code> always misses
-                for <code>0</code> damage, regardless of <code>attackBonus</code> or <code>targetAC</code>.</li>
-            <li>Standard attack (any other roll, or whenever <code>canCrit == false</code>): if
-                <code>d20Roll + attackBonus &gt;= targetAC</code> ("meets it, beats it"), return
-                <code>baseDamage</code>; otherwise return <code>0</code>.</li>
-        </ul>
+        <h4>5e Strike Rules</h4>
+        <p>
+            When critical hits are enabled (<code>canCrit</code> is true, for players and bosses), a
+            natural 20 always hits for double <code>baseDamage</code> and a natural 1 always misses
+            for <code>0</code> damage, regardless of <code>attackBonus</code> or
+            <code>targetAC</code>. For any other roll—or whenever <code>canCrit</code> is false—the
+            strike hits for <code>baseDamage</code> if the roll plus <code>attackBonus</code> meets
+            or exceeds <code>targetAC</code> ("meets it, beats it"), and otherwise misses for
+            <code>0</code> damage.
+        </p>
     </div>
 
     <div class="socratic">
@@ -116,12 +117,13 @@ java Combat</code></pre>
         <h4>Signatures &amp; Behavior</h4>
         <ul class="param-list">
             <li><code>public static int playerAttack(int attackBonus, int targetAC, int damageDie, String targetName)</code>
-                — rolls <code>d20 = Dice.roll(20)</code> and <code>baseDmg = Dice.roll(damageDie)</code>,
-                calls <code>evaluateStrike(d20, attackBonus, targetAC, baseDmg, true)</code>, prints
-                a combat log line naming <code>targetName</code>, and returns damage dealt.</li>
+                — rolls a 20-sided attack die and a <code>damageDie</code>-sided damage die with
+                <code>Dice.roll</code>, resolves the strike through <code>evaluateStrike</code> with
+                critical hits enabled, prints a combat log line naming <code>targetName</code>, and
+                returns the damage dealt.</li>
             <li><code>public static int monsterAttack(int attackBonus, int targetAC, int damageDie, String monsterName)</code>
-                — same steps, except calls <code>evaluateStrike(..., false)</code> (monsters cannot
-                crit or auto-fumble).</li>
+                — follows the same flow using <code>monsterName</code>, except standard monsters
+                cannot crit or auto-fumble.</li>
         </ul>
     </div>
 

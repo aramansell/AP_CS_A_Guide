@@ -44,19 +44,14 @@ Final balance: $600.00</span></code></pre>
         <li><code>private double balance</code></li>
     </ul>
 
-    <p>Start with a constructor and getters (same pattern as Card).
-    Then add these methods:</p>
-
-    <pre><code>public void deposit(double amount) {
-    // YOUR CODE: add amount to balance
-    // Print the new balance
-}
-
-public void withdraw(double amount) {
-    // YOUR CODE: subtract amount from balance
-    // BUT FIRST: check if balance >= amount
-    // If not, print "INSUFFICIENT FUNDS" and DO NOT change balance
-}</code></pre>
+    <p>Start with a constructor and getters (same pattern as Card), then add two mutator methods:</p>
+    <ul>
+        <li><code>deposit(double amount)</code> &#8212; increases the balance by <code>amount</code>
+            and prints the deposit and new balance.</li>
+        <li><code>withdraw(double amount)</code> &#8212; decreases the balance by <code>amount</code>
+            and prints the new balance only if there is enough money in the account; otherwise
+            prints <code>"INSUFFICIENT FUNDS"</code> and leaves the balance unchanged.</li>
+    </ul>
 
     <div class="bug-hunt">
         <h3>Bug Hunt</h3>

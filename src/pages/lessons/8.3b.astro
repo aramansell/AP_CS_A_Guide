@@ -85,26 +85,9 @@ Player X: enter row col > 1 1
 
     <h3>Iteration 2: Place Moves</h3>
 
-    <p>Add Scanner and let two players alternate:</p>
-
-    <pre><code>Scanner input = new Scanner(System.in);
-char currentPlayer = 'X';
-
-while (true) {
-    System.out.print("Player " + currentPlayer + ": enter row col > ");
-    int row = input.nextInt();
-    int col = input.nextInt();
-
-    board[row][col] = currentPlayer;
-    printBoard(board);
-
-    // Switch player
-    if (currentPlayer == 'X') {
-        currentPlayer = 'O';
-    } else {
-        currentPlayer = 'X';
-    }
-}</code></pre>
+    <p>Add a <code>Scanner</code> loop that alternates turns starting with <code>'X'</code>: prompt
+    the current player for a row and column, place their mark on <code>board</code>, reprint the
+    board, and switch turns between <code>'X'</code> and <code>'O'</code>.</p>
 
     <div class="bug-hunt">
         <h3>Bug Hunt</h3>
@@ -116,22 +99,10 @@ while (true) {
 
     <h3>Iteration 3: Win Detection (The Hard Part)</h3>
 
-    <p>You need to check 8 possible wins: 3 rows, 3 columns, 2 diagonals.
-    DO NOT write 8 separate if-statements. Use loops:</p>
-
-    <pre><code>public static boolean checkWin(char[][] board, char player) {
-    // Check rows
-    for (int r = 0; r < 3; r++) {
-        if (board[r][0] == player &&
-            board[r][1] == player &&
-            board[r][2] == player) {
-            return true;
-        }
-    }
-    // YOUR CODE: check columns (same idea, swap r and c)
-    // YOUR CODE: check two diagonals
-    return false;
-}</code></pre>
+    <p>Write <code>public static boolean checkWin(char[][] board, char player)</code> to detect all
+    8 possible wins (3 rows, 3 columns, and 2 diagonals). Rather than writing 8 separate
+    <code>if</code> statements, use loops across the rows and columns alongside the two diagonal
+    checks.</p>
 
     <div class="tinker">
         <h3>Tinker Challenge</h3>

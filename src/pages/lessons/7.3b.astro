@@ -74,35 +74,19 @@ public class PlaylistManager {
 
     <h3>Iteration 2: Add and Remove</h3>
 
-    <p>Add Scanner and let the user manage the playlist:</p>
-
-    <pre><code>import java.util.Scanner;
-
-// ... inside main, after the initial songs:
-Scanner input = new Scanner(System.in);
-
-while (true) {
-    System.out.print("Add, Remove, Print, or Quit? ");
-    String cmd = input.nextLine();
-
-    if (cmd.equalsIgnoreCase("add")) {
-        System.out.print("Song: ");
-        songs.add(input.nextLine());
-    } else if (cmd.equalsIgnoreCase("remove")) {
-        System.out.print("Number to remove: ");
-        int num = input.nextInt();
-        input.nextLine();  // buffer trap!
-        songs.remove(num - 1);  // why -1?
-    } else if (cmd.equalsIgnoreCase("print")) {
-        // print loop here
-    } else if (cmd.equalsIgnoreCase("quit")) {
-        break;
-    }
-}</code></pre>
+    <p>Add a <code>Scanner</code> and loop so the user can manage the playlist by prompting
+    <code>"Add, Remove, Print, or Quit? "</code>. Handle each command case-insensitively:</p>
+    <ul>
+        <li><strong>Add:</strong> prompt for a song title and append it to the list.</li>
+        <li><strong>Remove:</strong> prompt for a 1-based song number, clear the leftover newline
+            buffer after reading the integer, and remove the corresponding 0-based index.</li>
+        <li><strong>Print:</strong> print the numbered playlist.</li>
+        <li><strong>Quit:</strong> exit the command loop.</li>
+    </ul>
 
     <p><strong>One flag:</strong> <code>equalsIgnoreCase</code> is not on the exam
-    sheet. It works, and the sheet-only version lowercases both sides:
-    <code>cmd.toLowerCase().equals("add")</code>. All four commands above take the same
+    sheet. It works, and the sheet-only version lowercases the input first
+    (e.g., <code>cmd.toLowerCase().equals("add")</code>). All four commands above take the same
     swap. See the <a href="../exam/java-quick-reference.html">Java Quick Reference</a>.</p>
 
     <div class="bug-hunt">
@@ -114,17 +98,9 @@ while (true) {
 
     <h3>Iteration 3: Shuffle</h3>
 
-    <p>Add a shuffle command. The algorithm is the same swap pattern
-    you used for Card Deck, but <code>songs.get(i)</code> and
-    <code>songs.set(i, value)</code> replace array bracket access:</p>
-
-    <pre><code>// Shuffle: same swap algorithm, ArrayList-style
-for (int i = 0; i < songs.size(); i++) {
-    int swapIndex = (int) (Math.random() * songs.size());
-    String temp = songs.get(i);
-    songs.set(i, songs.get(swapIndex));
-    songs.set(swapIndex, temp);
-}</code></pre>
+    <p>Add a shuffle command using the same random-swap pattern you used for Card Deck, replacing
+    array bracket access with <code>ArrayList</code> methods (<code>size()</code>,
+    <code>get()</code>, and <code>set()</code>).</p>
 
     <div class="checklist">
         <h3>Checkpoint &#8212; your playlist must:</h3>

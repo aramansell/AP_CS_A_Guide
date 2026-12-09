@@ -60,27 +60,13 @@ while (val &lt; limit) {
             the engine's Telemetry Guard predicts <em>how many times the body will execute</em>—and
             refuses to hang if a bad <code>step</code> would cause an infinite loop.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>int start</code> — initial value of <code>val</code> before the loop begins.</li>
-            <li><code>int limit</code> — exclusive upper bound (<code>val &lt; limit</code>).</li>
-            <li><code>int step</code> — amount added to <code>val</code> each iteration (may be
-                positive, <code>0</code>, or negative!).</li>
-            <li><strong>Returns (<code>int</code>):</strong> exact number of loop iterations,
-                <code>0</code> if the loop never enters, or <code>-1</code> if it would run forever.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>(0, 10, 3)</code> &rarr; <code>4</code> (<code>val</code> visits
-                <code>0, 3, 6, 9</code>; stops at <code>12</code>).</li>
-            <li><code>(2, 10, 4)</code> &rarr; <code>2</code> (<code>val</code> visits
-                <code>2, 6</code>; stops when <code>val == 10</code> because
-                <code>10 &lt; 10</code> is <code>false</code>).</li>
-            <li><code>(12, 10, 0)</code> &rarr; <code>0</code> (condition <code>12 &lt; 10</code>
-                is immediately <code>false</code>, so <code>step == 0</code> never executes!).</li>
-            <li><code>(0, 10, 0)</code> or <code>(0, 10, -2)</code> &rarr; <code>-1</code>
-                (starts inside the loop and never progresses toward <code>limit</code>).</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Given initial value <code>start</code>, exclusive upper bound <code>limit</code>, and
+            per-iteration increment <code>step</code> (which may be positive, zero, or negative),
+            return the exact number of times the loop body executes—<code>0</code> if the loop never
+            enters, or <code>-1</code> if it would run forever.
+        </p>
     </div>
 
     <div class="socratic">
@@ -89,9 +75,9 @@ while (val &lt; limit) {
         <ol>
             <li><strong>Guard Priority (Edge Case):</strong> Suppose you check
                 <code>if (step &lt;= 0) return -1;</code> <em>before</em> checking
-                <code>if (start &gt;= limit) return 0;</code>. Which walkthrough example breaks that
-                order, and what exact order of <code>if</code> guards prevents both false
-                <code>-1</code>s and infinite loops?</li>
+                <code>if (start &gt;= limit) return 0;</code>. Which sandbox case (such as
+                <code>(12, 10, 0)</code>) breaks that order, and what exact order of <code>if</code>
+                guards prevents both false <code>-1</code>s and infinite loops?</li>
             <li><strong>Local Variables &amp; Simulation Loop:</strong> Once past the guards, what
                 local variables do you declare, and what <code>while</code> loop counts the exact
                 number of executions without an off-by-one error on <code>(2, 10, 4)</code>?</li>
@@ -126,21 +112,13 @@ while (val &lt; limit) {
             like a real fence with 3 posts has only 2 rails between them, joining <em>N</em> items
             with <em>N - 1</em> separators is the classic <strong>Fencepost Problem</strong>.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>String rune</code> (precondition: <code>rune != null</code>) — label inside
-                each pillar.</li>
-            <li><code>int pillars</code> — number of pillars to place.</li>
-            <li><strong>Returns (<code>String</code>):</strong> <code>pillars</code> posts connected
-                by <code>pillars - 1</code> dividers (no leading or trailing <code>"---"</code>), or
-                <code>""</code> if <code>pillars &lt;= 0</code>.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>("*", 3)</code> &rarr; <code>"[*]---[*]---[*]"</code> (3 posts, 2 dividers).</li>
-            <li><code>("SOL", 1)</code> &rarr; <code>"[SOL]"</code> (1 post, 0 dividers).</li>
-            <li><code>("*", 0)</code> or <code>("*", -2)</code> &rarr; <code>""</code>.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Build a string containing <code>pillars</code> posts—each formatted as the
+            <code>rune</code> wrapped in square brackets—with <code>---</code> dividers only
+            <em>between</em> adjacent posts (no leading or trailing divider). Return an empty string
+            if <code>pillars</code> is not positive.
+        </p>
     </div>
 
     <div class="socratic">
@@ -185,31 +163,16 @@ while (val &lt; limit) {
             finally hits <code>targetMana</code> to cast their escape spell—or detects that the
             curse permanently traps them below the goal.
         </p>
-        <h4>Turn Simulation Rules &amp; Parameters</h4>
-        <ul class="param-list">
-            <li>If <code>startMana &gt;= targetMana</code> before Turn 1, return <code>0</code>.</li>
-            <li>On each turn <code>turn = 1, 2, 3, ...</code>:
-                <ol>
-                    <li>Add <code>gainPerTurn</code> to <code>mana</code>.</li>
-                    <li>If <code>turn % 3 == 0</code>, subtract <code>drainEveryThirdTurn</code>.</li>
-                    <li>At the end of the turn, if <code>mana &gt;= targetMana</code>, return
-                        <code>turn</code>.</li>
-                </ol>
-            </li>
-            <li><strong>Returns (<code>int</code>):</strong> first winning turn number,
-                <code>0</code> if already at target, or <code>-1</code> if <code>targetMana</code>
-                can never be reached.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>(0, 5, 4, 15)</code> &rarr; <code>4</code> (T1: <code>5</code>, T2:
-                <code>10</code>, T3: <code>10 + 5 - 4 = 11</code>, T4: <code>11 + 5 = 16 &gt;= 15</code>).</li>
-            <li><code>(6, 2, 10, 10)</code> &rarr; <code>2</code> (3-turn net is negative
-                <code>6 - 10 = -4</code>, yet Turn 1 reaches <code>8</code> and Turn 2 reaches
-                <code>10</code> <em>before</em> Turn 3's drain hits!).</li>
-            <li><code>(0, 2, 6, 10)</code> &rarr; <code>-1</code> (every 3 turns nets
-                <code>0</code>, so mana cycles <code>2, 4, 0, 2, 4, 0...</code> forever).</li>
-        </ul>
+        <h4>Turn Rules</h4>
+        <p>
+            Starting from <code>startMana</code>, return <code>0</code> immediately if the wizard
+            already has at least <code>targetMana</code> before Turn 1. Otherwise simulate one turn
+            at a time starting at Turn 1: each turn the wizard gains <code>gainPerTurn</code> mana,
+            and on every third turn the curse also subtracts <code>drainEveryThirdTurn</code> mana.
+            Check at the end of each turn whether mana is at least <code>targetMana</code> and
+            return that turn number as soon as it is. If <code>targetMana</code> can never be
+            reached, return <code>-1</code>.
+        </p>
     </div>
 
     <div class="socratic">
@@ -233,7 +196,7 @@ while (val &lt; limit) {
         <h3>Draft &amp; Test in <code>LoopTracer.java</code></h3>
         <ol>
             <li>Write your complete <code>firstTurnReachingMana</code> method body, copy it into
-                <code>LoopTracer.java</code>, and verify all four walkthrough scenarios in
+                <code>LoopTracer.java</code>, and verify all four sandbox scenarios in
                 <code>java LoopTracer</code>?</li>
         </ol>
     </div>
@@ -261,13 +224,12 @@ for (int i = 1; i &lt;= n; i++) {
         steps++;
     }
 }</code></pre>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>int n</code> — upper bound of both loops (if <code>n &lt;= 0</code>, return
-                <code>0</code>).</li>
-            <li><strong>Returns (<code>int</code>):</strong> total executions of
-                <code>steps++</code>.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Return the total number of times the inner <code>steps++</code> statement executes for
+            the given upper bound <code>n</code> (returning <code>0</code> if <code>n</code> is not
+            positive).
+        </p>
     </div>
 
     <div class="socratic">

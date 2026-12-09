@@ -23,15 +23,10 @@ const body = `<h1>10.4c — Procedural Dungeon &amp; Course Retrospective</h1>
 
     <h3>Part 1: Guaranteed Solvable — The Post-Generation Check</h3>
 
-    <p>Add a <code>generate()</code> method to DungeonMap that creates a random
-    map AND verifies a path exists before returning it:</p>
-
-    <pre><code>public void generate(int rows, int cols) {
-    do {
-        randomFill(rows, cols);  // fill with random walls/floors
-        placePlayerAndExit();     // place 'P' and 'E' on floor tiles
-    } while (!hasPath());        // regenerate if no path exists
-}</code></pre>
+    <p>Add a <code>public void generate(int rows, int cols)</code> method to
+    <code>DungeonMap</code> that repeatedly generates a random map (<code>randomFill</code>) and
+    places <code>'P'</code> and <code>'E'</code> (<code>placePlayerAndExit</code>) until
+    <code>hasPath()</code> confirms a path exists.</p>
 
     <p>The condition for <code>hasPath()</code>: your <code>reveal()</code> from
     10.4a starts at the player's tile. If it doesn't count the exit tile, no path

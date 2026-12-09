@@ -58,31 +58,14 @@ java DungeonLoop</code></pre>
             will call over and over. Given fixed attack values, it resolves a single one-on-one
             fight to the finish and tells the caller how much HP the hero came out with.
         </p>
-        <h4>Turn Rules, Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>int playerHP</code>, <code>int monsterHP</code> — starting HP of each fighter.</li>
-            <li><code>int playerDmgPerHit</code>, <code>int monsterDmgPerHit</code> — flat damage
-                dealt per strike.</li>
-            <li><strong>Combat Sequence:</strong> While both fighters are alive
-                (<code>HP &gt; 0</code>): (1) player strikes first, subtracting
-                <code>playerDmgPerHit</code> from <code>monsterHP</code>; (2) <em>only if the
-                monster is still alive</em> (<code>monsterHP &gt; 0</code>), the monster strikes
-                back, subtracting <code>monsterDmgPerHit</code> from <code>playerHP</code>.</li>
-            <li><strong>Returns (<code>int</code>):</strong> the player's remaining HP after the
-                duel, <strong>clamped at <code>0</code></strong> if <code>playerHP</code> dropped
-                negative.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>(20, 6, 12, 5)</code> &rarr; R1: m <code>6</code>, p <code>15</code>; R2: m
-                <code>0</code> (dies before swinging!) &rarr; returns <code>15</code>.</li>
-            <li><code>(10, 15, 12, 99)</code> &rarr; R1: m <code>-3</code> (one-shot kill; monster
-                never swings!) &rarr; returns <code>10</code>.</li>
-            <li><code>(10, 3, 20, 6)</code> &rarr; R1: m <code>17</code>, p <code>4</code>; R2: m
-                <code>14</code>, p <code>-2</code> &rarr; clamped to <code>0</code>.</li>
-            <li><code>(18, 5, 0, 10)</code> &rarr; monster starts dead, loop executes <code>0</code>
-                times &rarr; returns <code>18</code>.</li>
-        </ul>
+        <h4>Duel Rules</h4>
+        <p>
+            Both combatants trade blows round by round while both are still alive. Each round, the
+            hero strikes first for <code>playerDmgPerHit</code> damage. Only if the monster is still
+            alive after that strike does it counterattack for <code>monsterDmgPerHit</code> damage.
+            Return the hero's remaining HP once the duel ends, or <code>0</code> if the hero was
+            defeated (never a negative number).
+        </p>
     </div>
 
     <div class="socratic">
@@ -133,24 +116,19 @@ java DungeonLoop</code></pre>
                                 int playerAttackBonus, String monsterName,
                                 int monsterHP, int monsterAC,
                                 int monsterAttackBonus, int monsterDamageDie)</code></pre>
-        <h4>5e Round Rules &amp; Return Value</h4>
-        <ul class="param-list">
-            <li>While both combatants have <code>HP &gt; 0</code>:
-                <ol>
-                    <li><strong>Player strike:</strong> Roll <code>int d20 = Dice.roll(20);</code>.
-                        Natural <code>20</code> always hits for <code>Dice.roll(8) * 2</code>;
-                        Natural <code>1</code> always misses (<code>0</code> damage); otherwise if
-                        <code>d20 + playerAttackBonus &gt;= monsterAC</code>, deal
-                        <code>Dice.roll(8)</code> damage. Subtract from <code>monsterHP</code>.</li>
-                    <li><strong>Monster counterattack (only if <code>monsterHP &gt; 0</code>):</strong>
-                        Roll <code>int m20 = Dice.roll(20);</code>. If
-                        <code>m20 + monsterAttackBonus &gt;= playerAC</code>, subtract
-                        <code>Dice.roll(monsterDamageDie)</code> from <code>playerHP</code>.</li>
-                </ol>
-            </li>
-            <li><strong>Returns (<code>boolean</code>):</strong> <code>true</code> if
-                <code>playerHP &gt; 0</code>, or <code>false</code> otherwise.</li>
-        </ul>
+        <h4>5e Round Rules</h4>
+        <p>
+            Combat continues round by round while both fighters are still alive. On the hero's turn,
+            roll a 20-sided die using <code>Dice.roll(20)</code>: a natural 20 is an automatic
+            critical hit dealing double an 8-sided die roll, a natural 1 is an automatic miss
+            dealing no damage, and any other roll hits when the roll plus
+            <code>playerAttackBonus</code> meets or exceeds <code>monsterAC</code>, dealing a single
+            8-sided die roll of damage. Only if the monster survives that strike does it
+            counterattack with its own 20-sided die roll; if its roll plus
+            <code>monsterAttackBonus</code> meets or exceeds <code>playerAC</code>, it deals a
+            <code>monsterDamageDie</code>-sided die roll of damage. Return <code>true</code> if the
+            hero survives the fight, or <code>false</code> if defeated.
+        </p>
     </div>
 
     <div class="socratic">

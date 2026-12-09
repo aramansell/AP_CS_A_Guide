@@ -8,46 +8,46 @@
 public class RuntimeAnalyzer {
 
     /**
-     * Instruments a linear search over indices 0 .. n - 1 looking for {@code targetIndex},
-     * counting one step per index inspected (stopping immediately when {@code i == targetIndex}).
+     * Instruments a linear search across {@code n} items indexed from 0, counting one step
+     * per index checked until {@code targetIndex} is found or every index has been checked.
      *
-     * @param n           number of elements (0 .. n - 1)
-     * @param targetIndex index to locate (may be outside 0 .. n - 1)
-     * @return total comparisons made before finding targetIndex or exhausting all n elements
+     * @param n           number of elements
+     * @param targetIndex index to locate (may lie outside the valid index range)
+     * @return total comparisons made before finding targetIndex or exhausting all elements
      */
     public static int countLinearSearchSteps(int n, int targetIndex) {
         return 0;
     }
 
     /**
-     * Instruments a binary search over sorted indices lo = 0 .. hi = n - 1 looking for
-     * {@code targetIndex}, counting one midpoint check per iteration.
+     * Instruments a binary search across {@code n} sorted items indexed from 0, counting
+     * one step per midpoint check until {@code targetIndex} is found or the range is empty.
      *
-     * @param n           number of elements (0 .. n - 1)
-     * @param targetIndex index to locate (may be outside 0 .. n - 1)
-     * @return total midpoint checks made before finding targetIndex or exhausting lo <= hi
+     * @param n           number of elements
+     * @param targetIndex index to locate (may lie outside the valid index range)
+     * @return total midpoint checks made before finding targetIndex or exhausting the range
      */
     public static int countBinarySearchSteps(int n, int targetIndex) {
         return 0;
     }
 
     /**
-     * Instruments a full n x n nested loop (0 <= i < n, 0 <= j < n),
+     * Instruments nested loops visiting every cell of an {@code n} by {@code n} grid,
      * counting every execution of the inner body.
      *
-     * @param n grid dimension (returns 0 if n <= 0)
-     * @return total inner-body executions (n * n when n > 0)
+     * @param n grid dimension (returns 0 if not positive)
+     * @return total inner-body executions
      */
     public static int countFullGridSteps(int n) {
         return 0;
     }
 
     /**
-     * Instruments a triangular unique-pair nested loop (0 <= i < n, i + 1 <= j < n),
-     * counting every execution of the inner body.
+     * Instruments nested loops visiting every unique unordered pair of distinct items
+     * among {@code n} items, counting every execution of the inner body.
      *
-     * @param n number of items (returns 0 if n <= 1)
-     * @return total inner-body executions (n * (n - 1) / 2 when n > 1)
+     * @param n number of items (returns 0 if fewer than 2)
+     * @return total inner-body executions
      */
     public static int countUniquePairSteps(int n) {
         return 0;

@@ -50,16 +50,9 @@ java DungeonGatekeeper</code></pre>
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
             The Shadow Vault opens only when a hero holds the Runekey <strong>AND</strong> the Blood
-            Moon is rising (<code>hasRunekey &amp;&amp; isBloodMoon</code>). The security guard needs
-            the exact opposite condition—returning <code>true</code> whenever the vault stays locked,
-            written <strong>without</strong> an outer <code>!</code> around parentheses.
+            Moon is rising. Return <code>true</code> whenever the vault remains locked—written
+            <strong>without</strong> wrapping an outer <code>!</code> around parentheses.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>boolean hasRunekey</code>, <code>boolean isBloodMoon</code> — unlock flags.</li>
-            <li><strong>Returns (<code>boolean</code>):</strong> De Morgan equivalent of
-                <code>!(hasRunekey &amp;&amp; isBloodMoon)</code> with no outer <code>!</code>.</li>
-        </ul>
     </div>
 
     <div class="socratic">
@@ -96,10 +89,10 @@ java DungeonGatekeeper</code></pre>
     <div class="design-context">
         <h4>What These Functions Do &amp; Why They Exist</h4>
         <p>
-            A legal 5e ability score rolled on 3d6 lies in the closed interval <code>[3, 18]</code>
-            (<code>score &gt;= 3 &amp;&amp; score &lt;= 18</code>). <code>isSafeStatScore</code>
-            confirms a score is inside <code>[3, 18]</code>, while <code>isInvalidStatScore</code>
-            detects scores outside <code>[3, 18]</code>—written cleanly without <code>!</code>.
+            A legal 5e ability score rolled on 3d6 lies from 3 through 18 inclusive.
+            <code>isSafeStatScore</code> returns <code>true</code> when <code>score</code> is inside
+            that legal range, while <code>isInvalidStatScore</code> returns <code>true</code> when
+            <code>score</code> falls strictly outside it—written cleanly without <code>!</code>.
         </p>
     </div>
 
@@ -177,9 +170,10 @@ java DungeonGatekeeper</code></pre>
     <div class="design-context">
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
-            Looted gold is fair only when: (1) <code>partySize &gt; 0</code>, (2) integer share
-            <code>totalGold / partySize &gt;= minShare</code>, and (3) zero coins remain
-            (<code>totalGold % partySize == 0</code>).
+            A looted gold split is fair only when there is at least one hero in the party, each hero
+            receives a whole share of at least <code>minShare</code> gold, and the gold divides
+            evenly with no leftover coins—returning <code>false</code> safely instead of crashing
+            when <code>partySize</code> is 0 or negative.
         </p>
     </div>
 
@@ -218,10 +212,10 @@ java DungeonGatekeeper</code></pre>
         <h4>Priority Table</h4>
         <table>
             <tr><th>Priority</th><th>Condition</th><th>Return</th></tr>
-            <tr><td>1</td><td><code>floor &lt;= 0 || partyLevel &lt;= 0 || guildRank == null || guildRank.equals("Banned")</code></td><td><code>-1</code></td></tr>
-            <tr><td>2</td><td><code>floor &gt;= 10 &amp;&amp; (partyLevel &gt;= 12 || guildRank.equals("Grandmaster")) &amp;&amp; hasTorch</code></td><td><code>3</code></td></tr>
-            <tr><td>3</td><td><code>!hasTorch &amp;&amp; !(floor &lt; 5 &amp;&amp; guildRank.equals("Veteran"))</code></td><td><code>2</code></td></tr>
-            <tr><td>4</td><td>All other valid parties</td><td><code>1</code></td></tr>
+            <tr><td>1</td><td>Invalid or banned party: non-positive floor, non-positive party level, <code>null</code> guild rank, or guild rank <code>"Banned"</code></td><td><code>-1</code></td></tr>
+            <tr><td>2</td><td>Abyssal Boss zone: floor 10 or deeper, carrying a lit torch, and either party level 12+ or guild rank <code>"Grandmaster"</code></td><td><code>3</code></td></tr>
+            <tr><td>3</td><td>Dark Hazard zone: no lit torch, and NOT a <code>"Veteran"</code> party on floors below 5</td><td><code>2</code></td></tr>
+            <tr><td>4</td><td>All other valid parties (Standard zone)</td><td><code>1</code></td></tr>
         </table>
     </div>
 

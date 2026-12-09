@@ -49,19 +49,9 @@ fib(50) = ... waiting ... waiting ...</span></code></pre>
         <li>fib(n) = fib(n-1) + fib(n-2)</li>
     </ul>
 
-    <pre><code>public class Fibonacci {
-    public static long fib(int n) {
-        if (n == 0) return 0;      // base case 1
-        if (n == 1) return 1;      // base case 2
-        return fib(n - 1) + fib(n - 2);  // recursive case
-    }
-
-    public static void main(String[] args) {
-        for (int i = 0; i <= 10; i++) {
-            System.out.println("fib(" + i + ") = " + fib(i));
-        }
-    }
-}</code></pre>
+    <p>Write <code>Fibonacci.java</code> with <code>public static long fib(int n)</code>
+    implementing the two base cases and recursive case above, and add a <code>main</code> method
+    that prints <code>fib(0)</code> through <code>fib(10)</code>.</p>
 
     <div class="socratic">
         <h3>Socratic Checkpoint</h3>
@@ -96,20 +86,11 @@ fib(50) = ... waiting ... waiting ...</span></code></pre>
     <h3>Iteration 3: The Fix (Memoization Preview)</h3>
 
     <p>The fix is to remember results you've already computed. This is
-    called memoization. We'll build it properly in the Expand application,
-    but for now, see if you can figure out the pattern:</p>
-
-    <pre><code>static long[] memo = new long[100];  // stores computed fib(n)
-
-public static long fibMemo(int n) {
-    if (n == 0) return 0;
-    if (n == 1) return 1;
-    if (memo[n] != 0) {      // already computed?
-        return memo[n];
-    }
-    memo[n] = fibMemo(n - 1) + fibMemo(n - 2);
-    return memo[n];
-}</code></pre>
+    called memoization. Add a <code>static long[] memo = new long[100];</code> cache and write
+    <code>public static long fibMemo(int n)</code>: handle the base cases for <code>0</code> and
+    <code>1</code>, check whether <code>memo[n] != 0</code> (returning the cached result right
+    away if so), and otherwise compute the sum recursively, store it in <code>memo[n]</code>, and
+    return it.</p>
 
     <p>Run fibMemo(50). Instant. Why? How many recursive calls does it
     make now vs. the original?</p>

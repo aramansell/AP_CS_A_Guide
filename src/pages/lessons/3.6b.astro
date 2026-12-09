@@ -49,15 +49,13 @@ java Combat</code></pre>
             dragon strike could leave a hero with negative HP!
         </p>
         <h4>Mitigation Rules</h4>
-        <ul class="param-list">
-            <li>If <code>rawDamage &lt;= 0</code>, return <code>currentHP</code> unchanged.</li>
-            <li>If <code>isDefending</code> is <code>true</code>, halve <code>rawDamage</code> with
-                integer division (<code>rawDamage / 2</code>) first.</li>
-            <li>Subtract <code>flatShield</code> to compute net damage, clamping net damage to
-                <code>0</code> if negative.</li>
-            <li>Subtract net damage from <code>currentHP</code>, clamping the final HP to
-                <code>0</code> if negative.</li>
-        </ul>
+        <p>
+            If incoming <code>rawDamage</code> is 0 or less, return <code>currentHP</code>
+            unchanged. Otherwise, if the defender is defending, first halve incoming damage using
+            integer division. Next subtract <code>flatShield</code>, making sure net damage never
+            drops below <code>0</code> (a shield cannot heal). Finally subtract that net damage from
+            <code>currentHP</code> and return the remaining HP, never dropping below <code>0</code>.
+        </p>
     </div>
 
     <div class="socratic">
@@ -95,8 +93,9 @@ java Combat</code></pre>
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
             Orchestrates a single live exchange: the player strikes first via
-            <code>playerAttack</code>, subtracting damage from <code>monsterHP</code>. Only if the
-            monster survives (<code>monsterHP &gt; 0</code>) does it call <code>monsterAttack</code>.
+            <code>playerAttack</code>, subtracting the damage dealt from <code>monsterHP</code>.
+            Only if the monster survives that strike does it counterattack via
+            <code>monsterAttack</code>. Return the monster's updated HP.
         </p>
         <pre><code>public static int combatRound(int playerAtk, int monsterAC, int playerDmg,
                               int monsterAtk, int playerAC, int monsterDmg,
@@ -141,12 +140,12 @@ java Combat</code></pre>
             <strong>player's remaining HP</strong>:
         </p>
         <table>
-            <tr><th><code>stance</code></th><th>Player Strike on <code>monsterHP</code></th><th>If <code>monsterHP &gt; 0</code>, Player Takes:</th></tr>
-            <tr><td><code>null</code> or <code>"flee"</code></td><td>No attack</td><td>No counterattack; return <code>playerHP</code></td></tr>
-            <tr><td><code>"attack"</code></td><td><code>-= playerDmgDealt</code></td><td><code>applyMitigatedDamage(playerHP, monsterRawDmg, false, flatShield)</code></td></tr>
-            <tr><td><code>"defend"</code></td><td><code>-= playerDmgDealt / 2</code></td><td><code>applyMitigatedDamage(playerHP, monsterRawDmg, true, flatShield)</code></td></tr>
-            <tr><td><code>"charge"</code></td><td><code>-= playerDmgDealt * 2</code></td><td>Shield dropped: <code>applyMitigatedDamage(playerHP, monsterRawDmg * 2, false, 0)</code></td></tr>
-            <tr><td>Any other string</td><td><code>0</code> damage</td><td><code>applyMitigatedDamage(playerHP, monsterRawDmg, false, flatShield)</code></td></tr>
+            <tr><th><code>stance</code></th><th>Player Strike on Monster</th><th>If Monster Survives, Player Takes:</th></tr>
+            <tr><td><code>null</code> or <code>"flee"</code></td><td>No attack</td><td>No counterattack; return <code>playerHP</code> unchanged</td></tr>
+            <tr><td><code>"attack"</code></td><td>Full <code>playerDmgDealt</code></td><td>Mitigated <code>monsterRawDmg</code> (not defending, full shield)</td></tr>
+            <tr><td><code>"defend"</code></td><td>Half <code>playerDmgDealt</code> (integer division)</td><td>Mitigated <code>monsterRawDmg</code> (defending, full shield)</td></tr>
+            <tr><td><code>"charge"</code></td><td>Double <code>playerDmgDealt</code></td><td>Mitigated double <code>monsterRawDmg</code> (not defending, shield dropped to 0)</td></tr>
+            <tr><td>Any other string</td><td>No damage</td><td>Mitigated <code>monsterRawDmg</code> (not defending, full shield)</td></tr>
         </table>
     </div>
 

@@ -50,31 +50,15 @@ java DungeonLoop</code></pre>
             loop from Day 1, <code>exploreFloorDeterministic</code> iterates room by room and
             <strong>calls <code>simulateDuelToDeath</code></strong> to resolve each room's battle.
         </p>
-        <h4>Floor Rules, Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li>If <code>startingHP &lt;= 0</code>, return <code>0</code> immediately.</li>
-            <li>Walk rooms <code>r = 1</code> through <code>numRooms</code> inclusive:
-                <ol>
-                    <li>Compute monster HP: <code>monsterBaseHP + r * 2</code>.</li>
-                    <li>Update <code>hp</code> by calling
-                        <code>simulateDuelToDeath(hp, playerDmg, roomMonsterHP, monsterDmg)</code>.</li>
-                    <li>If <code>hp &lt;= 0</code>, return <code>0</code> immediately!</li>
-                    <li>If the hero <strong>survived</strong> room <code>r</code> AND
-                        <code>r % 3 == 0</code>, a Healing Shrine restores <code>+4</code> HP.</li>
-                </ol>
-            </li>
-            <li><strong>Returns (<code>int</code>):</strong> remaining HP after room
-                <code>numRooms</code>, or <code>0</code> if defeated earlier.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>(20, 3, 4, 5, 3)</code> &rarr; R1 (mHP <code>6</code>): <code>17</code>; R2
-                (mHP <code>8</code>): <code>14</code>; R3 (mHP <code>10</code>): <code>11</code> +
-                <code>4</code> shrine = <code>15</code>.</li>
-            <li><code>(8, 3, 4, 5, 3)</code> &rarr; R1: <code>5</code>; R2: <code>2</code>; R3:
-                hero falls to <code>0</code> HP in the duel &rarr; returns <code>0</code> (must NOT
-                receive Room 3's shrine heal!).</li>
-        </ul>
+        <h4>Floor Rules</h4>
+        <p>
+            Start at room 1 and go one room at a time through the last room on the floor. In each
+            room, the monster's HP is the base monster HP plus 2 times the room number. On every
+            third room, a Healing Shrine restores 4 HP—only if the hero is still alive after
+            surviving the room's battle. Return the hero's remaining health at the end of the last
+            room, or <code>0</code> to indicate they have died (including if they start with no
+            health left).
+        </p>
     </div>
 
     <div class="socratic">
@@ -122,32 +106,16 @@ java DungeonLoop</code></pre>
             <code>-floor</code> on defeat lets the campaign summary tell the player <em>exactly which
             floor claimed their hero</em>.
         </p>
-        <h4>Campaign Rules, Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li>For each <code>floor = 1 .. floors</code>, clear each <code>room = 1 .. roomsPerFloor</code>:
-                <ol>
-                    <li>Monster HP scales with depth: <code>int monsterHP = floor * 4 + room * 2;</code>.</li>
-                    <li>Update <code>hp = simulateDuelToDeath(hp, playerDmg, monsterHP, monsterDmg);</code>.</li>
-                    <li>If <code>hp &lt;= 0</code>, immediately return <code>-floor</code>.</li>
-                </ol>
-            </li>
-            <li><strong>End-of-Floor Campfire Rest:</strong> After clearing every room on a floor
-                (between the end of the room loop and the end of the floor loop), restore
-                <code>floor * 3</code> HP—<strong>clamped at <code>maxHP</code></strong>!</li>
-            <li><strong>Returns (<code>int</code>):</strong> final positive HP if all floors are
-                cleared, or <code>-floor</code> where the hero died.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>(25, 25, 2, 2, 6, 4)</code> &rarr; F1 clears at <code>21</code> + campfire
-                <code>+3</code> = <code>24</code>; F2 clears at <code>16</code> + campfire
-                <code>+6</code> = <code>22</code>.</li>
-            <li><code>(25, 25, 1, 2, 20, 4)</code> &rarr; F1 clears at <code>25</code>; campfire
-                <code>+3</code> is capped at <code>maxHP = 25</code> (returns <code>25</code>, not
-                <code>28</code>!).</li>
-            <li><code>(10, 25, 3, 2, 5, 4)</code> &rarr; survives F1 (<code>5 HP</code>), falls on
-                F2 &rarr; returns <code>-2</code>.</li>
-        </ul>
+        <h4>Campaign Rules</h4>
+        <p>
+            Start at floor 1 and clear one floor at a time, walking from room 1 through the last
+            room on each floor. In every room, the monster's HP is 4 times the floor number plus 2
+            times the room number. If the hero dies in any room, stop immediately and return the
+            negative of that floor number to indicate where they fell. After clearing all rooms on a
+            floor, the hero rests at a campfire that restores 3 times the floor number in HP, never
+            exceeding their maximum HP. If all floors are cleared, return the hero's final remaining
+            HP.
+        </p>
     </div>
 
     <div class="socratic">

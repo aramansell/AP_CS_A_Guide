@@ -55,26 +55,13 @@ java GridArchitect</code></pre>
             (<code>"."</code>). Returning the whole room as a single multi-line <code>String</code>
             lets the renderer print it, save it to a file, or compare maps in tests.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>int rows</code> (precondition: <code>rows &gt;= 2</code>) — total row count,
-                indexed <code>0 .. rows - 1</code>.</li>
-            <li><code>int cols</code> (precondition: <code>cols &gt;= 2</code>) — total column count,
-                indexed <code>0 .. cols - 1</code>.</li>
-            <li><strong>Returns (<code>String</code>):</strong> a multi-line string of
-                <code>rows</code> lines, each containing <code>cols</code> characters
-                (<code>"#"</code> on the outer edge, <code>"."</code> inside) followed by
-                <code>"\\n"</code>.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>buildBorderedRoom(3, 4)</code> &rarr;
-                <code>"####\\n#..#\\n####\\n"</code> (rows <code>0</code> and <code>2</code> and
-                columns <code>0</code> and <code>3</code> are walls; only <code>(1,1)</code> and
-                <code>(1,2)</code> are floor).</li>
-            <li><code>buildBorderedRoom(2, 2)</code> &rarr; <code>"##\\n##\\n"</code> (zero
-                interior cells because every cell touches an edge).</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Build a multi-line string representing a rectangular grid with <code>rows</code> rows
+            and <code>cols</code> columns (both at least 2). Place <code>#</code> on every cell
+            along the outer border and <code>.</code> on every interior cell, ending every row with
+            a newline (<code>\\n</code>).
+        </p>
     </div>
 
     <div class="socratic">
@@ -116,29 +103,19 @@ java GridArchitect</code></pre>
         <p>
             In a stealth dungeon crawl, the hero carries a lantern whose light fades after
             <code>visionRadius</code> orthogonal steps. Using <strong>Manhattan distance</strong>
-            (<code>Math.abs(r - heroRow) + Math.abs(c - heroCol)</code>, the number of up/down/left/right
-            grid moves between two tiles), <code>renderFogOfWar</code> draws a radar map showing
-            where the hero stands (<code>"@"</code>), what tiles are lit (<code>"."</code>), and
-            what stays hidden in darkness (<code>"?"</code>).
+            (the total number of up/down and left/right grid moves between two tiles),
+            <code>renderFogOfWar</code> draws a radar map showing where the hero stands
+            (<code>@</code>), what tiles are lit (<code>.</code>), and what stays hidden in darkness
+            (<code>?</code>).
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>int size</code> — width and height of the square grid (<code>0 .. size - 1</code>).</li>
-            <li><code>int heroRow</code>, <code>int heroCol</code> — the hero's 0-based grid coordinates.</li>
-            <li><code>int visionRadius</code> — maximum Manhattan distance lit by the hero's lantern.</li>
-            <li><strong>Returns (<code>String</code>):</strong> <code>size</code> rows of
-                <code>"@"</code> / <code>"."</code> / <code>"?"</code>, each ending with
-                <code>"\\n"</code>.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>renderFogOfWar(5, 2, 2, 1)</code> &rarr; center <code>(2,2)</code> is
-                <code>@</code>; the 4 compass neighbors at distance <code>1</code> are
-                <code>.</code>; diagonal corners like <code>(1,1)</code> have distance
-                <code>1 + 1 = 2 &gt; 1</code> so they are <code>?</code>, forming a diamond!</li>
-            <li><code>renderFogOfWar(3, 1, 1, 0)</code> &rarr; <code>"???\\n?@?\\n???\\n"</code>
-                (even with radius <code>0</code>, the hero's own tile must display <code>@</code>).</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Build a square <code>size</code> by <code>size</code> grid (0-indexed rows and columns),
+            ending every row with a newline (<code>\\n</code>). Place <code>@</code> at the hero's
+            position <code>(heroRow, heroCol)</code>, <code>.</code> on every other tile whose
+            Manhattan distance from the hero is at most <code>visionRadius</code>, and
+            <code>?</code> on all tiles farther away.
+        </p>
     </div>
 
     <div class="socratic">
@@ -182,20 +159,15 @@ java GridArchitect</code></pre>
             (<code>"#"</code>) grow wider each row. Unlike a uniform grid, each row requires two
             different counts that depend on the current row number.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>int height</code> — total number of steps (rows <code>1 .. height</code>).</li>
-            <li><strong>Returns (<code>String</code>):</strong> a string where row <code>r</code> has
-                <code>height - r</code> dots followed by <code>r</code> hashes and <code>"\\n"</code>,
-                or <code>""</code> if <code>height &lt;= 0</code>.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>buildRightStaircase(4)</code> &rarr; row 1: <code>...#</code>, row 2:
-                <code>..##</code>, row 3: <code>.###</code>, row 4: <code>####</code>.</li>
-            <li><code>buildRightStaircase(1)</code> &rarr; <code>"#\\n"</code> (0 dots, 1 hash).</li>
-            <li><code>buildRightStaircase(0)</code> &rarr; <code>""</code>.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Build a right-aligned staircase of <code>height</code> rows (each <code>height</code>
+            characters wide, ending with a newline <code>\\n</code>). The top row has 1
+            <code>#</code> tile on the right padded with <code>.</code> tiles on the left, each
+            following row gains one <code>#</code> and loses one <code>.</code>, and the bottom row
+            is all <code>#</code> tiles. Return an empty string if <code>height</code> is not
+            positive.
+        </p>
     </div>
 
     <div class="socratic">
@@ -235,31 +207,18 @@ java GridArchitect</code></pre>
     <div class="design-context">
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
-            A master blacksmith can fuse two treasure chests of <strong>distinct</strong> tiers
-            <code>a</code> and <code>b</code> (each between <code>1</code> and <code>maxTier</code>)
-            into a Lucky Relic whenever their combined tier <code>a + b</code> is divisible by
-            <code>3</code>. Order does not matter: fusing tiers <code>(1, 2)</code> is the exact
-            same combination as <code>(2, 1)</code>, and a tier cannot fuse with itself. Counting
-            unique unordered pairs is a classic AP CS A nested-loop pattern that reappears in Unit 6
-            and Unit 7 when checking arrays/lists for duplicate or matching pairs!
+            A master blacksmith can fuse two treasure chests of <strong>distinct</strong> tiers into
+            a Lucky Relic whenever their combined tier is divisible by 3. Order does not matter—fusing
+            tier 1 with tier 2 is the same combination as tier 2 with tier 1—and a tier cannot fuse
+            with itself. Counting unique unordered pairs is a classic AP CS A nested-loop pattern
+            that reappears in Unit 6 and Unit 7 when checking arrays and lists for matching pairs.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>int maxTier</code> — highest integer chest tier available (tiers are
-                <code>1 .. maxTier</code>).</li>
-            <li><strong>Returns (<code>int</code>):</strong> the number of distinct unordered pairs
-                <code>{a, b}</code> with <code>1 &lt;= a &lt; b &lt;= maxTier</code> where
-                <code>(a + b) % 3 == 0</code>.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>maxTier = 1</code> &rarr; <code>0</code> (only tier <code>1</code> exists; no
-                second distinct tier to pair with).</li>
-            <li><code>maxTier = 4</code> &rarr; <code>2</code> (the valid unique pairs among
-                <code>1..4</code> are <code>(1,2)</code> and <code>(2,4)</code> — <em>not</em>
-                <code>(2,1)</code>, <code>(4,2)</code>, or <code>(3,3)</code>!).</li>
-            <li><code>maxTier = 6</code> &rarr; <code>5</code> (<code>(1,2), (1,5), (2,4), (3,6), (4,5)</code>).</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Given chest tiers numbered from 1 through <code>maxTier</code>, count how many distinct
+            unordered pairs of different tiers have a sum divisible by 3. Return <code>0</code> if
+            fewer than two tiers exist.
+        </p>
     </div>
 
     <div class="socratic">

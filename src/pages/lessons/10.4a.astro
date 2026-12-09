@@ -23,26 +23,12 @@ const body = `<h1>10.4a — Flood Fill: Reveal the Dungeon</h1>
 
     <div class="tinker">
         <h3>Add reveal() to DungeonMap</h3>
-        <pre><code>// Starting from (row, col), mark all connected walkable tiles as visited
-public int reveal(int row, int col, boolean[][] visited) {
-    // Base case: out of bounds — stop
-    if (row < 0 || row >= tiles.length || col < 0 || col >= tiles[0].length)
-        return 0;
-    // Base case: wall or already visited — stop
-    if (tiles[row][col] == '#' || visited[row][col])
-        return 0;
-
-    visited[row][col] = true;  // mark current
-    int count = 1;             // count this tile
-
-    // Recurse in all 4 directions
-    count += reveal(row - 1, col, visited);  // up
-    count += reveal(row + 1, col, visited);  // down
-    count += reveal(row, col - 1, visited);  // left
-    count += reveal(row, col + 1, visited);  // right
-
-    return count;  // total connected tiles found
-}</code></pre>
+        <p>Write <code>public int reveal(int row, int col, boolean[][] visited)</code> on
+        <code>DungeonMap</code>. Return <code>0</code> if <code>(row, col)</code> is out of bounds,
+        is a wall (<code>'#'</code>), or has already been marked in <code>visited</code>. Otherwise,
+        mark <code>visited[row][col]</code> as <code>true</code>, recursively explore all four
+        orthogonal neighbors (up, down, left, right), and return <code>1</code> plus the total
+        tiles revealed across all four directions.</p>
 
         <p>Call it from the player's position. It returns how many tiles are
         reachable from where they stand — useful for checking if the exit is

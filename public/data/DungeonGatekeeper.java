@@ -8,8 +8,8 @@
 public class DungeonGatekeeper {
 
     /**
-     * Returns true when the Shadow Vault remains locked (exact De Morgan equivalent of
-     * {@code !(hasRunekey && isBloodMoon)} written WITHOUT an outer {@code !}).
+     * Returns true when the Shadow Vault remains locked (the vault opens only when the hero
+     * holds the Runekey AND the Blood Moon is rising), written WITHOUT an outer {@code !}.
      *
      * @param hasRunekey  true if the hero holds the Runekey
      * @param isBloodMoon true if the Blood Moon is rising
@@ -20,21 +20,21 @@ public class DungeonGatekeeper {
     }
 
     /**
-     * Returns true if {@code score} lies strictly outside the legal 3d6 stat range [3, 18],
+     * Returns true if {@code score} lies strictly outside the legal 3d6 stat range of 3 through 18,
      * written WITHOUT using {@code !}.
      *
      * @param score ability score to check
-     * @return true if score < 3 or score > 18
+     * @return true if score is outside 3 through 18 inclusive
      */
     public static boolean isInvalidStatScore(int score) {
         return false;
     }
 
     /**
-     * Returns true if {@code score} lies inside the closed legal 3d6 range [3, 18].
+     * Returns true if {@code score} lies inside the legal 3d6 range of 3 through 18 inclusive.
      *
      * @param score ability score to check
-     * @return true if 3 <= score <= 18
+     * @return true if score is between 3 and 18 inclusive
      */
     public static boolean isSafeStatScore(int score) {
         return false;
@@ -53,9 +53,9 @@ public class DungeonGatekeeper {
     }
 
     /**
-     * Returns true when {@code partySize > 0}, each hero's integer share ({@code totalGold / partySize})
-     * is at least {@code minShare}, and {@code totalGold} divides evenly with 0 remainder.
-     * Must use short-circuit {@code &&} so {@code partySize <= 0} never divides by zero.
+     * Returns true when there is at least one hero in the party, each hero's whole share of
+     * {@code totalGold} is at least {@code minShare}, and {@code totalGold} divides evenly
+     * with no leftover coins—without dividing by zero when {@code partySize} is not positive.
      *
      * @param partySize number of heroes in the party
      * @param totalGold total gold looted

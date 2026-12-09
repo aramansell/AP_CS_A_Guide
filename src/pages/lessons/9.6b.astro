@@ -32,32 +32,12 @@ const body = `<h1>9.6b — BattleEngine: One Loop, Infinite Monsters</h1>
 
     <div class="tinker">
         <h3>Build: BattleEngine.java</h3>
-        <p>Create <code>BattleEngine.java</code>. ONE static method:</p>
-        <pre><code>public static Combatant runBattle(Combatant a, Combatant b) {
-    System.out.println("=== COMBAT: " + a.getName() + " vs " + b.getName() + " ===");
-
-    while (a.isAlive() && b.isAlive()) {
-        System.out.println(a.getName() + " [" + a.getHp() + "] vs "
-                         + b.getName() + " [" + b.getHp() + "]");
-
-        // A attacks B
-        int dmg = a.attack();
-        System.out.println(a.getName() + " deals " + dmg + " damage!");
-        b.takeDamage(dmg);
-
-        // B counterattacks (if still alive)
-        if (b.isAlive()) {
-            dmg = b.attack();
-            System.out.println(b.getName() + " deals " + dmg + " damage!");
-            a.takeDamage(dmg);
-        }
-        System.out.println();  // blank line between rounds
-    }
-
-    Combatant winner = a.isAlive() ? a : b;
-    System.out.println(winner.getName() + " wins!");
-    return winner;
-}</code></pre>
+        <p>Create <code>BattleEngine.java</code> with one static method,
+        <code>public static Combatant runBattle(Combatant a, Combatant b)</code>: announce the
+        matchup, then loop while both combatants are alive, printing each round's HP status. Have
+        <code>a</code> attack <code>b</code> and apply the damage; only if <code>b</code> is still
+        alive afterward, have <code>b</code> counterattack <code>a</code>. Once the loop ends,
+        announce and return the surviving <code>Combatant</code>.</p>
 
         <p>This method knows NOTHING about Goblin, Dragon, or Skeleton. It works
         with ANY two Combatants. Test it:</p>

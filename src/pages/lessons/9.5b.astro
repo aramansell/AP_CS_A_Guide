@@ -75,24 +75,11 @@ Triangle (base 3.0, height 4.0): area = 6.0, perimeter = 12.0</span></code></pre
 
     <h3>Iteration 2: Circle</h3>
 
-    <p>Create <code>Circle.java</code>. Circle HAS-A radius:</p>
-
-    <pre><code>public class Circle extends Shape {
-    private double radius;
-
-    public Circle(double radius) {
-        super("Circle (radius " + radius + ")");
-        this.radius = radius;
-    }
-
-    public double getArea() {
-        return Math.PI * radius * radius;
-    }
-
-    public double getPerimeter() {
-        return 2 * Math.PI * radius;
-    }
-}</code></pre>
+    <p>Create <code>Circle.java</code> extending <code>Shape</code> with a private
+    <code>double radius</code> field. Its constructor takes <code>radius</code>, passes a
+    descriptive name such as <code>"Circle (radius " + radius + ")"</code> to
+    <code>super(...)</code>, and stores <code>radius</code>. Implement <code>getArea()</code>
+    (&pi;r&sup2;) and <code>getPerimeter()</code> (2&pi;r) using <code>Math.PI</code>.</p>
 
     <div class="bug-hunt">
         <h3>Bug Hunt</h3>

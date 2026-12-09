@@ -12,7 +12,7 @@ public class ScrollCipher {
      * Used by the Spell Validator to detect stuttered rune syllables (like "oo" or "ee").
      *
      * @param spell non-null incantation string to scan
-     * @return count of indices i where character i equals character i + 1
+     * @return count of adjacent matching character pairs
      */
     public static int countAdjacentDoubles(String spell) {
         return 0;

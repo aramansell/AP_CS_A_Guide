@@ -55,21 +55,13 @@ java RuntimeAnalyzer</code></pre>
             best-case (<code>1</code> step), average-case (<code>n / 2</code>), and worst-case
             (<code>n</code>) performance.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>int n</code> — number of items (indices <code>0 .. n - 1</code>).</li>
-            <li><code>int targetIndex</code> — target index being sought (may lie outside
-                <code>0 .. n - 1</code> to simulate a missing item).</li>
-            <li><strong>Returns (<code>int</code>):</strong> total comparisons performed before
-                finding <code>targetIndex</code> or finishing all <code>n</code> indices.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>(1000, 0)</code> &rarr; <code>1</code> step (best case: found immediately).</li>
-            <li><code>(1000, 499)</code> &rarr; <code>500</code> steps.</li>
-            <li><code>(1000, 999)</code> &rarr; <code>1000</code> steps; <code>(1000, -1)</code>
-                &rarr; <code>1000</code> steps (not found).</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Search through <code>n</code> items indexed starting at 0, checking one index at a time
+            in order until you reach <code>targetIndex</code> or finish all <code>n</code> indices.
+            Count each index check as one step and return the total number of steps performed
+            (if <code>targetIndex</code> falls outside the valid indices, every index is checked).
+        </p>
     </div>
 
     <div class="socratic">
@@ -107,31 +99,20 @@ java RuntimeAnalyzer</code></pre>
     <div class="design-context">
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
-            When data is sorted, <strong>binary search</strong> inspects the midpoint
-            <code>mid = (lo + hi) / 2</code> and discards half of the remaining range on every
-            comparison. Instrumenting binary search lets you watch logarithmic ($O(\log_2 n)$)
-            growth crush linear ($O(n)$) search as <code>n</code> doubles.
+            When data is sorted, <strong>binary search</strong> inspects the middle index of the
+            remaining range and discards half of the candidates on every comparison. Instrumenting
+            binary search lets you watch logarithmic ($O(\log_2 n)$) growth crush linear ($O(n)$)
+            search as <code>n</code> doubles.
         </p>
-        <h4>Algorithm Rules, Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li>Initialize <code>int lo = 0;</code>, <code>int hi = n - 1;</code>, and
-                <code>int steps = 0;</code>.</li>
-            <li>While <code>lo &lt;= hi</code>: increment <code>steps</code>, compute
-                <code>int mid = (lo + hi) / 2;</code>, return <code>steps</code> if
-                <code>mid == targetIndex</code>, set <code>lo = mid + 1</code> if
-                <code>mid &lt; targetIndex</code>, or set <code>hi = mid - 1</code> otherwise.</li>
-            <li>If the loop exits without finding <code>targetIndex</code>, return
-                <code>steps</code>.</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>(1000, 499)</code> &rarr; first <code>mid = (0 + 999) / 2 = 499</code> &rarr;
-                <code>1</code> step!</li>
-            <li><code>(15, 14)</code> &rarr; <code>mid</code> visits <code>7 &rarr; 11 &rarr; 13 &rarr; 14</code>
-                &rarr; <code>4</code> steps.</li>
-            <li><code>(15, 99)</code> &rarr; visits <code>7 &rarr; 11 &rarr; 13 &rarr; 14</code>,
-                then <code>lo = 15 &gt; hi = 14</code> &rarr; <code>4</code> steps.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Search a sorted range of <code>n</code> items indexed starting at 0 by repeatedly
+            checking the middle index of the active range (using integer division). Count each
+            midpoint check as one step. If the midpoint matches <code>targetIndex</code>, stop and
+            return the step count; otherwise narrow the range to either the upper half or the lower
+            half, excluding the midpoint you just checked. If no valid indices remain, return the
+            total number of checks performed.
+        </p>
     </div>
 
     <div class="socratic">
@@ -172,26 +153,20 @@ java RuntimeAnalyzer</code></pre>
     <div class="design-context">
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
-            Students often ask whether optimizing a nested loop from <code>j = 0</code> to
-            <code>j = i + 1</code> (like <code>countLuckyLootPairs</code> in Lesson 4.4!) changes
-            its big-picture growth rate. Instrumenting both shapes side by side proves how
-            <code>10&times;</code> larger input scales the workload.
+            Students often ask whether skipping duplicate pairs in a nested loop (like
+            <code>countLuckyLootPairs</code> in Lesson 4.4) changes its big-picture growth rate.
+            Instrumenting both shapes side by side shows how a <code>10&times;</code> larger input
+            scales the workload.
         </p>
-        <h4>Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li><code>countFullGridSteps(int n)</code> — counts inner steps for
-                <code>0 &lt;= i &lt; n</code> and <code>0 &lt;= j &lt; n</code> (<code>0</code> if
-                <code>n &lt;= 0</code>).</li>
-            <li><code>countUniquePairSteps(int n)</code> — counts inner steps for
-                <code>0 &lt;= i &lt; n</code> and <code>i + 1 &lt;= j &lt; n</code> (<code>0</code> if
-                <code>n &lt;= 1</code>).</li>
-        </ul>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>n = 10</code> &rarr; Full Grid: <code>100</code>; Unique Pairs:
-                <code>45</code> (<code>10 * 9 / 2</code>).</li>
-            <li><code>n = 1</code> &rarr; Full Grid: <code>1</code>; Unique Pairs: <code>0</code>.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Use nested loops to count one step per inner iteration:
+            <code>countFullGridSteps(int n)</code> visits every cell in an <code>n</code> by
+            <code>n</code> grid (returning <code>0</code> if <code>n</code> is not positive), and
+            <code>countUniquePairSteps(int n)</code> visits every unique unordered pair of distinct
+            items among <code>n</code> items—never pairing an item with itself or counting the same
+            pair twice (returning <code>0</code> if fewer than 2 items exist).
+        </p>
     </div>
 
     <div class="socratic">

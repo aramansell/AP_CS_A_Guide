@@ -81,12 +81,12 @@ java CommandParser</code></pre>
             <code>substring</code>. Using <code>==</code> would say that new <code>"goblin"</code>
             does not match the <code>"goblin"</code> literal inside <code>enemies</code>!
         </p>
-        <h4>Specification</h4>
-        <ul class="param-list">
-            <li>Returns <code>true</code> iff both <code>input</code> and <code>target</code> are
-                non-null and contain identical characters (case-sensitive); <code>false</code>
-                otherwise.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Return <code>true</code> if and only if both <code>input</code> and <code>target</code>
+            are non-null and contain identical characters (case-sensitive); otherwise return
+            <code>false</code> without crashing.
+        </p>
     </div>
 
     <div class="socratic">
@@ -127,15 +127,14 @@ java CommandParser</code></pre>
             an optional target (<code>"goblin"</code>, <code>"fireball"</code>, or <code>""</code>
             when there is no space).
         </p>
-        <h4>Specification</h4>
-        <ul class="param-list">
-            <li>If <code>rawCommand == null || rawCommand.length() == 0</code>, both return <code>""</code>.</li>
-            <li>If <code>int space = rawCommand.indexOf(" ");</code> is <code>&gt;= 0</code>:
-                <code>extractVerb</code> returns <code>substring(0, space)</code>;
-                <code>extractTarget</code> returns the substring strictly after the space.</li>
-            <li>If <code>space == -1</code>: <code>extractVerb</code> returns <code>rawCommand</code>;
-                <code>extractTarget</code> returns <code>""</code>.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            If <code>rawCommand</code> is <code>null</code> or empty, both methods return an empty
+            string. Otherwise split at the first space: <code>extractVerb</code> returns everything
+            before the first space (or the entire command if there is no space), and
+            <code>extractTarget</code> returns everything strictly after the first space (or an
+            empty string if there is no space).
+        </p>
     </div>
 
     <div class="socratic">
@@ -174,9 +173,12 @@ java CommandParser</code></pre>
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
             Powers <code>firstLivingEnemy(roster)</code> so spells and counterattacks target living
-            enemies in alphabetical turn order using <code>a.compareTo(b)</code> (negative when
-            <code>a</code> comes first, <code>0</code> when equal, positive when <code>a</code>
-            comes after).
+            enemies in alphabetical turn order using <code>compareTo</code>.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            Return whichever of <code>nameA</code> or <code>nameB</code> comes first in standard
+            Unicode/lexicographical order (returning <code>nameA</code> if the two names are equal).
         </p>
     </div>
 
@@ -210,19 +212,19 @@ java CommandParser</code></pre>
     <h3>Part 4: <code>resolveCombatTurn(String rawCommand, Enemy[] roster)</code></h3>
 
     <div class="design-context">
-        <h4>Combat Action Specification Table</h4>
+        <h4>Combat Action Rules</h4>
         <table>
-            <tr><th>Verb</th><th>Target &amp; Preconditions</th><th>Effect on Hero &amp; <code>Enemy[] roster</code></th><th>Return</th></tr>
-            <tr><td><code>null</code> / <code>""</code></td><td>Command null or verb <code>""</code></td><td>No changes</td><td><code>-1</code></td></tr>
-            <tr><td><code>"attack"</code></td><td><code>Enemy e = findEnemy(roster, target);</code> (<code>e == null</code> &rarr; <code>-1</code>)</td><td>Unarmored: 12; Armored+Shielded: 15; Armored+Unshielded: 6. Clamp <code>e.hp &gt;= 0</code>.</td><td>damage or <code>-1</code></td></tr>
-            <tr><td><code>"cast"</code></td><td>Target <code>""</code></td><td>No changes</td><td><code>-1</code></td></tr>
-            <tr><td><code>"cast"</code></td><td><code>"heal"</code> (5 mana)</td><td>If mana &lt; 5 fizzle (0); else <code>mana -= 5</code>, <code>playerHp += 20</code> (cap <code>maxHp</code>).</td><td><code>20</code> or <code>0</code></td></tr>
-            <tr><td><code>"cast"</code></td><td><code>"fireball"</code> (10 mana, hits <code>firstLivingEnemy(roster)</code>)</td><td>If <code>mana &lt; 10 || t == null</code> fizzle (0); else <code>mana -= 10</code>, <code>t.hp -= 25</code> (clamp 0).</td><td><code>25</code> or <code>0</code></td></tr>
-            <tr><td><code>"cast"</code></td><td>Other spell with <code>target.compareTo("m") &lt; 0</code> (8 mana)</td><td>If <code>mana &lt; 8 || t == null</code> fizzle (0); else <code>mana -= 8</code>, <code>t.hp -= 18</code> (clamp 0).</td><td><code>18</code> or <code>0</code></td></tr>
-            <tr><td><code>"cast"</code></td><td>Other spell with <code>target.compareTo("m") &gt;= 0</code> (12 mana)</td><td>If <code>mana &lt; 12 || t == null</code> fizzle (0); else <code>mana -= 12</code>, <code>t.hp -= 22</code> (clamp 0).</td><td><code>22</code> or <code>0</code></td></tr>
-            <tr><td><code>"drink"</code></td><td>Target must be <code>"potion"</code></td><td>Bad target &rarr; -1; <code>potions &lt;= 0</code> &rarr; 0; else <code>potions--</code>, <code>playerHp += 25</code> (cap), <code>mana += 10</code>.</td><td><code>25</code> / <code>0</code> / <code>-1</code></td></tr>
-            <tr><td><code>"defend"</code></td><td>Target must be <code>""</code></td><td><code>isShielded = true; mana += 5;</code></td><td><code>5</code> or <code>-1</code></td></tr>
-            <tr><td><code>"flee"</code></td><td>Target must be <code>""</code></td><td>Flee encounter</td><td><code>99</code> or <code>-1</code></td></tr>
+            <tr><th>Verb</th><th>Target &amp; Preconditions</th><th>Effect on Hero &amp; Enemy Roster</th><th>Return</th></tr>
+            <tr><td><code>null</code> / empty</td><td>Command is <code>null</code> or verb is empty</td><td>No changes</td><td><code>-1</code></td></tr>
+            <tr><td><code>"attack"</code></td><td>Look up living enemy matching target via <code>findEnemy</code> (if none, return <code>-1</code>)</td><td>Deal 12 damage if unarmored, 15 if armored while hero is shielded, or 6 if armored while unshielded (enemy HP never drops below 0)</td><td>damage or <code>-1</code></td></tr>
+            <tr><td><code>"cast"</code></td><td>Empty target</td><td>No changes</td><td><code>-1</code></td></tr>
+            <tr><td><code>"cast"</code></td><td><code>"heal"</code> (costs 5 mana)</td><td>If mana is under 5, fizzle (0); otherwise spend 5 mana and heal hero by 20 HP (capped at <code>maxHp</code>)</td><td><code>20</code> or <code>0</code></td></tr>
+            <tr><td><code>"cast"</code></td><td><code>"fireball"</code> (costs 10 mana, hits first living enemy)</td><td>If mana is under 10 or no living enemy exists, fizzle (0); otherwise spend 10 mana and deal 25 damage (clamped at 0 HP)</td><td><code>25</code> or <code>0</code></td></tr>
+            <tr><td><code>"cast"</code></td><td>Other spell alphabetically before <code>"m"</code> (costs 8 mana, hits first living enemy)</td><td>If mana is under 8 or no living enemy exists, fizzle (0); otherwise spend 8 mana and deal 18 damage (clamped at 0 HP)</td><td><code>18</code> or <code>0</code></td></tr>
+            <tr><td><code>"cast"</code></td><td>Other spell <code>"m"</code> or later alphabetically (costs 12 mana, hits first living enemy)</td><td>If mana is under 12 or no living enemy exists, fizzle (0); otherwise spend 12 mana and deal 22 damage (clamped at 0 HP)</td><td><code>22</code> or <code>0</code></td></tr>
+            <tr><td><code>"drink"</code></td><td>Target must be <code>"potion"</code></td><td>Any other target returns <code>-1</code>; if out of potions, fizzle (0); otherwise use 1 potion, restore 25 HP (capped at <code>maxHp</code>), and gain 10 mana</td><td><code>25</code> / <code>0</code> / <code>-1</code></td></tr>
+            <tr><td><code>"defend"</code></td><td>Must have no target</td><td>Activate hero shield and gain 5 mana</td><td><code>5</code> or <code>-1</code></td></tr>
+            <tr><td><code>"flee"</code></td><td>Must have no target</td><td>Flee encounter</td><td><code>99</code> or <code>-1</code></td></tr>
             <tr><td>Other verb</td><td>Unknown command</td><td>No changes</td><td><code>-1</code></td></tr>
         </table>
     </div>

@@ -54,17 +54,15 @@ java WhileLab</code></pre>
             to know how many rounds the hero endures before falling — and must detect beforehand if
             the hero will survive forever rather than hanging the program in an infinite loop!
         </p>
-        <h4>Round Rules, Parameters &amp; Return Value</h4>
-        <ul class="param-list">
-            <li>If <code>startingHP &lt;= 0</code> on entry, return <code>0</code>.</li>
-            <li>Each round: (1) subtract <code>poisonPerRound</code> from HP; (2) <em>only if HP is
-                still strictly &gt; 0</em>, add <code>regenPerRound</code>. (If poison drops HP to
-                <code>&lt;= 0</code>, the hero dies immediately before regen fires.)</li>
-            <li>If the hero will survive forever, return <code>-1</code> without hanging.</li>
-            <li>Examples: <code>(0, 5, 2) &rarr; 0</code>; <code>(15, 4, 0) &rarr; 4</code>;
-                <code>(10, 4, 2) &rarr; 4</code>; <code>(5, 5, 10) &rarr; 1</code> (dies Round 1
-                before regen!); <code>(10, 4, 4) &rarr; -1</code>; <code>(10, 0, 0) &rarr; -1</code>.</li>
-        </ul>
+        <h4>Round Rules</h4>
+        <p>
+            If the hero starts with 0 or less HP, return <code>0</code> immediately. Otherwise
+            simulate one round at a time: first poison deals <code>poisonPerRound</code> damage;
+            only if the hero is still alive afterward does the amulet restore
+            <code>regenPerRound</code> HP (if poison drops HP to 0 or below, the hero dies on that
+            round before regeneration fires). Return the number of rounds endured before falling, or
+            <code>-1</code> if the hero will survive forever.
+        </p>
     </div>
 
     <div class="socratic">
@@ -111,12 +109,11 @@ java WhileLab</code></pre>
             mathematically right-to-left using <code>% 10</code> (last digit) and <code>/ 10</code>
             (chop last digit).
         </p>
-        <h4>Parameters &amp; Examples</h4>
-        <ul class="param-list">
-            <li><code>int runeCode</code> (precondition: <code>runeCode &gt;= 0</code>).</li>
-            <li>Examples: <code>4729 &rarr; 22</code> (<code>4 + 7 + 2 + 9</code>),
-                <code>1005 &rarr; 6</code>, <code>8 &rarr; 8</code>, <code>0 &rarr; 0</code>.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Given a non-negative integer <code>runeCode</code>, peel its base-10 digits mathematically
+            (without converting to a <code>String</code>) and return the sum of all its digits.
+        </p>
     </div>
 
     <div class="socratic">
@@ -148,11 +145,12 @@ java WhileLab</code></pre>
             (<code>0, 2, 4, 6, 8</code>). Remember that the integer <code>0</code> itself has one
             digit—and <code>0</code> is even!
         </p>
-        <h4>Walkthrough Examples</h4>
-        <ul class="param-list">
-            <li><code>4826 &rarr; 4</code>, <code>13579 &rarr; 0</code>,
-                <code>20405 &rarr; 4</code>, <code>0 &rarr; 1</code>!</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Given a non-negative integer <code>runeCode</code>, count and return how many of its
+            base-10 digits are even (0, 2, 4, 6, or 8), making sure that <code>0</code> counts as
+            having 1 even digit.
+        </p>
     </div>
 
     <div class="socratic">
@@ -192,16 +190,16 @@ java WhileLab</code></pre>
         <h4>What This Function Does &amp; Why It Exists</h4>
         <p>
             An unstable mana crystal oscillates according to the Collatz (Hailstone) sequence until
-            its energy settles at <code>1</code>: even energy divides by <code>2</code>; odd energy
-            becomes <code>energy * 3 + 1</code>. Counting steps lets the wizard time when a crystal
-            becomes safe to socket.
+            its energy settles at 1. Counting how many transformations it takes lets the wizard time
+            when a crystal becomes safe to socket.
         </p>
-        <h4>Examples</h4>
-        <ul class="param-list">
-            <li><code>1 &rarr; 0</code>, <code>0 &rarr; 0</code>,
-                <code>16 &rarr; 4</code> (<code>16 &rarr; 8 &rarr; 4 &rarr; 2 &rarr; 1</code>),
-                <code>6 &rarr; 8</code>.</li>
-        </ul>
+        <h4>Rules</h4>
+        <p>
+            Starting from <code>startingEnergy</code>, count and return how many steps it takes for
+            the crystal's energy to reach <code>1</code>. On each step, an even value divides by 2
+            and an odd value triples and adds 1. Return <code>0</code> if
+            <code>startingEnergy</code> is already 1 or less.
+        </p>
     </div>
 
     <div class="socratic">
