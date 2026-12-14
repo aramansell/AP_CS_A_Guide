@@ -89,6 +89,8 @@ export interface SequenceEntry {
   title: string;
   /** lesson file ids taught on this day, in order */
   lessons: string[];
+  /** optional relative link when the day has no lesson id (e.g. FRQ labs) */
+  href?: string;
   /** marks entries written for the Fall 2025 CED rewrite */
   new?: boolean;
   note?: string;
@@ -182,6 +184,7 @@ export const SEQUENCE: SequenceEntry[] = [
     note: '90-min AP-style build: instrumenting linear, quadratic, and logarithmic algorithms to count exact statement executions.' },
   { d: '2026-12-14', kind: 'frq',    group: 'E1',  phase: 2, ced: ['2.9'],
     title: 'AP FRQ 1 Coding Lab: Methods & Control Structures', lessons: [],
+    href: 'exam/frq/methods-and-control.html',
     note: 'Two full AP-style Methods & Control Structures FRQs coded and tested against rubrics.' },
 
   // ---------------- PHASE 3: Class Creation (CED Unit 3, 10-18%) ----------------
@@ -200,6 +203,7 @@ export const SEQUENCE: SequenceEntry[] = [
     note: 'New CED topics: abstraction and program design, impact of program design. FRQ 2 format practice.' },
   { d: '2027-01-15', kind: 'frq',    group: 'E2',  phase: 3, ced: ['3.1', '3.2'],
     title: 'AP FRQ 2 Coding Lab: Class Design', lessons: [],
+    href: 'exam/frq/class-design.html',
     note: 'Full FRQ 2 simulation: spec table in, working Java class out.' },
 
   // ---------------- PHASE 4: Data Collections (CED Unit 4, 30-40%) ----------------
@@ -232,6 +236,7 @@ export const SEQUENCE: SequenceEntry[] = [
     note: 'New CED topic: using text files (File + Scanner).' },
   { d: '2027-02-25', kind: 'frq',    group: 'E3',  phase: 4, ced: ['4.8', '4.9', '4.10'],
     title: 'AP FRQ 3 Coding Lab: Data Analysis with ArrayList', lessons: [],
+    href: 'exam/frq/data-analysis.html',
     note: 'FRQ 3 is ArrayList-only on the new exam. Two data-analysis FRQs, coded and tested.' },
   { d: '2027-03-01', kind: 'lesson', group: '8.1', phase: 4, ced: ['4.11'],
     title: '2D Array Basics & Tile Map Editor', lessons: ['8.1a', '8.1b', '8.1c'] },
@@ -246,6 +251,7 @@ export const SEQUENCE: SequenceEntry[] = [
     note: 'File reading meets 2D arrays: load dungeon1.txt into your grid.' },
   { d: '2027-03-16', kind: 'frq',    group: 'E4',  phase: 4, ced: ['4.11', '4.12', '4.13'],
     title: 'AP FRQ 4 Coding Lab: 2D Array', lessons: [],
+    href: 'exam/frq/two-d-array.html',
     note: 'Two 2D-array FRQs in exam format, coded and rubric scored.' },
   { d: '2027-03-18', kind: 'lesson', group: '10.1', phase: 4, ced: ['4.16'],
     title: 'Recursion Basics & Recursive Dungeon', lessons: ['10.1a', '10.1b', '10.1c'] },

@@ -44,6 +44,8 @@ const NBSP = '\u00A0';
             <td>
                 {e.lessons.length === 1 ? (
                     <a href={`lessons/${e.lessons[0]}.html`}><strong>{e.title}</strong></a>
+                ) : e.href ? (
+                    <a href={e.href}><strong>{e.title}</strong></a>
                 ) : (
                     <>
                         <strong>{e.title}</strong>

@@ -38,30 +38,6 @@ public String duel(int sides)</code></pre>
 3 then 5 = 8, returns "A". A duel where both tie at 10 returns "draw".</p>
 </div>
 
-<h3>Solution</h3>
-<pre><code>public String duel(int sides) {
-    int totalA = rollExplode(sides);
-    int totalB = rollExplode(sides);
-    if (totalA == totalB) return "draw";
-    if (totalA &gt; totalB &amp;&amp; totalA &gt;= 10) return "A";
-    if (totalB &gt; totalA &amp;&amp; totalB &gt;= 10) return "B";
-    return "draw";               // neither reached 10
-}
-
-private int rollExplode(int sides) {
-    int total = 0;
-    int roll;
-    do {
-        roll = (int)(Math.random() * sides) + 1;
-        total += roll;
-    } while (roll == sides);
-    return total;
-}</code></pre>
-
-<p>Commentary: the helper method is exam-legal and rubric-friendly. The
-"victorious" definition has THREE conditions hiding in it (greater, at least
-10, tie handling). Every rubric row tests one of them.</p>
-
 <h3>Rubric (4 points)</h3>
 <table>
     <tr><th>Point</th><th>Earned by</th></tr>
@@ -85,38 +61,6 @@ public String whisper(String message)</code></pre>
 <p>Examples: <code>whisper("ATTACK THE GOBLIN")</code> returns
 "ttck th gbln". <code>whisper("")</code> returns "...".</p>
 </div>
-
-<h3>Solution</h3>
-<pre><code>public String whisper(String message) {
-    if (message.length() == 0) return "...";
-    String result = "";
-    String lower = message.toLowerCase();   // wait: not on the JQR!
-    ...
-}</code></pre>
-
-<p>Stop. <code>toLowerCase</code> is NOT on the Java Quick Reference, and the
-real exam will not require it. The exam-safe version handles case the way the
-exam does, by comparing against both cases or by processing only characters
-you are told about. Exam-safe solution:</p>
-
-<pre><code>public String whisper(String message) {
-    if (message.length() == 0) return "...";
-    String result = "";
-    for (int i = 0; i &lt; message.length(); i++) {
-        String ch = message.substring(i, i + 1);
-        if (!ch.equals("a") &amp;&amp; !ch.equals("e") &amp;&amp; !ch.equals("i")
-                &amp;&amp; !ch.equals("o") &amp;&amp; !ch.equals("u")
-                &amp;&amp; !ch.equals("A") &amp;&amp; !ch.equals("E") &amp;&amp; !ch.equals("I")
-                &amp;&amp; !ch.equals("O") &amp;&amp; !ch.equals("U")) {
-            result += ch;
-        }
-    }
-    return result;
-}</code></pre>
-
-<p>Commentary: substring-by-one is the exam's char idiom when charAt is not
-offered. The ten-way comparison is ugly and completely correct. Ugly and
-correct beats elegant and incomplete.</p>
 
 <h3>Rubric (3 points)</h3>
 <table>
@@ -153,7 +97,7 @@ measuring nothing.</p>
 
 <h2>Drill List</h2>
 <ul>
-    <li>Write rollExplode from memory. Three times. Until it is boring.</li>
+    <li>Write the explode-on-6 roll loop from memory. Three times. Until it is boring.</li>
     <li>JQR row check: substring(from, to). What is to's role? Say it in
         words before looking.</li>
     <li>Empty-string and single-character edge cases: every String method
