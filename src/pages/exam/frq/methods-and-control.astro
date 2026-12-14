@@ -23,52 +23,94 @@ const body = `<h1>FRQ 1: Methods and Control Structures</h1>
 <h2>Round A, Part A: Dice Duel (4 points)</h2>
 
 <div class="callout lab">
-<p>A <code>Duel</code> class is given. Two fighters each roll a die.
-<strong>Advantage rules:</strong> if a fighter's roll is exactly 6, they roll
-again and add. This can repeat. A fighter is "victorious" when their total is
-at least 10 and strictly greater than the opponent's total.</p>
+<p>A <code>Duel</code> class is given. Two fighters (A and B) each start with a
+total of <code>0</code> and duel in <strong>rounds</strong> using a
+<code>sides</code>-sided die (rolling integers from <code>1</code> to
+<code>sides</code>).</p>
+
+<ul>
+    <li><strong>Each round:</strong> Fighter A rolls once and adds the roll to
+        A's total, then Fighter B rolls once and adds the roll to B's total
+        (both fighters always complete the round).</li>
+    <li><strong>Explode rule:</strong> Whenever a fighter rolls the maximum
+        value (<code>sides</code>, e.g., <code>6</code> on a 6-sided die), they
+        immediately roll again and add that roll too. This repeats as long as
+        they keep rolling <code>sides</code>.</li>
+    <li><strong>Ending the duel:</strong> Rounds continue as long as both
+        fighters have totals strictly less than <code>10</code>. As soon as at
+        least one fighter reaches <code>10</code> or more at the end of a
+        round, the duel ends: return <code>"A"</code> if A's total is greater,
+        <code>"B"</code> if B's total is greater, or <code>"draw"</code> if
+        they are tied.</li>
+</ul>
 
 <p>Write the method:</p>
-<pre><code>/** Simulates one duel. Rolls for fighter A and fighter B,
- *  applying the explode-on-6 rule, and returns "A", "B", or "draw".
+<pre><code>/** Simulates a multi-round duel using a sides-sided die with the
+ *  explode-on-max rule. Both fighters roll each round until at least
+ *  one reaches 10 or more. Returns "A", "B", or "draw".
  */
 public String duel(int sides)</code></pre>
 
-<p>Example: <code>duel(6)</code> might produce A rolls 6 then 4 = 10, B rolls
-3 then 5 = 8, returns "A". A duel where both tie at 10 returns "draw".</p>
+<p><strong>Examples for <code>duel(6)</code>:</strong></p>
+<ul>
+    <li><strong>Multi-round win:</strong> Round 1: A rolls 4 (total 4), B
+        rolls 3 (total 3). Round 2: A rolls 5 (total 9), B rolls 5 (total 8).
+        Round 3: A rolls 2 (total 11), B rolls 1 (total 9). At least one
+        fighter reached 10, so the duel ends and returns <code>"A"</code>.</li>
+    <li><strong>Explode comeback:</strong> Round 1: A rolls 5 (total 5), B
+        rolls 2 (total 2). Round 2: A rolls 4 (total 9), B rolls 6, explodes
+        and rolls 4 (+10, total 12). The duel ends and returns
+        <code>"B"</code>.</li>
+    <li><strong>Tie (<code>"draw"</code>):</strong> Round 1: A rolls 6 then 4
+        (total 10), B rolls 6 then 4 (total 10). Both finish the deciding round
+        at 10, so the duel ends and returns <code>"draw"</code>.</li>
+</ul>
 </div>
 
 <h3>Rubric (4 points)</h3>
 <table>
     <tr><th>Point</th><th>Earned by</th></tr>
-    <tr><td>1</td><td>Loop that rolls and accumulates a total (either
-        fighter)</td></tr>
-    <tr><td>2</td><td>Explode rule: re-roll condition correct (roll == max,
-        not total)</td></tr>
-    <tr><td>3</td><td>Comparison logic: strict greater between fighters</td></tr>
-    <tr><td>4</td><td>Threshold 10 and draw cases both handled</td></tr>
+    <tr><td>1</td><td>Outer round loop continues while both fighters are below
+        <code>10</code> (<code>totalA &lt; 10 &amp;&amp; totalB &lt; 10</code>)</td></tr>
+    <tr><td>2</td><td>Rolls <code>1..sides</code> using <code>Math.random()</code>
+        and accumulates totals for both fighters each round</td></tr>
+    <tr><td>3</td><td>Explode rule: re-rolls and adds whenever
+        <code>roll == sides</code> (testing the individual roll, not the total)</td></tr>
+    <tr><td>4</td><td>After the deciding round, returns <code>"A"</code> if
+        <code>totalA &gt; totalB</code>, <code>"B"</code> if
+        <code>totalB &gt; totalA</code>, and <code>"draw"</code> on a tie</td></tr>
 </table>
 
 <h2>Round A, Part B: The Whisper Filter (3 points)</h2>
 
 <div class="callout lab">
+<p>Using only methods on the Java Quick Reference, return a "whisper" version of
+<code>message</code> with all vowels (<code>a, e, i, o, u</code>, both
+uppercase and lowercase) removed, preserving the case of all other characters.
+If <code>message</code> is empty (<code>""</code>), return
+<code>"..."</code>.</p>
+
 <p>Write the method:</p>
-<pre><code>/** Returns a "whisper" version of message: lowercase, with all
- *  vowels removed. If message is empty, returns "...".
+<pre><code>/** Returns message with all vowels (upper and lower case) removed,
+ *  preserving the case of all other characters. If message is empty,
+ *  returns "...".
  */
 public String whisper(String message)</code></pre>
 
-<p>Examples: <code>whisper("ATTACK THE GOBLIN")</code> returns
-"ttck th gbln". <code>whisper("")</code> returns "...".</p>
+<p><strong>Examples:</strong></p>
+<ul>
+    <li><code>whisper("Attack the Goblin")</code> returns <code>"ttck th Gbln"</code>.</li>
+    <li><code>whisper("AEIOU")</code> returns <code>""</code> (non-empty input with only vowels returns <code>""</code>, not <code>"..."</code>).</li>
+    <li><code>whisper("")</code> returns <code>"..."</code>.</li>
+</ul>
 </div>
 
 <h3>Rubric (3 points)</h3>
 <table>
     <tr><th>Point</th><th>Earned by</th></tr>
-    <tr><td>1</td><td>Empty-string check returning "..."</td></tr>
-    <tr><td>2</td><td>Loop over all characters (or substring positions)</td></tr>
-    <tr><td>3</td><td>Correct vowel test and accumulation into a result
-        String</td></tr>
+    <tr><td>1</td><td>Empty-string check returning <code>"..."</code></td></tr>
+    <tr><td>2</td><td>Loop over all characters using JQR <code>substring</code> positions</td></tr>
+    <tr><td>3</td><td>Filters both uppercase and lowercase vowels and accumulates non-vowels into a result <code>String</code></td></tr>
 </table>
 
 <h2 id="roundb">Round B (mock exam material)</h2>
@@ -97,7 +139,7 @@ measuring nothing.</p>
 
 <h2>Drill List</h2>
 <ul>
-    <li>Write the explode-on-6 roll loop from memory. Three times. Until it is boring.</li>
+    <li>Write the explode-on-max roll loop (repeating while <code>roll == sides</code>) from memory. Three times. Until it is boring.</li>
     <li>JQR row check: substring(from, to). What is to's role? Say it in
         words before looking.</li>
     <li>Empty-string and single-character edge cases: every String method
