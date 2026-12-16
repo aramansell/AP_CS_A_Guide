@@ -1,0 +1,259 @@
+---
+import Lesson from '../../layouts/LessonLayout.astro';
+
+const body = `<h1>5.2 — Constructors, Overloading &amp; The Enemy Factory Build</h1>
+
+<p>
+    <strong>CED Topic 3.4 · 90-Minute Design-First Build.</strong> Constructors run when
+    <code>new</code> allocates an object, turning raw parameters into valid initial state. On the
+    AP CS A exam, constructors routinely test parameter shadowing (<code>this.field = field</code>),
+    overloaded signatures chained with <code>this(...)</code>, and copy constructors that clone an
+    object without aliasing it. Today you build <code>Enemy.java</code>.
+</p>
+
+<div class="callout">
+    <strong>Design-First Workflow (One-Shot Challenge):</strong>
+    <p style="margin-top:0;">
+        <a href="../data/Enemy.java" download>Enemy.java</a> — starter file with Javadocs,
+        constructor and method stubs, and a built-in <strong>Enemy Factory Bench</strong> in
+        <code>main()</code>.
+    </p>
+    <p style="margin-top:0.5rem; margin-bottom:0.25rem;">
+        <strong>How to work today:</strong>
+    </p>
+    <ol style="margin-bottom:0.5rem;">
+        <li><strong>Design before coding:</strong> Answer the Guided Design questions on parameter
+            shadowing, constructor chaining, deterministic scaling math, and object aliasing.</li>
+        <li><strong>Draft &amp; test in the sandbox:</strong> Draft each section below, click
+            <strong>Copy</strong> to paste into <code>Enemy.java</code>, and inspect every scaled
+            enemy with:</li>
+    </ol>
+    <pre><code>javac Enemy.java
+java Enemy</code></pre>
+    <p style="margin-top:0.4rem; margin-bottom:0;">
+        <strong>Step 3 (One-Shot Pass):</strong> Once your sandbox handles invalid inputs,
+        overloads, and independent clones cleanly, unlock <code>EnemyCheck.java</code> below and
+        aim to pass all <strong>16 checks</strong> on your first run.
+    </p>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 1 · Primary Constructor, Shadowing &amp; Scaling</span>
+        <span class="activity-time">~30 min</span>
+    </div>
+
+    <h3>Part 1: <code>Enemy(String type, int level, String weaponName)</code></h3>
+
+    <div class="design-context">
+        <h4>What This Constructor Does &amp; Why It Exists</h4>
+        <p>
+            In an RPG, a level-5 Goblin must hit harder and survive longer than a level-1 Goblin,
+            and bad arguments (like a negative level or blank weapon name) must be sanitized once in
+            one primary constructor rather than crashing mid-battle.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            Declare seven <code>private</code> fields: <code>type</code> and
+            <code>weaponName</code> (<code>String</code>), plus <code>level</code>, <code>hp</code>,
+            <code>maxHp</code>, <code>attack</code>, and <code>defense</code> (<code>int</code>).
+            In <code>Enemy(String type, int level, String weaponName)</code>, default null/empty
+            <code>type</code> to <code>"Goblin"</code>, clamp <code>level &lt; 1</code> to
+            <code>1</code>, and default null/empty <code>weaponName</code> to <code>"Claws"</code>.
+            Compute <code>double mult = 1.0 + rate * (level - 1)</code> and cast
+            <code>(int)(base * mult)</code> for <code>maxHp</code>, <code>attack</code>, and
+            <code>defense</code> (with <code>hp = maxHp</code>): <code>"Goblin"</code> uses
+            bases <code>10/3/2</code> and rate <code>0.5</code>; <code>"Skeleton"</code> uses
+            <code>15/5/3</code> and rate <code>0.3</code>; <code>"Dragon"</code> uses
+            <code>50/12/8</code> and rate <code>1.0</code>; unknown non-empty types keep their
+            <code>type</code> name and use Goblin bases/rate.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Shadowing &amp; Scaling Math</h3>
+        <p>Prevent silent constructor bugs before coding:</p>
+        <ol>
+            <li><strong>Parameter Shadowing Trap:</strong> Inside
+                <code>Enemy(String type, int level, String weaponName)</code>, what stays stored in
+                the instance variables if you write <code>level = level;</code> instead of
+                <code>this.level = level;</code>?</li>
+            <li><strong>Multiplication Cast Order:</strong> When scaling a Level-4 Skeleton
+                (<code>baseHp = 15</code>, <code>mult = 1.9</code>), why does
+                <code>(int) baseHp * mult</code> give a <code>double</code> compile error or wrong
+                truncation compared to <code>(int) (baseHp * mult)</code>?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Enemy.java</code></h3>
+        <ol>
+            <li>Write your private fields and primary 3-argument constructor, copy them into
+                <code>Enemy.java</code>, and check Part 1 scaling in <code>java Enemy</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 2 · Overloaded Constructors &amp; Chaining</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 2: <code>Enemy(type, level)</code>, <code>Enemy(type)</code> &amp; <code>Enemy()</code></h3>
+
+    <div class="design-context">
+        <h4>What These Constructors Do &amp; Why They Exist</h4>
+        <p>
+            Callers often want a quick default Goblin or a level-1 Dragon without specifying a
+            weapon name every time. Overloaded constructors offer convenient shortcuts while
+            delegating all validation and scaling to the primary constructor through
+            <code>this(...)</code>.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            Write three overloaded constructors with zero duplicated scaling logic:
+            <code>Enemy(String type, int level)</code> delegates with weapon
+            <code>"Iron Blade"</code>; <code>Enemy(String type)</code> delegates to level
+            <code>1</code> with <code>"Iron Blade"</code>; and <code>Enemy()</code> delegates to
+            <code>"Goblin"</code>, level <code>1</code>, and <code>"Rusty Dagger"</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Constructor Chaining Rules</h3>
+        <p>Verify Java's rules for overloaded constructors:</p>
+        <ol>
+            <li><strong>Chaining &amp; Default Constructor Loss:</strong> Where must
+                <code>this(...)</code> appear inside a constructor body, and why does adding a
+                parameterized constructor like <code>Enemy(type, level)</code> stop
+                <code>new Enemy()</code> from compiling unless you explicitly write
+                <code>public Enemy()</code>?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Enemy.java</code></h3>
+        <ol>
+            <li>Write the three overloaded constructors using <code>this(...)</code>, copy them into
+                <code>Enemy.java</code>, and verify Part 2 in <code>java Enemy</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 3 · Accessors &amp; toString()</span>
+        <span class="activity-time">~15 min</span>
+    </div>
+
+    <h3>Part 3: Getters &amp; Formatted <code>toString()</code></h3>
+
+    <div class="design-context">
+        <h4>What These Methods Do &amp; Why They Exist</h4>
+        <p>
+            Combat logs and unit tests inspect enemy stats through getters and print readable
+            monster lines via <code>toString()</code>—without exposing mutable fields publicly.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            Implement public getters for all seven private fields (<code>getType()</code>,
+            <code>getLevel()</code>, <code>getHp()</code>, <code>getMaxHp()</code>,
+            <code>getAttack()</code>, <code>getDefense()</code>, <code>getWeaponName()</code>),
+            and implement <code>toString()</code> returning
+            <code>"Lv.&lt;level&gt; &lt;type&gt; [&lt;weaponName&gt;] HP:&lt;hp&gt;/&lt;maxHp&gt; ATK:&lt;attack&gt; DEF:&lt;defense&gt;"</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Exact Contract Formatting</h3>
+        <p>Check every character of the output format before coding:</p>
+        <ol>
+            <li><strong>Spaces, Brackets &amp; Slash:</strong> For <code>new Enemy("Dragon", 1, "Tail Whip")</code>,
+                write out the exact string returned by <code>toString()</code> and check how
+                <code>System.out.println(enemy)</code> invokes it automatically?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Enemy.java</code></h3>
+        <ol>
+            <li>Write all seven getter methods and <code>toString()</code>, copy them into
+                <code>Enemy.java</code>, and verify the printed enemy lines in
+                <code>java Enemy</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity rpg">
+    <div class="activity-header">
+        <span class="activity-label">Part 4 · Copy Constructor &amp; Aliasing Defense</span>
+        <span class="activity-time">~25 min</span>
+    </div>
+
+    <h3>Part 4: <code>Enemy(Enemy other)</code> &amp; <code>takeDamage(int amount)</code></h3>
+
+    <div class="design-context">
+        <h4>What This Constructor Does &amp; Why It Exists</h4>
+        <p>
+            Writing <code>Enemy clone = original;</code> only copies the object reference—damaging
+            <code>clone</code> hurts <code>original</code> too! A <strong>copy constructor</strong>
+            builds a brand-new independent object holding the same state (including any mid-battle
+            <code>hp</code> loss).
+        </p>
+        <h4>Rules</h4>
+        <p>
+            In <code>public Enemy(Enemy other)</code>, if <code>other == null</code>, default to a
+            Lv.1 Goblin with <code>"Rusty Dagger"</code>; otherwise copy every field
+            (<code>type</code>, <code>level</code>, <code>hp</code>, <code>maxHp</code>,
+            <code>attack</code>, <code>defense</code>, <code>weaponName</code>) into the new
+            instance. In <code>takeDamage(int amount)</code>, ignore non-positive amounts and
+            subtract <code>amount</code> from <code>hp</code>, clamping at <code>0</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Copy Constructor vs. Aliasing</h3>
+        <p>Compare reference copying to constructing a true duplicate:</p>
+        <ol>
+            <li><strong>Independence &amp; Null Guard:</strong> Why can't
+                <code>Enemy(Enemy other)</code> just call <code>this(other.type, other.level, other.weaponName)</code>
+                if <code>original</code> has already taken damage, and what happens if
+                <code>other</code> is <code>null</code> without an early guard?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Enemy.java</code></h3>
+        <ol>
+            <li>Write <code>Enemy(Enemy other)</code> and <code>takeDamage(int amount)</code>, copy
+                them into <code>Enemy.java</code>, and check Part 4 in <code>java Enemy</code>
+                before unlocking <code>EnemyCheck.java</code> below?</li>
+        </ol>
+    </div>
+
+    <div class="checklist">
+        <h3>Done When</h3>
+        <ul>
+            <li>All four parts run cleanly in <code>java Enemy</code> with independent clones</li>
+            <li>You unlock <code>EnemyCheck.java</code> below and aim for <strong><code>16 passed, 0 failed</code></strong> on your first run</li>
+            <li>You have downloaded your <code>.json</code> answers file for Canvas</li>
+        </ul>
+    </div>
+</div>
+
+<div class="resources">
+    <h3>Reference Docs</h3>
+    <ul>
+        <li><a href="../docs/unit-05/constructors.html">Constructors</a> — overloading, <code>this</code>, chaining, and defaults</li>
+        <li><a href="../docs/unit-05/class-anatomy.html">Anatomy of a Class</a></li>
+    </ul>
+</div>`;
+---
+<Lesson id="5.2" title="5.2 Constructors, Overloading &amp; The Enemy Factory Build — AP CS A" root=".." css="../style.css">
+  <Fragment set:html={body} />
+</Lesson>

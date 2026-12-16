@@ -1,0 +1,264 @@
+---
+import Lesson from '../../layouts/LessonLayout.astro';
+
+const body = `<h1>5.6 — Design From a Spec &amp; The Spell FRQ 2 Build</h1>
+
+<p>
+    <strong>CED Topics 3.1, 3.2 · 90-Minute Design-First AP FRQ 2 Build.</strong> On AP CS A Free
+    Response Question 2 (Class Design), you are given an English specification table and must build
+    the complete class—private fields, constructor, method headers, boundary checks, and return
+    types—with zero starter implementation. Today you build <code>Spell.java</code> from its spec
+    table and practice writing unambiguous specs of your own.
+</p>
+
+<div class="callout">
+    <strong>Design-First Workflow (One-Shot Challenge):</strong>
+    <p style="margin-top:0;">
+        <a href="../data/Spell.java" download>Spell.java</a> — starter file with Javadocs,
+        method stubs, and a built-in <strong>Spell Spec Bench</strong> in <code>main()</code>.
+    </p>
+    <p style="margin-top:0.5rem; margin-bottom:0.25rem;">
+        <strong>How to work today:</strong>
+    </p>
+    <ol style="margin-bottom:0.5rem;">
+        <li><strong>Read the spec &amp; design first:</strong> Study the FRQ 2 specification table
+            below and answer the Guided Design questions on field privacy, exact inclusive
+            boundaries ("at most"), floating-point casting, and tie-breaker comparison logic.</li>
+        <li><strong>Draft &amp; test in the sandbox:</strong> Draft each part below, click
+            <strong>Copy</strong> to paste into <code>Spell.java</code>, and check your outputs
+            with:</li>
+    </ol>
+    <pre><code>javac Spell.java
+java Spell</code></pre>
+    <p style="margin-top:0.4rem; margin-bottom:0;">
+        <strong>Step 3 (One-Shot Pass):</strong> Once every row of your sandbox matches the spec
+        table, unlock <code>SpellCheck.java</code> below and aim to pass all
+        <strong>16 checks</strong> on your first run.
+    </p>
+</div>
+
+<div class="callout">
+    <strong>FRQ 2 Specification Table — <code>public class Spell</code></strong>
+    <table style="margin-top:0.5rem;">
+        <tr><th>Member</th><th>Contract / Behavior</th></tr>
+        <tr><td><code>Spell(String name, int manaCost, int damage)</code></td><td>Default null/empty <code>name</code> to <code>"Spark"</code>; clamp negative <code>manaCost</code> and <code>damage</code> to <code>0</code>; start <code>castCount</code> at <code>0</code>.</td></tr>
+        <tr><td><code>getName()</code>, <code>getManaCost()</code>, <code>getDamage()</code>, <code>getCastCount()</code></td><td>Accessors for the four private fields.</td></tr>
+        <tr><td><code>boolean isAffordable(int manaAvailable)</code></td><td>Returns <code>true</code> when <code>manaCost</code> is <em>at most</em> <code>manaAvailable</code>.</td></tr>
+        <tr><td><code>String toString()</code></td><td>Returns <code>"&lt;name&gt; (cost &lt;manaCost&gt;, damage &lt;damage&gt;)"</code>.</td></tr>
+        <tr><td><code>int cast()</code> / <code>int cast(int manaAvailable)</code></td><td>Unconditional <code>cast()</code> increments <code>castCount</code> and returns <code>damage</code>; guarded <code>cast(manaAvailable)</code> does so only if affordable (otherwise returns <code>0</code> without incrementing).</td></tr>
+        <tr><td><code>double averageDamagePerMana()</code></td><td>Returns floating-point <code>damage / manaCost</code>, or <code>0.0</code> when <code>manaCost == 0</code>.</td></tr>
+        <tr><td><code>boolean isStrongerThan(Spell other)</code></td><td>Returns <code>true</code> if <code>other != null</code> and either <code>this.damage &gt; other.damage</code>, or equal damage with strictly lower <code>manaCost</code>.</td></tr>
+    </table>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 1 · Translating Spec Tables to Fields &amp; Constructor</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 1: Private State, Validation &amp; Accessors</h3>
+
+    <div class="design-context">
+        <h4>What This Step Does &amp; Why It Exists</h4>
+        <p>
+            AP FRQ 2 rubrics never name your instance variables for you—they describe the data a
+            class tracks and score whether every field is declared <code>private</code> and properly
+            initialized in the constructor.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            Declare four <code>private</code> instance variables: <code>name</code>
+            (<code>String</code>), <code>manaCost</code>, <code>damage</code>, and
+            <code>castCount</code> (<code>int</code>). Implement
+            <code>Spell(String name, int manaCost, int damage)</code> with validation and expose
+            the four public getters.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Spec-to-Code Mapping</h3>
+        <p>Plan your representation before writing code:</p>
+        <ol>
+            <li><strong>Privacy &amp; Hidden State:</strong> Why is <code>castCount</code> still a
+                required <code>private int</code> field even though the constructor takes only three
+                parameters, and what FRQ rubric point is lost if any field is left
+                <code>public</code> or package-private?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Spell.java</code></h3>
+        <ol>
+            <li>Write your four <code>private</code> fields, constructor with validation, and four
+                getter methods, copy into <code>Spell.java</code>, and check Part 1 in
+                <code>java Spell</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 2 · Boundary Predicates &amp; Exact String Contracts</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 2: <code>isAffordable(int manaAvailable)</code> &amp; <code>toString()</code></h3>
+
+    <div class="design-context">
+        <h4>What These Methods Do &amp; Why They Exist</h4>
+        <p>
+            Off-by-one phrasing errors (<code>&lt;</code> vs. <code>&lt;=</code>) and stray spaces
+            or punctuation in <code>toString()</code> are the two most common ways students drop
+            points on spec-driven builds.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            <code>isAffordable(int manaAvailable)</code> returns <code>true</code> when
+            <code>manaCost</code> is <em>at most</em> <code>manaAvailable</code>.
+            <code>toString()</code> returns the exact format
+            <code>"&lt;name&gt; (cost &lt;manaCost&gt;, damage &lt;damage&gt;)"</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Translating English Boundaries</h3>
+        <p>Verify the exact boundary operator before coding:</p>
+        <ol>
+            <li><strong>"At Most" Off-by-One Trap:</strong> Rewrite the English requirement
+                "<code>manaCost</code> is at most <code>manaAvailable</code>" as a Java boolean
+                expression, and explain which boundary input breaks if you write
+                <code>&lt;</code> instead of <code>&lt;=</code>?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Spell.java</code></h3>
+        <ol>
+            <li>Write <code>isAffordable</code> and <code>toString()</code>, paste them into
+                <code>Spell.java</code>, and check the boundary case <code>isAffordable(30)</code> in
+                <code>java Spell</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 3 · Overloaded Casting &amp; Floating-Point Ratios</span>
+        <span class="activity-time">~25 min</span>
+    </div>
+
+    <h3>Part 3: <code>cast()</code>, <code>cast(int manaAvailable)</code> &amp; <code>averageDamagePerMana()</code></h3>
+
+    <div class="design-context">
+        <h4>What These Methods Do &amp; Why They Exist</h4>
+        <p>
+            Overloaded <code>cast</code> methods distinguish an unconditional cast from a
+            mana-checked cast, while <code>averageDamagePerMana()</code> summarizes spell efficiency
+            for AI decision logic without crashing on zero-cost cantrips.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            <code>cast()</code> increments <code>castCount</code> and returns <code>damage</code>.
+            <code>cast(int manaAvailable)</code> checks <code>isAffordable(manaAvailable)</code>:
+            if true, it increments <code>castCount</code> and returns <code>damage</code>;
+            otherwise it returns <code>0</code> without changing <code>castCount</code>.
+            <code>averageDamagePerMana()</code> returns <code>0.0</code> if
+            <code>manaCost == 0</code>, and otherwise returns floating-point
+            <code>(double) damage / manaCost</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Division &amp; Guard Ordering</h3>
+        <p>Avoid the two classic arithmetic and state bugs:</p>
+        <ol>
+            <li><strong>Integer Division &amp; Zero-Cost Guard:</strong> What wrong value does
+                <code>averageDamagePerMana()</code> return for <code>Fireball (cost 30, damage 25)</code>
+                if you forget <code>(double)</code>, and what exception or special value happens on a
+                <code>0</code>-cost cantrip without an early <code>manaCost == 0</code> guard?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Spell.java</code></h3>
+        <ol>
+            <li>Write both <code>cast</code> overloads and <code>averageDamagePerMana()</code>, copy
+                them into <code>Spell.java</code>, and verify Part 3 in <code>java Spell</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity rpg">
+    <div class="activity-header">
+        <span class="activity-label">Part 4 · Tie-Breaker Comparisons &amp; Authoring a Spec</span>
+        <span class="activity-time">~25 min</span>
+    </div>
+
+    <h3>Part 4: <code>isStrongerThan(Spell other)</code> &amp; Reverse-Spec Design</h3>
+
+    <div class="design-context">
+        <h4>What This Method Does &amp; Why It Exists</h4>
+        <p>
+            Real specifications often include multi-key comparisons and require you to both
+            <em>implement</em> an ambiguous-proof contract and <em>author</em> one that another
+            engineer could code without asking follow-up questions.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            <code>isStrongerThan(Spell other)</code> returns <code>false</code> if
+            <code>other == null</code>. Otherwise it returns <code>true</code> when
+            <code>this.damage &gt; other.damage</code>, or when
+            <code>this.damage == other.damage &amp;&amp; this.manaCost &lt; other.manaCost</code>
+            (strictly cheaper at equal damage); equal damage and equal cost returns
+            <code>false</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Tie-Breakers &amp; Writing Your Own Spec</h3>
+        <p>Think through both sides of the spec contract:</p>
+        <ol>
+            <li><strong>Tie-Breaker Bug &amp; Reverse Spec (<code>Potion</code>):</strong> First, in
+                <code>isStrongerThan</code>, why must the mana-cost comparison only apply when
+                <code>this.damage == other.damage</code>? Second, draft a 3-method spec table for
+                a <code>Potion</code> class (<code>name</code>, <code>price</code>,
+                <code>potency</code>) specifying exact types, boundary behavior, and return values!</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Spell.java</code></h3>
+        <ol>
+            <li>Write <code>isStrongerThan(Spell other)</code>, copy it into
+                <code>Spell.java</code>, and check Part 4 in <code>java Spell</code> before
+                unlocking <code>SpellCheck.java</code> below?</li>
+        </ol>
+    </div>
+
+    <div class="checklist">
+        <h3>Done When</h3>
+        <ul>
+            <li>All four parts match the FRQ 2 spec table in <code>java Spell</code></li>
+            <li>You unlock <code>SpellCheck.java</code> below and aim for <strong><code>16 passed, 0 failed</code></strong> on your first run</li>
+            <li>You have downloaded your <code>.json</code> answers file for Canvas</li>
+        </ul>
+    </div>
+</div>
+
+<div class="resources">
+    <h3>Reference Docs</h3>
+    <ul>
+        <li><a href="../docs/unit-05/design-from-spec.html">Design From a Spec</a> — reading and writing FRQ 2 contract tables</li>
+        <li><a href="../exam/frq/class-design.html">FRQ 2: Class Design</a> — AP exam practice in this exact format</li>
+        <li><a href="../docs/unit-05/class-design.html">Writing Classes</a></li>
+    </ul>
+</div>`;
+---
+<Lesson id="5.6" title="5.6 Design From a Spec &amp; The Spell FRQ 2 Build — AP CS A" root=".." css="../style.css">
+  <Fragment set:html={body} />
+</Lesson>

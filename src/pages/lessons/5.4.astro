@@ -1,0 +1,268 @@
+---
+import Lesson from '../../layouts/LessonLayout.astro';
+
+const body = `<h1>5.4 — Methods, <code>static</code>, <code>this</code> &amp; The Card + BankAccount Build</h1>
+
+<p>
+    <strong>CED Topics 3.5, 3.6, 3.7, 3.8, 3.9 · 90-Minute Design-First Build.</strong> Instance
+    fields belong to one object, while <code>static</code> fields belong to the class as a whole—and
+    instance methods can accept another object of the same class (<code>other</code>) to compare or
+    transfer state. Today you build two foundational classes: <code>Card.java</code> (reused in
+    Unit 6's <code>Deck</code>) and <code>BankAccount.java</code>.
+</p>
+
+<div class="callout">
+    <strong>Design-First Workflow (Download Both Starter Files):</strong>
+    <p style="margin-top:0;">
+        <a href="../data/Card.java" download>Card.java</a> — Part 1 playing-card blueprint with
+        overloaded constructors and <code>beats(Card other)</code>.
+        <br />
+        <a href="../data/BankAccount.java" download>BankAccount.java</a> — Parts 2–4 bank class
+        with static account numbering, validated mutators, <code>transferTo</code>, and the live
+        <strong>Card &amp; BankAccount Bench</strong> in <code>main()</code>.
+    </p>
+    <p style="margin-top:0.5rem; margin-bottom:0.25rem;">
+        <strong>How to work today:</strong>
+    </p>
+    <ol style="margin-bottom:0.5rem;">
+        <li><strong>Design before coding:</strong> Answer the Guided Design questions on
+            <code>static</code> vs. instance context, constructor chaining, overdraft guards, and
+            two-object <code>transferTo</code> safety.</li>
+        <li><strong>Draft &amp; test in the sandbox:</strong> Draft each section below, click
+            <strong>Copy</strong> to paste into <code>Card.java</code> or
+            <code>BankAccount.java</code>, and run:</li>
+    </ol>
+    <pre><code>javac Card.java BankAccount.java
+java BankAccount</code></pre>
+    <p style="margin-top:0.4rem; margin-bottom:0;">
+        <strong>Step 3 (One-Shot Pass):</strong> Once your sandbox bench prints clean cards,
+        sequential account numbers, and safe transfers, unlock <code>BankAndCardCheck.java</code>
+        below and aim to pass all <strong>18 checks</strong> on your first run.
+    </p>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 1 · Card Blueprint &amp; Object Comparison</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 1: <code>Card.java</code> — Constructors, <code>toString()</code> &amp; <code>beats(Card other)</code></h3>
+
+    <div class="design-context">
+        <h4>What This Class Does &amp; Why It Exists</h4>
+        <p>
+            A playing card bundles suit, rank, and point value so higher-level classes like
+            Unit 6's <code>Deck</code> can compare and print cards cleanly. Passing another
+            <code>Card</code> into <code>beats(Card other)</code> demonstrates how an instance method
+            accesses both <code>this</code> and another object's fields.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            In <code>Card.java</code>, declare <code>private String suit</code>,
+            <code>private String rank</code>, and <code>private int pointValue</code>. Implement
+            three constructors chained with <code>this(...)</code>: <code>Card()</code> defaults to
+            <code>("Spades", "Ace", 11)</code>; <code>Card(String suit, String rank)</code> defaults
+            <code>pointValue</code> to <code>0</code>; and
+            <code>Card(String suit, String rank, int pointValue)</code> sets all three. Add getters,
+            <code>toString()</code> returning <code>"&lt;rank&gt; of &lt;suit&gt;"</code>, and
+            <code>beats(Card other)</code> returning <code>false</code> if <code>other == null</code>
+            or <code>this.pointValue &gt; other.pointValue</code> otherwise.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: <code>Card</code> &amp; Same-Class Access</h3>
+        <p>Check object-parameter rules before coding:</p>
+        <ol>
+            <li><strong>Private Access Across Sibling Objects &amp; Null Guard:</strong> Inside
+                <code>Card.beats(Card other)</code>, why does Java allow reading
+                <code>other.pointValue</code> directly even though <code>pointValue</code> is
+                <code>private</code>, and what happens if <code>other</code> is <code>null</code>
+                without a guard?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Card.java</code></h3>
+        <ol>
+            <li>Write your complete <code>Card</code> fields, chained constructors, getters,
+                <code>beats(Card other)</code>, and <code>toString()</code>, paste into
+                <code>Card.java</code>, and verify Part 1 in <code>java BankAccount</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 2 · Static State &amp; Account Numbering</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 2: <code>BankAccount</code> Static Counters &amp; Constructor</h3>
+
+    <div class="design-context">
+        <h4>What These Fields Do &amp; Why They Exist</h4>
+        <p>
+            Every account needs its own unique <code>accountNumber</code>, <code>ownerName</code>,
+            and <code>balance</code>—but the bank itself must remember the next available account
+            number and how many accounts exist overall across every instance.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            In <code>BankAccount.java</code>, declare private instance fields
+            <code>accountNumber</code> (<code>int</code>), <code>ownerName</code>
+            (<code>String</code>), and <code>balance</code> (<code>double</code>), plus private
+            <code>static</code> fields <code>nextAccountNumber = 1001</code> and
+            <code>totalAccounts = 0</code>. In <code>BankAccount(String ownerName, double initialDeposit)</code>,
+            default null/empty <code>ownerName</code> to <code>"Unknown"</code>, clamp negative
+            <code>initialDeposit</code> to <code>0.0</code>, assign
+            <code>accountNumber = nextAccountNumber++</code>, and increment
+            <code>totalAccounts</code>. Expose instance getters and
+            <code>static getTotalAccounts()</code> / <code>static getNextAccountNumber()</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: <code>static</code> vs. Instance Context</h3>
+        <p>Predict what belongs to the class versus each object:</p>
+        <ol>
+            <li><strong>Static Context Trap:</strong> What happens if <code>nextAccountNumber</code>
+                is accidentally declared without <code>static</code>, and why does trying to read
+                <code>ownerName</code> inside a <code>static</code> method fail to compile?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>BankAccount.java</code></h3>
+        <ol>
+            <li>Write your <code>BankAccount</code> fields (instance + static), constructor, and
+                accessors, paste into <code>BankAccount.java</code>, and check Part 2 in
+                <code>java BankAccount</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 3 · Validated Financial Mutators</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 3: <code>deposit(double)</code>, <code>withdraw(double)</code> &amp; <code>applyInterest(double)</code></h3>
+
+    <div class="design-context">
+        <h4>What These Mutators Do &amp; Why They Exist</h4>
+        <p>
+            Returning a <code>boolean</code> from <code>deposit</code> and <code>withdraw</code>
+            lets callers—and Part 4's <code>transferTo</code>—know with certainty whether money
+            actually moved or a guardrail blocked an overdraft or negative amount.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            <code>deposit(double amount)</code> adds <code>amount</code> and returns
+            <code>true</code> only when <code>amount &gt; 0</code> (otherwise <code>false</code>).
+            <code>withdraw(double amount)</code> subtracts <code>amount</code> and returns
+            <code>true</code> only when <code>amount &gt; 0 &amp;&amp; amount &lt;= balance</code>
+            (otherwise <code>false</code>). <code>applyInterest(double ratePercent)</code> ignores
+            non-positive rates and otherwise adds <code>balance * (ratePercent / 100.0)</code> to
+            <code>balance</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Guard Clauses &amp; Rate Math</h3>
+        <p>Check your validation guards before coding:</p>
+        <ol>
+            <li><strong>Negative Deposit &amp; Percentage Math:</strong> Why would forgetting the
+                <code>amount &lt;= 0</code> guard in <code>deposit(-50)</code> turn a deposit into
+                an unguarded withdrawal, and why must <code>applyInterest(5.0)</code> divide by
+                <code>100.0</code> instead of multiplying directly by <code>5.0</code>?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>BankAccount.java</code></h3>
+        <ol>
+            <li>Write <code>deposit</code>, <code>withdraw</code>, and <code>applyInterest</code>,
+                paste into <code>BankAccount.java</code>, and verify Part 3 in
+                <code>java BankAccount</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity rpg">
+    <div class="activity-header">
+        <span class="activity-label">Part 4 · Two-Object Transfers &amp; Formatting</span>
+        <span class="activity-time">~30 min</span>
+    </div>
+
+    <h3>Part 4: <code>transferTo(BankAccount other, double amount)</code> &amp; <code>toString()</code></h3>
+
+    <div class="design-context">
+        <h4>What This Method Does &amp; Why It Exists</h4>
+        <p>
+            Moving money between two accounts must be <strong>atomic</strong>: if the sender lacks
+            funds, or <code>other</code> is invalid, neither account may change. Delegating to
+            <code>this.withdraw(amount)</code> before calling <code>other.deposit(amount)</code>
+            reuses your existing validation cleanly.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            <code>transferTo(BankAccount other, double amount)</code> returns <code>false</code>
+            immediately if <code>other == null || other == this || amount &lt;= 0</code>.
+            Otherwise, call <code>this.withdraw(amount)</code>; only if it returns
+            <code>true</code>, call <code>other.deposit(amount)</code> and return
+            <code>true</code>. Format <code>toString()</code> as
+            <code>"Account #&lt;accountNumber&gt; (&lt;ownerName&gt;): $&lt;balance to 2 decimals&gt;"</code>
+            using <code>String.format("%.2f", balance)</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Atomic Two-Object Mutation</h3>
+        <p>Trace edge cases when <code>this</code> and <code>other</code> interact:</p>
+        <ol>
+            <li><strong>Overdraft Ordering &amp; Self-Transfer Bug:</strong> What bug happens if
+                <code>transferTo</code> calls <code>other.deposit(amount)</code> <em>before</em>
+                checking <code>this.withdraw(amount)</code> on an overdraft, and why do we guard
+                against <code>other == this</code>?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>BankAccount.java</code></h3>
+        <ol>
+            <li>Write <code>transferTo</code> and <code>toString()</code>, paste into
+                <code>BankAccount.java</code>, and check Part 4 in <code>java BankAccount</code>
+                before unlocking <code>BankAndCardCheck.java</code> below?</li>
+        </ol>
+    </div>
+
+    <div class="checklist">
+        <h3>Done When</h3>
+        <ul>
+            <li>Both <code>Card</code> and <code>BankAccount</code> pass your sandbox checks in <code>java BankAccount</code></li>
+            <li>You unlock <code>BankAndCardCheck.java</code> below and aim for <strong><code>18 passed, 0 failed</code></strong> on your first run</li>
+            <li>You have downloaded your <code>.json</code> answers file for Canvas</li>
+        </ul>
+    </div>
+</div>
+
+<div class="resources">
+    <h3>Reference Docs</h3>
+    <ul>
+        <li><a href="../docs/unit-05/methods-and-static.html">Methods, <code>static</code> &amp; <code>this</code></a></li>
+        <li><a href="../docs/unit-05/card.html">Card Class Walkthrough</a></li>
+        <li><a href="../docs/unit-05/bank-account.html">BankAccount Walkthrough</a></li>
+        <li><a href="../docs/unit-05/scope-and-access.html">Scope &amp; Access Control</a></li>
+    </ul>
+</div>`;
+---
+<Lesson id="5.4" title="5.4 Methods, static, this &amp; The Card + BankAccount Build — AP CS A" root=".." css="../style.css">
+  <Fragment set:html={body} />
+</Lesson>

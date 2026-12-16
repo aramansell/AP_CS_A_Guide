@@ -1,0 +1,282 @@
+---
+import Lesson from '../../layouts/LessonLayout.astro';
+
+const body = `<h1>5.5 — Player &amp; Monster RPG Entities Build</h1>
+
+<p>
+    <strong>CED Topics 3.1, 3.5 · 90-Minute Design-First RPG Build.</strong> Until now, your RPG
+    tracked hero and monster health in loose primitive variables passed across long parameter lists.
+    Today you encapsulate both combatants into <code>Player.java</code> and
+    <code>Monster.java</code>, reusing your Unit 1 <code>Dice</code> utility, tracking global kills
+    with a <code>static</code> counter, and wiring direct object-to-object combat.
+</p>
+
+<div class="callout">
+    <strong>Design-First Workflow (Download All Starter Files):</strong>
+    <p style="margin-top:0;">
+        <a href="../data/Player.java" download>Player.java</a> — Parts 1, 2 &amp; 4 hero entity
+        with a <strong>Player Sandbox</strong> in <code>main()</code>.
+        <br />
+        <a href="../data/Monster.java" download>Monster.java</a> — Parts 3 &amp; 4 monster entity
+        with a full <strong>Player vs. Monster Duel Bench</strong> in <code>main()</code>.
+        <br />
+        <a href="../data/Dice.java" download>Dice.java</a> — your static dice roller from Unit 1.7
+        (place in the same folder).
+    </p>
+    <p style="margin-top:0.5rem; margin-bottom:0.25rem;">
+        <strong>How to work today:</strong>
+    </p>
+    <ol style="margin-bottom:0.5rem;">
+        <li><strong>Design before coding:</strong> Answer the Guided Design questions on
+            <code>0</code>-HP boundary ceilings, single-source clamping in <code>setHP</code>,
+            boss advantage rolls, and guarding static kill counters against overkill.</li>
+        <li><strong>Draft &amp; fight in the sandbox:</strong> Draft each class below, click
+            <strong>Copy</strong> to paste into <code>Player.java</code> or
+            <code>Monster.java</code>, and test with:</li>
+    </ol>
+    <pre><code>javac Dice.java Player.java Monster.java
+java Player
+java Monster</code></pre>
+    <p style="margin-top:0.4rem; margin-bottom:0;">
+        <strong>Step 3 (One-Shot Pass):</strong> Once both sandboxes run cleanly, unlock
+        <code>RpgEntitiesCheck.java</code> below and aim to pass all <strong>18 checks</strong> on
+        your first run.
+    </p>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity rpg">
+    <div class="activity-header">
+        <span class="activity-label">Part 1 · Player Blueprint &amp; 0-HP Boundary</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 1: <code>Player</code> Fields, Constructor &amp; Accessors</h3>
+
+    <div class="design-context">
+        <h4>What This Class Does &amp; Why It Exists</h4>
+        <p>
+            Unlike Unit 2's public <code>Character</code> struct, <code>Player</code> hides its
+            seven stats behind <code>private</code> fields so outside battle code can read stats
+            via getters without ever corrupting <code>hitPoints</code> or <code>maxHitPoints</code>.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            Declare seven <code>private</code> fields: <code>name</code> (<code>String</code>),
+            <code>hitPoints</code>, <code>maxHitPoints</code>, <code>strength</code>,
+            <code>dexterity</code>, <code>intelligence</code>, and <code>constitution</code>
+            (<code>int</code>). In <code>Player(String name, int hp, int str, int dex, int intel, int con)</code>,
+            default null/empty <code>name</code> to <code>"Hero"</code>, set
+            <code>hitPoints = Math.max(0, hp)</code>, and set
+            <code>maxHitPoints = Math.max(1, hp)</code> so even a 0-HP hero has a positive
+            healing ceiling. Implement getters for all seven fields plus <code>isAlive()</code>
+            (<code>hitPoints &gt; 0</code>).
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Boundary Initialization</h3>
+        <p>Check the 0-HP boundary before coding:</p>
+        <ol>
+            <li><strong>The 0-HP Ghost Boundary:</strong> If someone constructs
+                <code>new Player("Ghost", 0, 10, 10, 10, 10)</code> and then calls
+                <code>ghost.heal(1)</code>, why does setting <code>maxHitPoints = Math.max(1, hp)</code>
+                let the ghost revive to <code>1/1</code> whereas setting
+                <code>maxHitPoints = hp</code> traps it permanently at <code>0/0</code>?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Player.java</code></h3>
+        <ol>
+            <li>Write your <code>Player</code> private fields, constructor, getters, and
+                <code>isAlive()</code>, paste into <code>Player.java</code>, and check Part 1 in
+                <code>java Player</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity rpg">
+    <div class="activity-header">
+        <span class="activity-label">Part 2 · Clamped Player HP &amp; toString()</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 2: <code>setHP(int)</code>, <code>takeDamage(int)</code>, <code>heal(int)</code> &amp; <code>toString()</code></h3>
+
+    <div class="design-context">
+        <h4>What These Methods Do &amp; Why They Exist</h4>
+        <p>
+            Routing both <code>takeDamage</code> and <code>heal</code> through one clamping
+            <code>setHP(int newHP)</code> helper eliminates duplicated boundary logic—any future
+            rule on HP changes only needs to be maintained in one place.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            <code>setHP(int newHP)</code> clamps <code>hitPoints</code> to
+            <code>[0, maxHitPoints]</code>. <code>takeDamage(int amount)</code> ignores
+            <code>amount &lt;= 0</code> and calls <code>setHP(hitPoints - amount)</code>.
+            <code>heal(int amount)</code> ignores <code>amount &lt;= 0</code> and calls
+            <code>setHP(hitPoints + amount)</code>. Format <code>toString()</code> as
+            <code>"&lt;name&gt; \u2014 HP: &lt;hitPoints&gt;/&lt;maxHitPoints&gt;, STR:&lt;strength&gt; DEX:&lt;dexterity&gt; INT:&lt;intelligence&gt; CON:&lt;constitution&gt;"</code>
+            (using em-dash <code>\u2014</code>).
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Single Source of Clamping</h3>
+        <p>Verify delegation and negative-input guards:</p>
+        <ol>
+            <li><strong>Delegation &amp; Negative Guard:</strong> Why is delegating
+                <code>takeDamage</code> and <code>heal</code> to <code>setHP</code> cleaner than
+                duplicating <code>if/else</code> clamps in both methods, and what happens if you omit
+                the <code>if (amount &lt;= 0) return;</code> guard in <code>takeDamage(-10)</code>?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Player.java</code></h3>
+        <ol>
+            <li>Write <code>setHP</code>, <code>takeDamage</code>, <code>heal</code>, and
+                <code>toString()</code>, paste into <code>Player.java</code>, and check Part 2 in
+                <code>java Player</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity rpg">
+    <div class="activity-header">
+        <span class="activity-label">Part 3 · Monster Blueprint, Boss Dice &amp; Kill Counter</span>
+        <span class="activity-time">~30 min</span>
+    </div>
+
+    <h3>Part 3: <code>Monster.java</code> — Overloaded Constructors, <code>attack()</code> &amp; <code>defeatedCount</code></h3>
+
+    <div class="design-context">
+        <h4>What This Class Does &amp; Why It Exists</h4>
+        <p>
+            Monsters share the same encapsulation pattern as <code>Player</code> while adding
+            constructor validation, boss advantage rolls via <code>Dice.roll(damageDie)</code>,
+            and a <code>static int defeatedCount</code> tallying total kills across the dungeon.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            Declare private fields <code>name</code> (<code>String</code>),
+            <code>hitPoints</code>, <code>maxHitPoints</code>, <code>armorClass</code>,
+            <code>damageDie</code> (<code>int</code>), <code>isBoss</code> (<code>boolean</code>),
+            and <code>private static int defeatedCount = 0</code>. In
+            <code>Monster(name, hp, ac, damageDie)</code>, default blank <code>name</code> to
+            <code>"Monster"</code>, <code>hp &lt;= 0</code> to <code>10</code>,
+            <code>ac &lt; 6</code> to <code>10</code>, <code>damageDie &lt; 2</code> to
+            <code>6</code>, set <code>maxHitPoints = hitPoints</code>, and set
+            <code>isBoss = false</code>. Chain <code>Monster(name, hp, ac, damageDie, isBoss)</code>
+            with <code>this(...)</code>. In <code>setHP(int newHP)</code>, clamp to
+            <code>[0, maxHitPoints]</code> and increment <code>defeatedCount</code> <em>only</em>
+            when transitioning from <code>hitPoints &gt; 0</code> to clamped <code>0</code>.
+            Implement <code>attack()</code> (1 roll of <code>Dice.roll(damageDie)</code>, or best
+            of 2 rolls for a boss), <code>getDefeatedCount()</code>, getters,
+            <code>takeDamage</code>, <code>heal</code>, and <code>toString()</code>
+            (<code>"\u2606 &lt;name&gt; \u2014 HP:&lt;hp&gt;/&lt;max&gt; AC:&lt;ac&gt; d&lt;die&gt;"</code>
+            for bosses, or two leading spaces <code>"  "</code> instead of <code>"\u2606 "</code>
+            for normal monsters).
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Double-Count Trap &amp; Boss Advantage</h3>
+        <p>Catch the two subtle Monster bugs before coding:</p>
+        <ol>
+            <li><strong>Overkill Double-Count Trap:</strong> If a Goblin at <code>0 HP</code> gets
+                hit again by <code>goblin.takeDamage(50)</code>, why does checking
+                <code>if (clamped == 0) defeatedCount++;</code> double-count the kill—and how does
+                <code>if (hitPoints &gt; 0 &amp;&amp; clamped == 0)</code> prevent it?</li>
+            <li><strong>Boss Roll Independence:</strong> Why must a boss's <code>attack()</code>
+                call <code>Dice.roll(damageDie)</code> twice and take <code>Math.max</code> rather
+                than calling it once and doubling or returning <code>roll</code> twice?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Monster.java</code></h3>
+        <ol>
+            <li>Write your <code>Monster</code> fields, chained constructors, getters,
+                <code>setHP</code>, <code>takeDamage</code>, <code>heal</code>,
+                <code>attack()</code>, and <code>toString()</code>, paste into
+                <code>Monster.java</code>, and check Part 3 in <code>java Monster</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity rpg">
+    <div class="activity-header">
+        <span class="activity-label">Part 4 · Object-to-Object Combat Interaction</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 4: <code>Player.attackTarget(Monster, int)</code> &amp; <code>Monster.retaliate(Player)</code></h3>
+
+    <div class="design-context">
+        <h4>What These Methods Do &amp; Why They Exist</h4>
+        <p>
+            In Unit 4, <code>runCombat</code> needed eight loose primitive arguments. Now two
+            encapsulated objects interact directly: a <code>Player</code> strikes a
+            <code>Monster</code>, and a surviving <code>Monster</code> retaliates against the
+            <code>Player</code>.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            In <code>Player.attackTarget(Monster target, int damage)</code>, if
+            <code>!this.isAlive() || target == null || !target.isAlive() || damage &lt;= 0</code>,
+            return <code>false</code> immediately; otherwise call
+            <code>target.takeDamage(damage)</code> and return <code>!target.isAlive()</code>.
+            In <code>Monster.retaliate(Player hero)</code>, if
+            <code>!this.isAlive() || hero == null || !hero.isAlive()</code>, return
+            <code>0</code>; otherwise roll <code>int dmg = attack()</code>, call
+            <code>hero.takeDamage(dmg)</code>, and return <code>dmg</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Death-Gated Counterattacks</h3>
+        <p>Check object interaction guards before coding:</p>
+        <ol>
+            <li><strong>Dead-Combatant Guard:</strong> Why must both <code>attackTarget</code> and
+                <code>retaliate</code> check <code>isAlive()</code> on <em>both</em> combatants (and
+                guard against <code>null</code>) before mutating either object's HP?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test Both Classes</h3>
+        <ol>
+            <li>Write <code>Player.attackTarget</code> and <code>Monster.retaliate</code>, paste
+                them into their respective files, and run <code>java Monster</code> to watch the
+                live boss duel before unlocking <code>RpgEntitiesCheck.java</code> below?</li>
+        </ol>
+    </div>
+
+    <div class="checklist">
+        <h3>Done When</h3>
+        <ul>
+            <li>Both <code>java Player</code> and <code>java Monster</code> execute cleanly without dead-entity bugs</li>
+            <li>You unlock <code>RpgEntitiesCheck.java</code> below and aim for <strong><code>18 passed, 0 failed</code></strong> on your first run</li>
+            <li>You have downloaded your <code>.json</code> answers file for Canvas</li>
+        </ul>
+    </div>
+</div>
+
+<div class="resources">
+    <h3>Reference Docs</h3>
+    <ul>
+        <li><a href="../docs/unit-05/player-builder.html">Player.java Spec &amp; Guide</a></li>
+        <li><a href="../docs/unit-05/monster-builder.html">Monster.java Spec &amp; Guide</a></li>
+        <li><a href="../docs/unit-05/methods-and-static.html">Methods, <code>static</code> &amp; <code>this</code></a></li>
+    </ul>
+</div>`;
+---
+<Lesson id="5.5" title="5.5 Player &amp; Monster RPG Entities Build — AP CS A" root=".." css="../style.css">
+  <Fragment set:html={body} />
+</Lesson>

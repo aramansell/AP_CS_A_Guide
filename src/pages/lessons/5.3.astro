@@ -1,0 +1,261 @@
+---
+import Lesson from '../../layouts/LessonLayout.astro';
+
+const body = `<h1>5.3 — Accessors, Mutators &amp; The Adventurer Guardrails Build</h1>
+
+<p>
+    <strong>CED Topics 3.5, 3.8 · 90-Minute Design-First Build.</strong> Encapsulation means more
+    than slapping <code>private</code> on fields and generating blind setters. True encapsulation
+    protects <strong>class invariants</strong>—rules that must never break, like "HP stays between
+    0 and maxHp" or "backpack weight never exceeds capacity." Today you build
+    <code>Adventurer.java</code>, uniting constructor validation, boolean-returning mutators, and
+    combat HP guardrails in one encapsulated class.
+</p>
+
+<div class="callout">
+    <strong>Design-First Workflow (One-Shot Challenge):</strong>
+    <p style="margin-top:0;">
+        <a href="../data/Adventurer.java" download>Adventurer.java</a> — starter file with
+        Javadocs, method stubs, and a built-in <strong>Adventurer Guardrails Bench</strong> in
+        <code>main()</code>.
+    </p>
+    <p style="margin-top:0.5rem; margin-bottom:0.25rem;">
+        <strong>How to work today:</strong>
+    </p>
+    <ol style="margin-bottom:0.5rem;">
+        <li><strong>Design before coding:</strong> Answer the Guided Design questions on omitting
+            unsafe setters, rejecting vs. clamping invalid mutations, and dead-hero heal guards.</li>
+        <li><strong>Draft &amp; test in the sandbox:</strong> Draft each part below, click
+            <strong>Copy</strong> to paste into <code>Adventurer.java</code>, and test all boundary
+            cases with:</li>
+    </ol>
+    <pre><code>javac Adventurer.java
+java Adventurer</code></pre>
+    <p style="margin-top:0.4rem; margin-bottom:0;">
+        <strong>Step 3 (One-Shot Pass):</strong> Once your sandbox rejects negative weights,
+        overdrafts, and post-mortem healing cleanly, unlock <code>AdventurerCheck.java</code> below
+        and aim to pass all <strong>18 checks</strong> on your first run.
+    </p>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 1 · Encapsulation &amp; Constructor Guardrails</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 1: Constructor Validation, Getters &amp; No Raw <code>setHp()</code></h3>
+
+    <div class="design-context">
+        <h4>What This Layer Does &amp; Why It Exists</h4>
+        <p>
+            If a hero can be constructed with <code>maxHp = -50</code> or exposed via a raw
+            <code>setHp(9999)</code> setter, every downstream guardrail falls apart. Enforcing
+            bounds in the constructor and withholding a public HP setter forces all state changes
+            through validated combat methods.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            Declare six <code>private</code> fields: <code>name</code> (<code>String</code>),
+            <code>hp</code>, <code>maxHp</code>, <code>gold</code>, <code>currentWeight</code>,
+            and <code>maxWeight</code> (<code>int</code>). In
+            <code>Adventurer(String name, int maxHp, int maxWeight)</code>, default null/empty
+            <code>name</code> to <code>"Hero"</code>, clamp <code>maxHp &lt; 1</code> to
+            <code>1</code>, clamp <code>maxWeight &lt; 0</code> to <code>0</code>, and initialize
+            <code>hp = this.maxHp</code>, <code>gold = 0</code>, and <code>currentWeight = 0</code>.
+            Provide getters for all six fields plus <code>isAlive()</code> (<code>hp &gt; 0</code>),
+            and do <strong>not</strong> expose a public <code>setHp</code> setter.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Designing Safe Access</h3>
+        <p>Think through your invariants and naming conventions before coding:</p>
+        <ol>
+            <li><strong>Why Omit <code>setHp()</code> &amp; Use <code>isAlive()</code>:</strong> Why
+                is leaving out a public <code>setHp(int)</code> safer than providing one, and why
+                does Java name the boolean accessor <code>isAlive()</code> rather than
+                <code>getAlive()</code>?</li>
+            <li><strong>Constructor Initialization Order:</strong> Why must you clamp
+                <code>maxHp</code> <em>before</em> setting <code>this.hp = this.maxHp</code>, and
+                why can't external code write <code>hero.getHp() = 10</code>?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Adventurer.java</code></h3>
+        <ol>
+            <li>Write your private fields, constructor, getters, and <code>isAlive()</code>, copy
+                them into <code>Adventurer.java</code>, and check Part 1 in
+                <code>java Adventurer</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 2 · Backpack Weight Guardrails</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 2: <code>addItem(int itemWeight)</code> &amp; <code>dropItem(int itemWeight)</code></h3>
+
+    <div class="design-context">
+        <h4>What These Mutators Do &amp; Why They Exist</h4>
+        <p>
+            Returning a <code>boolean</code> from a mutator lets the caller (like a loot pickup
+            screen) know whether the action succeeded or was blocked by capacity limits—while
+            guaranteeing <code>0 &lt;= currentWeight &lt;= maxWeight</code> always holds.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            <code>addItem(int itemWeight)</code> returns <code>false</code> without changing
+            <code>currentWeight</code> if <code>itemWeight &lt;= 0</code> or
+            <code>currentWeight + itemWeight &gt; maxWeight</code>; otherwise it adds
+            <code>itemWeight</code> and returns <code>true</code>.
+            <code>dropItem(int itemWeight)</code> returns <code>false</code> without changing state
+            if <code>itemWeight &lt;= 0</code> or <code>itemWeight &gt; currentWeight</code>;
+            otherwise it subtracts <code>itemWeight</code> and returns <code>true</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Guard Clause Boundaries</h3>
+        <p>Verify exact capacity boundaries before coding:</p>
+        <ol>
+            <li><strong>Exact Capacity &amp; Non-Positive Trap:</strong> With
+                <code>currentWeight = 12</code> and <code>maxWeight = 20</code>, should
+                <code>addItem(8)</code> use <code>&gt;</code> or <code>&gt;=</code> in the rejection
+                check, and why must <code>itemWeight &lt;= 0</code> be rejected first?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Adventurer.java</code></h3>
+        <ol>
+            <li>Write <code>addItem</code> and <code>dropItem</code>, copy them into
+                <code>Adventurer.java</code>, and verify Part 2 boundary behavior in
+                <code>java Adventurer</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 3 · Gold Economy Guardrails</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 3: <code>addGold(int amount)</code> &amp; <code>spendGold(int amount)</code></h3>
+
+    <div class="design-context">
+        <h4>What These Mutators Do &amp; Why They Exist</h4>
+        <p>
+            A shopkeeper transaction must never turn negative gold into a refund exploit or let a
+            hero spend gold they do not have. Guard clauses enforce <code>gold &gt;= 0</code> inside
+            the class itself.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            <code>addGold(int amount)</code> returns <code>false</code> without changing
+            <code>gold</code> if <code>amount &lt;= 0</code>; otherwise it adds
+            <code>amount</code> and returns <code>true</code>. <code>spendGold(int amount)</code>
+            returns <code>false</code> without changing <code>gold</code> if
+            <code>amount &lt;= 0</code> or <code>amount &gt; gold</code>; otherwise it subtracts
+            <code>amount</code> and returns <code>true</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Where Validation Lives</h3>
+        <p>Reason about encapsulation across classes:</p>
+        <ol>
+            <li><strong>Why Validate Inside <code>Adventurer</code>:</strong> Why must the
+                <code>amount &lt;= 0</code> and <code>amount &gt; gold</code> checks live inside
+                <code>addGold</code> and <code>spendGold</code> instead of expecting the shop
+                caller to check <code>hero.getGold()</code> every time?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Adventurer.java</code></h3>
+        <ol>
+            <li>Write <code>addGold</code> and <code>spendGold</code>, copy them into
+                <code>Adventurer.java</code>, and check Part 3 in <code>java Adventurer</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity rpg">
+    <div class="activity-header">
+        <span class="activity-label">Part 4 · Combat HP Invariants &amp; toString()</span>
+        <span class="activity-time">~30 min</span>
+    </div>
+
+    <h3>Part 4: <code>takeDamage(int amount)</code>, <code>heal(int amount)</code> &amp; <code>toString()</code></h3>
+
+    <div class="design-context">
+        <h4>What These Methods Do &amp; Why They Exist</h4>
+        <p>
+            Unlike backpack items (which reject an oversized item completely), combat damage and
+            healing <strong>clamp</strong> HP to <code>[0, maxHp]</code>—and a fallen hero at 0 HP
+            cannot drink a potion to revive themselves.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            <code>takeDamage(int amount)</code> ignores <code>amount &lt;= 0</code>, subtracts
+            <code>amount</code> from <code>hp</code>, and clamps <code>hp</code> at <code>0</code>.
+            <code>heal(int amount)</code> ignores <code>amount &lt;= 0</code> and does nothing if
+            <code>!isAlive()</code>; otherwise it adds <code>amount</code> and clamps
+            <code>hp</code> at <code>maxHp</code>. <code>toString()</code> returns
+            <code>"&lt;name&gt; [HP:&lt;hp&gt;/&lt;maxHp&gt; | Gold:&lt;gold&gt; | Pack:&lt;currentWeight&gt;/&lt;maxWeight&gt;]"</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Clamping vs. Rejecting &amp; Dead-Heal Guard</h3>
+        <p>Spot the two subtle combat traps before coding:</p>
+        <ol>
+            <li><strong>Negative Damage &amp; Dead-Heal Trap:</strong> What exploit occurs if
+                <code>takeDamage(-20)</code> forgets its <code>amount &lt;= 0</code> guard, and why
+                must <code>heal(10)</code> check <code>!isAlive()</code> before adding to
+                <code>hp</code>?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>Adventurer.java</code></h3>
+        <ol>
+            <li>Write <code>takeDamage</code>, <code>heal</code>, and <code>toString()</code>, copy
+                them into <code>Adventurer.java</code>, and verify Part 4 in
+                <code>java Adventurer</code> before unlocking <code>AdventurerCheck.java</code>
+                below?</li>
+        </ol>
+    </div>
+
+    <div class="checklist">
+        <h3>Done When</h3>
+        <ul>
+            <li>All four guardrail sections work as expected in <code>java Adventurer</code></li>
+            <li>You unlock <code>AdventurerCheck.java</code> below and aim for <strong><code>18 passed, 0 failed</code></strong> on your first run</li>
+            <li>You have downloaded your <code>.json</code> answers file for Canvas</li>
+        </ul>
+    </div>
+</div>
+
+<div class="resources">
+    <h3>Reference Docs</h3>
+    <ul>
+        <li><a href="../docs/unit-05/accessors-mutators.html">Accessors &amp; Mutators</a> — getters, setters, validation, and invariants</li>
+        <li><a href="../docs/unit-05/class-anatomy.html">Anatomy of a Class</a></li>
+        <li><a href="../docs/unit-03/boolean-logic.html">Booleans &amp; if Statements</a></li>
+    </ul>
+</div>`;
+---
+<Lesson id="5.3" title="5.3 Accessors, Mutators &amp; The Adventurer Guardrails Build — AP CS A" root=".." css="../style.css">
+  <Fragment set:html={body} />
+</Lesson>

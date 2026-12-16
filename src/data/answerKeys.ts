@@ -641,4 +641,248 @@ export const ANSWER_KEYS: Record<string, Record<string, AnswerKey>> = {
       note: 'Draft both countFullGridSteps and countUniquePairSteps with nested for loops and return steps.',
     },
   },
+  '5.1': {
+    '5.1:sc1:q1': {
+      accept: ['re:encapsulat|compile|error|direct|scope|each object|instance|outside|corrupt'],
+      note: 'Explain that private instance variables persist per object and prevent external code from writing hero.hp = 999 directly.',
+    },
+    '5.1:sc1:q2': {
+      accept: ['re:nullpointerexception|null pointer|npe|short[- ]?circuit|first|crash'],
+      note: 'Identify NullPointerException when calling .isEmpty() on null, and note that checking name == null first short-circuits safely.',
+    },
+    '5.1:tk1:q1': {
+      accept: ['private', 'public', 'return'],
+      all: true,
+      note: 'Draft the ten private fields, CharacterSheet constructor skeleton, and public getter methods.',
+    },
+    '5.1:sc2:q1': {
+      accept: ['re:reference|address|memory|content|value|new string|same object'],
+      note: 'Explain that == compares object references (addresses) whereas .equals() compares String character contents.',
+    },
+    '5.1:tk2:q1': {
+      accept: ['equals', 'if', 'else'],
+      all: true,
+      note: 'Draft the .equals() if / else if / else block setting Fighter, Wizard, Rogue, and fallback stats.',
+    },
+    '5.1:sc3:q1': {
+      accept: ['re:-1|precedence|order|before|first|3\\b'],
+      note: 'Note (8 - 10) / 2 = -1, while 8 - 10 / 2 evaluates 10 / 2 first by precedence (8 - 5 = 3).',
+    },
+    '5.1:tk3:q1': {
+      accept: ['public', 'return'],
+      all: true,
+      note: 'Draft getStrengthModifier(), getPowerRating(), and toString() with returns.',
+    },
+    '5.1:sc4:q1': {
+      accept: ['re:own|separate|copy|independent|before|old|stale'],
+      note: 'Explain that each object has its own fields, and maxHp += 5 must run before hp = maxHp so hp heals to the new maximum.',
+    },
+    '5.1:tk4:q1': {
+      accept: ['void', 'levelup', 'maxhp'],
+      all: true,
+      note: 'Draft levelUp() incrementing level, raising maxHp (+5) and maxMp (+3), and restoring hp and mp.',
+    },
+  },
+  '5.2': {
+    '5.2:sc1:q1': {
+      accept: ['re:0\\b|null|default|shadow|itself|unchanged|parameter'],
+      note: 'Explain that level = level assigns the parameter to itself, leaving the instance field at its default 0 (or null for Strings).',
+    },
+    '5.2:sc1:q2': {
+      accept: ['re:first|order|precedence|15|double|28|truncat|parenthes'],
+      note: 'Explain that (int) baseHp * mult casts baseHp first and multiplies by double mult (yielding a double), whereas (int) (baseHp * mult) truncates the product to 28.',
+    },
+    '5.2:tk1:q1': {
+      accept: ['private', 'this.', 'enemy'],
+      all: true,
+      note: 'Draft the private fields and primary 3-argument Enemy constructor using this. and level scaling.',
+    },
+    '5.2:sc2:q1': {
+      accept: ['re:first|top|line 1|no-arg|default|compile|free'],
+      note: 'State that this(...) must be the first statement in the constructor, and Java stops generating a free no-arg constructor once you write any constructor.',
+    },
+    '5.2:tk2:q1': {
+      accept: ['public', 'this('],
+      all: true,
+      note: 'Draft the overloaded Enemy constructors chaining via this(...).',
+    },
+    '5.2:sc3:q1': {
+      accept: ['lv.1 dragon [tail whip] hp:50/50 atk:12 def:8', 're:println|automatic|implicit'],
+      note: 'Write "Lv.1 Dragon [Tail Whip] HP:50/50 ATK:12 DEF:8" and note that println automatically calls toString().',
+    },
+    '5.2:tk3:q1': {
+      accept: ['public', 'return', 'tostring'],
+      all: true,
+      note: 'Draft the seven getters and formatted toString() method.',
+    },
+    '5.2:sc4:q1': {
+      accept: ['re:hp|damage|reset|maxhp|nullpointer|null|guard|crash'],
+      note: 'Explain that chaining to the 3-arg constructor would reset current hp back to maxHp (losing damage taken), and null other crashes without a null guard.',
+    },
+    '5.2:tk4:q1': {
+      accept: ['public', 'if', 'this.'],
+      all: true,
+      note: 'Draft the copy constructor Enemy(Enemy other) with null guard and takeDamage(int amount) clamping at 0.',
+    },
+  },
+  '5.3': {
+    '5.3:sc1:q1': {
+      accept: ['re:bypass|valid|clamp|negative|guard|boolean|convention|invariant'],
+      note: 'Explain that omitting setHp forces HP changes through validated methods, and Java convention uses is...() for boolean getters.',
+    },
+    '5.3:sc1:q2': {
+      accept: ['re:clamp|negative|read|assign|method|value|lvalue'],
+      note: 'Explain clamping maxHp >= 1 before assigning hp = maxHp, and why a method call returns a value rather than an assignable variable.',
+    },
+    '5.3:tk1:q1': {
+      accept: ['private', 'public', 'return'],
+      all: true,
+      note: 'Draft the private fields, clamping constructor, six getters, and isAlive().',
+    },
+    '5.3:sc2:q1': {
+      accept: ['re:>\\b|strict|exact|20|negative|0\\b|drop|exploit'],
+      note: 'Use > (strictly greater than maxWeight) so exact capacity 20 succeeds, and reject <= 0 first so negative items cannot shrink weight.',
+    },
+    '5.3:tk2:q1': {
+      accept: ['if', 'return false', 'return true'],
+      all: true,
+      note: 'Draft addItem and dropItem with weight guard clauses and boolean returns.',
+    },
+    '5.3:sc3:q1': {
+      accept: ['re:encapsulat|every|caller|duplicat|bypass|single|guarantee'],
+      note: 'Explain that placing validation inside Adventurer guarantees gold >= 0 across every caller without duplicating checks.',
+    },
+    '5.3:tk3:q1': {
+      accept: ['if', 'return false', 'return true'],
+      all: true,
+      note: 'Draft addGold and spendGold with non-positive and overdraft guard clauses.',
+    },
+    '5.3:sc4:q1': {
+      accept: ['re:heal|increase|add|dead|revive|0\\b|alive'],
+      note: 'Explain that negative damage without a guard heals the hero (hp - (-20) = hp + 20), and checking !isAlive() stops dead heroes from healing.',
+    },
+    '5.3:tk4:q1': {
+      accept: ['if', 'public', 'return'],
+      all: true,
+      note: 'Draft takeDamage, heal, and formatted toString().',
+    },
+  },
+  '5.4': {
+    '5.4:sc1:q1': {
+      accept: ['re:same class|within|inside|card|nullpointer|null|crash'],
+      note: 'Explain that private grants access to the entire class (including sibling Card instances), and accessing other.pointValue on null throws NullPointerException.',
+    },
+    '5.4:tk1:q1': {
+      accept: ['private', 'this(', 'return'],
+      all: true,
+      note: 'Draft Card with private fields, chained constructors, getters, beats(Card), and toString().',
+    },
+    '5.4:sc2:q1': {
+      accept: ['re:1001|share|same|every|object|this|non-static|instance'],
+      note: 'Explain that non-static nextAccountNumber resets to 1001 per object, and static methods have no `this` reference so they cannot access instance fields.',
+    },
+    '5.4:tk2:q1': {
+      accept: ['private', 'static', 'return'],
+      all: true,
+      note: 'Draft BankAccount instance + static fields, constructor, and instance/static accessors.',
+    },
+    '5.4:sc3:q1': {
+      accept: ['re:subtract|withdraw|decrease|100|0.05|decimal|multiply'],
+      note: 'Explain that deposit(-50) without a guard subtracts from balance, and ratePercent must be divided by 100.0 (5.0 -> 0.05).',
+    },
+    '5.4:tk3:q1': {
+      accept: ['if', 'return', 'balance'],
+      all: true,
+      note: 'Draft deposit, withdraw, and applyInterest with validation guards.',
+    },
+    '5.4:sc4:q1': {
+      accept: ['re:free|create|extra|before|withdraw|self|same|duplicate'],
+      note: 'Explain that depositing before checking withdraw creates money out of thin air on overdrafts, and guarding other == this avoids pointless self-transfers.',
+    },
+    '5.4:tk4:q1': {
+      accept: ['if', 'withdraw', 'return'],
+      all: true,
+      note: 'Draft transferTo(BankAccount other, double amount) and String.format toString().',
+    },
+  },
+  '5.5': {
+    '5.5:sc1:q1': {
+      accept: ['re:0|clamp|ceiling|maxhitpoints|stuck|math.max|1\\b'],
+      note: 'Explain that Math.max(1, hp) sets maxHitPoints to 1 so heal(1) brings the 0-HP hero to 1/1 instead of clamping back to 0/0.',
+    },
+    '5.5:tk1:q1': {
+      accept: ['private', 'this.', 'return'],
+      all: true,
+      note: 'Draft Player private fields, constructor, getters, and isAlive().',
+    },
+    '5.5:sc2:q1': {
+      accept: ['re:duplicat|single|one place|heal|reverse|add|sign'],
+      note: 'Explain single-source clamping in setHP and why negative damage without a guard would heal instead of hurt.',
+    },
+    '5.5:tk2:q1': {
+      accept: ['sethp', 'if', 'return'],
+      all: true,
+      note: 'Draft Player setHP, takeDamage, heal, and toString().',
+    },
+    '5.5:sc3:q1': {
+      accept: ['re:already|twice|double|again|once|transition|hitpoints > 0'],
+      note: 'Explain that an already-dead monster still ends at clamped == 0, so hitPoints > 0 && clamped == 0 ensures only the live->dead transition increments defeatedCount.',
+    },
+    '5.5:sc3:q2': {
+      accept: ['re:two|independent|twice|math.max|higher|same|double'],
+      note: 'Explain that calling Dice.roll(damageDie) twice generates two independent rolls for Math.max (advantage), whereas rolling once cannot simulate advantage.',
+    },
+    '5.5:tk3:q1': {
+      accept: ['private', 'static', 'dice.roll'],
+      all: true,
+      note: 'Draft Monster with private fields, chained constructors, guarded defeatedCount in setHP, attack(), and toString().',
+    },
+    '5.5:sc4:q1': {
+      accept: ['re:dead|null|0\\b|defeated|counter|corpse|negative'],
+      note: 'Explain guarding both combatants with isAlive() and null checks so dead entities cannot attack, retaliate, or take hits.',
+    },
+    '5.5:tk4:q1': {
+      accept: ['isalive', 'if', 'return'],
+      all: true,
+      note: 'Draft Player.attackTarget and Monster.retaliate with dead-combatant and null guards.',
+    },
+  },
+  '5.6': {
+    '5.6:sc1:q1': {
+      accept: ['re:cast|count|track|encapsulat|rubric|point|public|modify'],
+      note: 'Explain that castCount tracks internal usage starting at 0, and leaving any field non-private loses the encapsulation rubric point.',
+    },
+    '5.6:tk1:q1': {
+      accept: ['private', 'public', 'return'],
+      all: true,
+      note: 'Draft the four private Spell fields, validating constructor, and four getters.',
+    },
+    '5.6:sc2:q1': {
+      accept: ['re:<=|equal|exact|30|manacost <= manaavailable'],
+      note: 'Write manaCost <= manaAvailable and note that < fails when manaAvailable equals manaCost (e.g., 30).',
+    },
+    '5.6:tk2:q1': {
+      accept: ['<=', 'return', 'tostring'],
+      all: true,
+      note: 'Draft isAffordable(int manaAvailable) and exact toString().',
+    },
+    '5.6:sc3:q1': {
+      accept: ['re:0\\b|integer division|truncat|divide by zero|exception|nan|infinity'],
+      note: 'Note integer division gives 25 / 30 = 0 without (double), and manaCost == 0 would divide by zero without an early guard.',
+    },
+    '5.6:tk3:q1': {
+      accept: ['if', 'double', 'return'],
+      all: true,
+      note: 'Draft both cast overloads and floating-point averageDamagePerMana() with zero-cost guard.',
+    },
+    '5.6:sc4:q1': {
+      accept: ['re:tie|equal|damage|potion|int|double|boolean|string|return'],
+      note: 'Explain that cheaper manaCost only breaks equal-damage ties, and provide a Potion spec table with explicit types, boundaries, and returns.',
+    },
+    '5.6:tk4:q1': {
+      accept: ['if', 'null', 'return'],
+      all: true,
+      note: 'Draft isStrongerThan(Spell other) with null guard, damage comparison, and manaCost tie-breaker.',
+    },
+  },
 };

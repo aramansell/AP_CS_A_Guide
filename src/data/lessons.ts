@@ -498,116 +498,46 @@ export const LESSONS: Record<string, LessonMeta> = {
       { target: "Compare how execution counts scale when input size N doubles or grows tenfold.", criteria: "I can explain why j = i + 1 halves the work of an N×N loop but remains quadratic O(N²), and pass all 11 checks in RuntimeAnalyzerCheck." },
     ],
   },
-  '5.1a': {
-    title: "Anatomy of a Class", badgeClass: 'discovery', badgeLabel: 'Discovery Lab', group: '5.1',
+  '5.1': {
+    title: "Anatomy of a Class & The CharacterSheet Build", badgeClass: 'expand-app', badgeLabel: 'AP Build + Discovery', group: '5.1',
     targets: [
-      { target: "Identify the three core components of a Java class: private instance variables, constructors, and methods.", criteria: "I can read a class definition and label its state (fields), initialization logic (constructors), and behavior (methods)." },
-      { target: "Explain how a class serves as a blueprint for constructing independent object instances.", criteria: "I can instantiate multiple objects from a class with new and trace how each instance stores its own copy of the instance variables." },
+      { target: "Design a complete Java class with private instance variables, a validating constructor, and public accessors.", criteria: "I can encapsulate CharacterSheet fields, guard against null/empty inputs, and use .equals() for role-based stat setup." },
+      { target: "Implement derived stat methods, toString(), and independent instance state updates.", criteria: "I can implement getStrengthModifier, getPowerRating, and levelUp without cross-instance leaks, passing all 16 checks in CharacterSheetCheck." },
     ],
   },
-  '5.1b': {
-    title: "Your First Class", badgeClass: 'basic-app', badgeLabel: 'Basic Application', group: '5.1',
+  '5.2': {
+    title: "Constructors, Overloading & The Enemy Factory Build", badgeClass: 'expand-app', badgeLabel: 'AP Build + Discovery', group: '5.2',
     targets: [
-      { target: "Write a complete Java class from scratch with private fields, a constructor, and instance methods.", criteria: "I can author Item.java with encapsulated fields, initialize them in the constructor, and test the class from a separate main method." },
-      { target: "Format object state into a readable summary using a custom toString() or display method.", criteria: "I can call methods on multiple Item instances and verify that each object reports its own state accurately." },
+      { target: "Write a primary constructor that resolves shadowing with this, validates inputs, and chains overloaded constructors with this(...).", criteria: "I can implement Enemy(type, level, weaponName) with deterministic level scaling and chain all shorter overloads without duplicating logic." },
+      { target: "Implement a copy constructor that creates an independent duplicate without aliasing.", criteria: "I can write Enemy(Enemy other) preserving current HP and passing all 16 checks in EnemyCheck." },
     ],
   },
-  '5.1c': {
-    title: "RPG Character Sheet", badgeClass: 'expand-app', badgeLabel: 'Expand Application', group: '5.1',
+  '5.3': {
+    title: "Accessors, Mutators & The Adventurer Guardrails Build", badgeClass: 'expand-app', badgeLabel: 'AP Build + Discovery', group: '5.3',
     targets: [
-      { target: "Encapsulate RPG hero data and derived stat calculations inside a cohesive CharacterSheet class.", criteria: "I can move stat fields and modifier/HP calculations out of main() and into instance methods on CharacterSheet." },
-      { target: "Apply the object-oriented principle that an object should manage and compute its own data.", criteria: "I can explain why methods like getModifier() and takeDamage() belong inside CharacterSheet rather than in the driver class." },
+      { target: "Protect class invariants using private fields, constructor clamping, and validated boolean mutators.", criteria: "I can withhold a raw setHp() setter and reject non-positive, over-capacity, or overdraft mutations in addItem, dropItem, addGold, and spendGold." },
+      { target: "Enforce combat HP clamping and dead-hero heal guards inside takeDamage and heal.", criteria: "I can clamp HP to [0, maxHp] and prevent dead heroes from healing, passing all 18 checks in AdventurerCheck." },
     ],
   },
-  '5.2a': {
-    title: "Constructors", badgeClass: 'discovery', badgeLabel: 'Discovery Lab', group: '5.2',
+  '5.4': {
+    title: "Methods, static, this & The Card + BankAccount Build", badgeClass: 'expand-app', badgeLabel: 'AP Build + Discovery', group: '5.4',
     targets: [
-      { target: "Write default and parameterized constructors that initialize every instance variable.", criteria: "I can write constructors matching the exact class name with no return type and explain when Java provides a default no-arg constructor." },
-      { target: "Use the this keyword to disambiguate instance variables from constructor parameters of the same name.", criteria: "I can fix the parameter-shadowing bug (hp = hp) by writing this.hp = hp." },
+      { target: "Distinguish instance fields from static class counters across multiple constructed objects.", criteria: "I can use private static fields in BankAccount to assign sequential account numbers and track total accounts." },
+      { target: "Pass same-class object references (other) to compare Cards and execute atomic BankAccount transfers.", criteria: "I can implement Card.beats(Card) and BankAccount.transferTo(BankAccount, double) with overdraft/self-transfer guards, passing all 18 checks in BankAndCardCheck." },
     ],
   },
-  '5.2b': {
-    title: "Overloaded Constructors", badgeClass: 'basic-app', badgeLabel: 'Basic Application', group: '5.2',
+  '5.5': {
+    title: "Player & Monster RPG Entities Build", badgeClass: 'rpg', badgeLabel: 'RPG Build', group: '5.5',
     targets: [
-      { target: "Design overloaded constructors with distinct parameter lists to support flexible object creation.", criteria: "I can write multiple constructors for a Weapon class (no-arg defaults, name-only, and full custom stats) and test all creation paths." },
-      { target: "Eliminate duplicate initialization logic across overloaded constructors.", criteria: "I can ensure every constructor initializes all fields to valid non-null, in-range values." },
+      { target: "Encapsulate Player and Monster state with single-source setHP clamping, boss Dice rolls, and a guarded static kill counter.", criteria: "I can chain Monster constructors, guard defeatedCount against overkill double-counting, and format both toString() outputs." },
+      { target: "Wire direct object-to-object combat interactions via attackTarget(Monster, int) and retaliate(Player).", criteria: "I can guard against dead combatants and null targets so Player and Monster pass all 18 checks in RpgEntitiesCheck." },
     ],
   },
-  '5.2c': {
-    title: "Enemy Factory", badgeClass: 'expand-app', badgeLabel: 'Expand Application', group: '5.2',
+  '5.6': {
+    title: "Design From a Spec & The Spell FRQ 2 Build", badgeClass: 'expand-app', badgeLabel: 'AP Build + Discovery', group: '5.6',
     targets: [
-      { target: "Use constructor formulas to scale object attributes dynamically based on a level parameter.", criteria: "I can write an Enemy constructor that computes scaled HP, attack, and XP reward from a base type and level." },
-      { target: "Verify constructor scaling across multiple object instances at different levels.", criteria: "I can instantiate enemies at levels 1, 5, and 10 and confirm their stats scale according to the specification." },
-    ],
-  },
-  '5.3a': {
-    title: "Accessors & Mutators", badgeClass: 'discovery', badgeLabel: 'Discovery Lab', group: '5.3',
-    targets: [
-      { target: "Enforce encapsulation by declaring instance variables private and providing public accessor (getter) and mutator (setter) methods.", criteria: "I can write getField(), isFlag(), and setField(val) methods with standard naming and return/parameter types." },
-      { target: "Protect object invariants by adding validation and clamping logic inside mutator methods.", criteria: "I can reject negative values or clamp HP between 0 and maxHP inside mutators so an object can never enter an invalid state." },
-    ],
-  },
-  '5.3b': {
-    title: "Inventory with Validation", badgeClass: 'basic-app', badgeLabel: 'Basic Application', group: '5.3',
-    targets: [
-      { target: "Build an encapsulated Backpack class that enforces capacity and weight limits in its mutators.", criteria: "I can write mutator methods that check current weight and item count before modifying fields and return boolean success status." },
-      { target: "Test accessor and mutator guardrails at exact boundary limits.", criteria: "I can test adding items at 0 weight, exact max capacity, and 1 unit over capacity to prove the guardrails hold." },
-    ],
-  },
-  '5.3c': {
-    title: "Damage with Validation", badgeClass: 'expand-app', badgeLabel: 'Expand Application', group: '5.3',
-    targets: [
-      { target: "Implement combat state mutators (takeDamage, heal, isAlive) that maintain HP invariants.", criteria: "I can write a Combatant class where takeDamage clamps HP at 0, heal clamps HP at maxHP, and dead combatants cannot heal." },
-      { target: "Verify state transitions across sequences of mutator calls.", criteria: "I can trace and test a multi-hit combat sequence to confirm HP never goes negative or exceeds maxHP." },
-    ],
-  },
-  '5.4a': {
-    title: "Methods & Static", badgeClass: 'discovery', badgeLabel: 'Discovery Lab', group: '5.4',
-    targets: [
-      { target: "Distinguish instance methods and variables from static class methods and variables.", criteria: "I can explain why a static method cannot reference this or instance variables, and use a static field to track a shared count across all instances." },
-      { target: "Pass object references as method parameters and trace how mutating a parameter affects the caller.", criteria: "I can trace a method that takes an object reference and predict which changes persist after the method returns." },
-    ],
-  },
-  '5.4b': {
-    title: "Card Class", badgeClass: 'basic-app', badgeLabel: 'Basic Application', group: '5.4',
-    targets: [
-      { target: "Build an encapsulated Card class with private fields, overloaded constructors, getters, and toString().", criteria: "I can implement Card.java without shadowing instance variables in the constructor and override toString() to return \"rank of suit\"." },
-      { target: "Diagnose field-shadowing bugs that leave instance variables at default null or 0 values.", criteria: "I can explain why redeclaring String suit inside a constructor leaves this.suit null and fix it in CardTester." },
-    ],
-  },
-  '5.4c': {
-    title: "BankAccount", badgeClass: 'expand-app', badgeLabel: 'Expand Application', group: '5.4',
-    targets: [
-      { target: "Implement a BankAccount class with guarded deposit, withdraw, and transferTo mutators.", criteria: "I can reject negative deposits/withdrawals and overdrafts, and implement transferTo(BankAccount other, double amount) between two objects." },
-      { target: "Coordinate state mutation across two instances of the same class (this and other).", criteria: "I can ensure a transfer only credits the destination account when the withdrawal from this account succeeds." },
-    ],
-  },
-  '5.5a': {
-    title: "Player Class", badgeClass: 'rpg', badgeLabel: 'RPG Build', group: '5.5',
-    targets: [
-      { target: "Encapsulate hero state and combat behavior in Player.java for the course RPG engine.", criteria: "I can implement Player.java with private fields, constructors, takeDamage, heal, attack, and isAlive methods that pass all acceptance tests." },
-      { target: "Verify boundary behavior at HP = 0, HP = 1, and HP = maxHP.", criteria: "I can test overkill damage and overhealing to confirm HP clamps to [0, maxHP] and isAlive() is accurate at every boundary." },
-    ],
-  },
-  '5.5b': {
-    title: "Monster + Integration", badgeClass: 'rpg', badgeLabel: 'RPG Build', group: '5.5',
-    targets: [
-      { target: "Implement Monster.java and refactor procedural game loops to pass Player and Monster objects.", criteria: "I can replace loose int variables (playerHp, monsterHp) in DungeonCrawl with Player and Monster object instances." },
-      { target: "Update method signatures to accept object references while preserving existing game behavior.", criteria: "I can pass Player and Monster objects into combat methods and verify that health changes persist across rooms." },
-    ],
-  },
-  '5.5c': {
-    title: "Boss Fight & Testing", badgeClass: 'rpg', badgeLabel: 'RPG Build', group: '5.5',
-    targets: [
-      { target: "Design and run a comprehensive unit test suite across interacting Player and Monster classes.", criteria: "I can write systematic tests covering constructors, getters, mutator guardrails, and multi-round boss fights." },
-      { target: "Articulate how encapsulation and object boundaries simplify large programs.", criteria: "I can trace execution across class boundaries (DungeonCrawl -> Player -> Dice) and explain why encapsulating state prevents bugs." },
-    ],
-  },
-  '5.6a': {
-    title: "Design From a Spec", badgeClass: 'expand-app', badgeLabel: 'Expand Application', group: '5.6',
-    targets: [
-      { target: "Translate an AP FRQ 2 specification table directly into a working Java class with private fields, constructors, and methods.", criteria: "I can implement a complete class from a method/behavior table alone and verify every row with an acceptance test table." },
-      { target: "Evaluate and author unambiguous class specifications with explicit preconditions and edge-case rules.", criteria: "I can audit another student's class against a spec for field privacy, signature accuracy, and boundary behavior." },
+      { target: "Translate an AP FRQ 2 specification table into private fields, constructors, overloaded methods, and exact boundary logic.", criteria: "I can implement Spell.java with exact 'at most' affordability, floating-point division, zero-cost guards, and tie-breaker comparisons." },
+      { target: "Verify every contract row and author unambiguous specification tables for new classes.", criteria: "I can pass all 16 checks in SpellCheck and specify exact types, bounds, and return contracts for a Potion class." },
     ],
   },
   '6.1a': {

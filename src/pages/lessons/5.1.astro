@@ -1,0 +1,260 @@
+---
+import Lesson from '../../layouts/LessonLayout.astro';
+
+const body = `<h1>5.1 — Anatomy of a Class &amp; The CharacterSheet Build</h1>
+
+<p>
+    <strong>CED Topics 3.3, 3.4 · 90-Minute Design-First Build.</strong> In Units 1–4, all of your
+    variables and logic lived inside <code>main()</code> or static helpers. A <strong>class</strong>
+    is an object blueprint that bundles private data (instance variables), initialization logic
+    (constructors), and behavior (instance methods) into one self-contained unit. Today you inspect
+    the blueprint pattern and build <code>CharacterSheet.java</code> for your RPG hero.
+</p>
+
+<div class="callout">
+    <strong>Design-First Workflow (One-Shot Challenge):</strong>
+    <p style="margin-top:0;">
+        <a href="../data/CharacterSheet.java" download>CharacterSheet.java</a> — starter file with
+        Javadocs, method stubs, and a built-in <strong>Character Sheet Bench</strong> in
+        <code>main()</code>. Need a warm-up first? Skim the
+        <a href="../docs/unit-05/class-anatomy.html#annotated-dice"><strong>Annotated Dice Class</strong></a>
+        to see all four blueprint sections labeled side by side.
+    </p>
+    <p style="margin-top:0.5rem; margin-bottom:0.25rem;">
+        <strong>How to work today:</strong>
+    </p>
+    <ol style="margin-bottom:0.5rem;">
+        <li><strong>Design before coding:</strong> Answer the Guided Design questions in each part
+            on field privacy, <code>.equals()</code> string checks, integer division modifiers, and
+            instance independence.</li>
+        <li><strong>Draft &amp; test in the sandbox:</strong> Draft your code below, click
+            <strong>Copy</strong> to paste into <code>CharacterSheet.java</code>, and check your
+            output with:</li>
+    </ol>
+    <pre><code>javac CharacterSheet.java
+java CharacterSheet</code></pre>
+    <p style="margin-top:0.4rem; margin-bottom:0;">
+        <strong>Step 3 (One-Shot Pass):</strong> Once your sandbox bench handles all three hero
+        classes, fallback inputs, and leveling cleanly, unlock <code>CharacterSheetCheck.java</code>
+        below and aim to pass all <strong>16 checks</strong> on your first run.
+    </p>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 1 · Fields, Constructor &amp; Accessors</span>
+        <span class="activity-time">~25 min</span>
+    </div>
+
+    <h3>Part 1: Private Blueprint &amp; <code>CharacterSheet(String name, String characterClass)</code></h3>
+
+    <div class="design-context">
+        <h4>What This Blueprint Does &amp; Why It Exists</h4>
+        <p>
+            Every hero needs ten private fields so outside code can inspect stats safely through
+            public getter methods without reaching in and corrupting <code>hp</code> or
+            <code>level</code> directly. Note also that Java requires a public class named
+            <code>CharacterSheet</code> to live in a file named <code>CharacterSheet.java</code>
+            with matching capitalization.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            Declare ten <code>private</code> instance variables: <code>name</code> and
+            <code>characterClass</code> (<code>String</code>), plus <code>level</code>,
+            <code>hp</code>, <code>maxHp</code>, <code>mp</code>, <code>maxMp</code>,
+            <code>strength</code>, <code>dexterity</code>, and <code>intelligence</code>
+            (<code>int</code>). In <code>CharacterSheet(String name, String characterClass)</code>,
+            default null or empty strings to <code>"Adventurer"</code>, start <code>level</code>
+            at <code>1</code>, assign class stats, set <code>maxHp = hp</code> and
+            <code>maxMp = mp</code>, and expose all ten fields with public getters.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Fields &amp; Constructor</h3>
+        <p>Plan your encapsulation and constructor guards before coding:</p>
+        <ol>
+            <li><strong>Private Fields vs. Local Variables:</strong> Why must the ten hero fields be
+                declared <code>private</code> at the top of the class rather than <code>public</code>
+                or inside the constructor, and what happens if a driver tries
+                <code>hero.hp = 999</code>?</li>
+            <li><strong>Null &amp; Empty Guard Order:</strong> In the constructor, if you write
+                <code>if (name.isEmpty() || name == null)</code> when <code>name</code> is
+                <code>null</code>, what runtime exception crashes the program—and how does reversing
+                the check prevent it?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>CharacterSheet.java</code></h3>
+        <ol>
+            <li>Write your ten <code>private</code> field declarations, constructor skeleton, and
+                getter methods, copy them into <code>CharacterSheet.java</code>, and verify Parts 1–2
+                in <code>java CharacterSheet</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 2 · Class Archetype Initialization</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 2: Role-Based Stats Inside the Constructor</h3>
+
+    <div class="design-context">
+        <h4>What This Logic Does &amp; Why It Exists</h4>
+        <p>
+            Choosing <code>"Fighter"</code>, <code>"Wizard"</code>, or <code>"Rogue"</code> configures
+            the hero's starting strength, dexterity, intelligence, HP, and MP automatically inside
+            the constructor instead of forcing every caller to memorize five raw numbers.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            Configure starting stats based on the resolved <code>characterClass</code>:
+            <code>"Fighter"</code> gets <code>str=16, dex=10, int=8, hp=40, mp=10</code>;
+            <code>"Wizard"</code> gets <code>str=8, dex=10, int=16, hp=20, mp=40</code>;
+            <code>"Rogue"</code> gets <code>str=10, dex=16, int=10, hp=25, mp=15</code>; any other
+            class keeps its class name and receives fallback stats
+            <code>str=10, dex=10, int=10, hp=25, mp=15</code>. Then set <code>maxHp = hp</code> and
+            <code>maxMp = mp</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Comparing Strings in Constructors</h3>
+        <p>Avoid the classic object-comparison trap:</p>
+        <ol>
+            <li><strong><code>.equals(...)</code> vs. <code>==</code> Trap:</strong> If a test
+                passes <code>new String("Fighter")</code> into your constructor, why does
+                <code>characterClass == "Fighter"</code> silently fall through to the wrong stats
+                while <code>"Fighter".equals(characterClass)</code> works?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>CharacterSheet.java</code></h3>
+        <ol>
+            <li>Write your <code>if / else if / else</code> class-stats block inside the constructor
+                and verify Fighter, Wizard, Rogue, and fallback output in
+                <code>java CharacterSheet</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity expand-app">
+    <div class="activity-header">
+        <span class="activity-label">Part 3 · Derived Stats &amp; toString()</span>
+        <span class="activity-time">~20 min</span>
+    </div>
+
+    <h3>Part 3: <code>getStrengthModifier()</code>, <code>getPowerRating()</code> &amp; <code>toString()</code></h3>
+
+    <div class="design-context">
+        <h4>What These Methods Do &amp; Why They Exist</h4>
+        <p>
+            In Unit 2 you saw how storing derived values in loose variables causes stale data when
+            a character levels up. Computing derived stats on demand via methods guarantees they
+            are always in sync with the hero's current fields.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            Implement <code>getStrengthModifier()</code> to return <code>(strength - 10) / 2</code>,
+            <code>getPowerRating()</code> to return
+            <code>strength + dexterity + intelligence + level * 5</code>, and <code>toString()</code>
+            to return
+            <code>"&lt;name&gt; (Lv.&lt;level&gt; &lt;characterClass&gt;) HP:&lt;hp&gt;/&lt;maxHp&gt; MP:&lt;mp&gt;/&lt;maxMp&gt;"</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Derived Behavior</h3>
+        <p>Check your arithmetic and string formatting before coding:</p>
+        <ol>
+            <li><strong>Integer Division &amp; Parentheses:</strong> For a Wizard with
+                <code>strength = 8</code>, what does <code>(strength - 10) / 2</code> evaluate to,
+                and what bug happens if you omit the parentheses and write
+                <code>strength - 10 / 2</code>?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>CharacterSheet.java</code></h3>
+        <ol>
+            <li>Write <code>getStrengthModifier()</code>, <code>getPowerRating()</code>, and
+                <code>toString()</code>, copy them into <code>CharacterSheet.java</code>, and check
+                Part 3 in <code>java CharacterSheet</code>?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="activity rpg">
+    <div class="activity-header">
+        <span class="activity-label">Part 4 · State Evolution &amp; Instance Independence</span>
+        <span class="activity-time">~25 min</span>
+    </div>
+
+    <h3>Part 4: <code>levelUp()</code> &amp; Independent Object Instances</h3>
+
+    <div class="design-context">
+        <h4>What This Method Does &amp; Why It Exists</h4>
+        <p>
+            A blueprint can mint dozens of heroes. When Aria levels up after a dungeon fight,
+            her max HP, max MP, and power rating must rise and heal her to full—while Lyra's own
+            instance variables stay completely untouched.
+        </p>
+        <h4>Rules</h4>
+        <p>
+            In <code>public void levelUp()</code>, increment <code>level</code> by <code>1</code>,
+            increase <code>maxHp</code> by <code>5</code>, increase <code>maxMp</code> by
+            <code>3</code>, and restore <code>hp = maxHp</code> and <code>mp = maxMp</code>.
+        </p>
+    </div>
+
+    <div class="socratic">
+        <h3>Guided Program Design: Instance State &amp; Order</h3>
+        <p>Verify memory isolation and update order:</p>
+        <ol>
+            <li><strong>Instance Memory &amp; Update Order:</strong> Why does calling
+                <code>fighter.levelUp()</code> not alter <code>wizard</code>'s level, and why must
+                <code>maxHp += 5</code> run <em>before</em> <code>hp = maxHp</code>?</li>
+        </ol>
+    </div>
+
+    <div class="tinker">
+        <h3>Draft &amp; Test in <code>CharacterSheet.java</code></h3>
+        <ol>
+            <li>Write your <code>levelUp()</code> method, copy it into
+                <code>CharacterSheet.java</code>, and verify Part 4 in
+                <code>java CharacterSheet</code> before unlocking <code>CharacterSheetCheck.java</code>
+                below?</li>
+        </ol>
+    </div>
+
+    <div class="checklist">
+        <h3>Done When</h3>
+        <ul>
+            <li>All four parts print expected stats and level-ups in <code>java CharacterSheet</code></li>
+            <li>You unlock <code>CharacterSheetCheck.java</code> below and aim for <strong><code>16 passed, 0 failed</code></strong> on your first run</li>
+            <li>You have downloaded your <code>.json</code> answers file for Canvas</li>
+        </ul>
+    </div>
+</div>
+
+<div class="resources">
+    <h3>Reference Docs</h3>
+    <ul>
+        <li><a href="../docs/unit-05/class-anatomy.html">Anatomy of a Class</a> — fields, constructors, getters, and methods</li>
+        <li><a href="../docs/unit-05/class-design.html">Writing Classes</a> — designing cohesive blueprints</li>
+        <li><a href="../docs/unit-02/objects-and-classes.html">Objects &amp; Classes (Unit 2)</a></li>
+    </ul>
+</div>`;
+---
+<Lesson id="5.1" title="5.1 Anatomy of a Class &amp; The CharacterSheet Build — AP CS A" root=".." css="../style.css">
+  <Fragment set:html={body} />
+</Lesson>

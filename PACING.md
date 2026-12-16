@@ -38,12 +38,12 @@ Exam: **Wednesday, May 12, 2027**, 12:00 PM (Session 2). Source of truth: src/da
 | 2026-12-08 (Tue) | Lesson | 4.6 | Dungeon Crawler RPG Build (Day 2): Multi-Floor Campaign & Boss — Part 2 of the Dungeon Crawler: nested floor-by-room campaign, array-wrapped state mutation, and boss encounter. | 2.9 2.11 |
 | 2026-12-10 (Thu) | Lesson | 4.7 | Informal Run-Time Analysis & The RuntimeAnalyzer Build — 90-min AP-style build: instrumenting linear, quadratic, and logarithmic algorithms to count exact statement executions. | 2.12 |
 | 2026-12-14 (Mon) | FRQ Lab | E1 | AP FRQ 1 Coding Lab: Methods & Control Structures — Two full AP-style Methods & Control Structures FRQs coded and tested against rubrics. | 2.9 |
-| 2026-12-16 (Wed) | Lesson | 5.1 | Anatomy of a Class & Your First Class | 3.3 3.4 |
-| 2026-12-18 (Fri) | Lesson | 5.2 | Constructors & Enemy Factory | 3.4 |
-| 2027-01-05 (Tue) | Lesson | 5.3 | Accessors, Mutators & Validation | 3.5 3.8 |
-| 2027-01-07 (Thu) | Lesson | 5.4 | Methods, static, this, Card & BankAccount | 3.5 3.6 3.7 3.8 3.9 |
-| 2027-01-11 (Mon) | Lesson | 5.5 | Player & Monster RPG Build | 3.1 3.5 |
-| 2027-01-13 (Wed) | Lesson | 5.6 | Design From a Spec — New CED topics: abstraction and program design, impact of program design. FRQ 2 format practice. | 3.1 3.2 |
+| 2026-12-16 (Wed) | Lesson | 5.1 | Anatomy of a Class & The CharacterSheet Build | 3.3 3.4 |
+| 2026-12-18 (Fri) | Lesson | 5.2 | Constructors, Overloading & The Enemy Factory Build | 3.4 |
+| 2027-01-05 (Tue) | Lesson | 5.3 | Accessors, Mutators & The Adventurer Guardrails Build | 3.5 3.8 |
+| 2027-01-07 (Thu) | Lesson | 5.4 | Methods, static, this & The Card + BankAccount Build | 3.5 3.6 3.7 3.8 3.9 |
+| 2027-01-11 (Mon) | Lesson | 5.5 | Player & Monster RPG Entities Build | 3.1 3.5 |
+| 2027-01-13 (Wed) | Lesson | 5.6 | Design From a Spec & The Spell FRQ 2 Build — New CED topics: abstraction and program design, impact of program design. FRQ 2 format practice. | 3.1 3.2 |
 | 2027-01-15 (Fri) | FRQ Lab | E2 | AP FRQ 2 Coding Lab: Class Design — Full FRQ 2 simulation: spec table in, working Java class out. | 3.1 3.2 |
 | 2027-01-20 (Wed) | Lesson | 6.1 | Array Basics & RPG Inventory | 4.3 |
 | 2027-01-22 (Fri) | Lesson | 6.2 | Array Traversal & Party Manager | 4.4 |
