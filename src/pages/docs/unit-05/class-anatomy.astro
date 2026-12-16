@@ -45,6 +45,61 @@ const body = `<h1>Anatomy of a Class</h1>
     }
 }</code></pre>
 
+<h2 id="annotated-dice">The Annotated Dice Class</h2>
+
+<p>
+    This is the class from <strong>Lesson 5.1a</strong>. Every line is tagged with the
+    section of the blueprint it belongs to. Copy the code (not the tags) into a file
+    named <code>Dice.java</code>, compile it, and test it with <code>new Dice(6)</code>.
+</p>
+
+<pre><code>// A BLUEPRINT named Dice. It builds objects that each know their own number of sides.
+public class Dice {
+
+    // 1. INSTANCE VARIABLE — the data. Each Dice object gets its own copy of sides.
+    //    private: code outside Dice can't read or write die.sides directly.
+    private int sides;
+
+    // 2. CONSTRUCTOR — same name as the class, no return type.
+    //    Runs automatically when you write new Dice(6). Validates, then assigns.
+    public Dice(int s) {
+        if (s &lt; 1) {
+            sides = 6;          // reject nonsense, fall back to a d6
+        } else {
+            sides = s;
+        }
+    }
+
+    // 3. ACCESSOR (GETTER) — lets other classes READ sides safely.
+    public int getSides() {
+        return sides;
+    }
+
+    // 4. METHOD — behavior that uses the object's state.
+    //    Math.random() is 0.0 up to 0.999..., so the result is 1 through sides.
+    public int roll() {
+        return (int) (Math.random() * sides) + 1;
+    }
+}</code></pre>
+
+<p>
+    <strong>Count the parts:</strong> 1 instance variable (<code>sides</code>),
+    1 constructor (<code>Dice(int s)</code>), and 2 methods (<code>getSides()</code> and
+    <code>roll()</code>). <code>new Dice(6)</code> creates a new object, runs the
+    constructor with <code>s = 6</code>, stores 6 in that object's own <code>sides</code>,
+    and hands you back a ready-to-use <code>Dice</code>.
+</p>
+
+<div class="callout warn">
+    <strong>Two different Dice classes — don't mix them up.</strong>
+    The <code>Dice.java</code> you used in Unit 1.7 and Lesson 2.7 (and the reference
+    copy on the site) is a <em>static</em> utility class: everything is
+    <code>Dice.roll(6)</code>, and you never write <code>new</code>. The class above is
+    an <em>object</em> blueprint: you create objects with <code>new Dice(6)</code> and
+    call <code>die.roll()</code> on each one. They are different examples for different
+    lessons — don't replace your Unit 1 <code>Dice.java</code> with this one.
+</div>
+
 <h2>Section 1: Instance Variables</h2>
 
 <p>
